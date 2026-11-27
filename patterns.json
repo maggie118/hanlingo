@@ -94,7 +94,7 @@
   },
   {
     "id": "pat_04",
-    "isFree": true,
+    "isFree": false,
     "category": "starter",
     "tag": "Starter · Getting Around",
     "patternZh": "[ Place ] 在哪儿？",
@@ -220,32 +220,32 @@
     "id": "pat_08",
     "isFree": true,
     "category": "starter",
-    "tag": "Starter · Not Understanding",
-    "patternZh": "我听不懂 / 请再说一遍",
-    "patternZhTw": "我聽不懂 / 請再說一遍",
-    "patternPy": "wǒ tīng bu dǒng / qǐng zài shuō yí biàn",
-    "patternEn": "I don't understand (by listening) / Please say it again",
+    "tag": "Starter · Ordering",
+    "patternZh": "我要 [ Item ]",
+    "patternZhTw": "我要 [ Item ]",
+    "patternPy": "wǒ yào [ Item ]",
+    "patternEn": "I want [item]",
     "examples": [
       {
-        "zh": "不好意思，我听不懂。",
-        "zhTw": "不好意思，我聽不懂。",
-        "py": "Bù hǎoyìsi, wǒ tīng bu dǒng.",
-        "en": "Sorry, I don't understand."
+        "zh": "我要一杯热茶。",
+        "zhTw": "我要一杯熱茶。",
+        "py": "Wǒ yào yì bēi rè chá.",
+        "en": "I want a cup of hot tea."
       },
       {
-        "zh": "请再说一遍，好吗？",
-        "zhTw": "請再說一遍，好嗎？",
-        "py": "Qǐng zài shuō yí biàn, hǎo ma?",
-        "en": "Could you say that again?"
+        "zh": "我要这个。",
+        "zhTw": "我要這個。",
+        "py": "Wǒ yào zhège.",
+        "en": "I want this one."
       },
       {
-        "zh": "你能说慢一点吗？",
-        "zhTw": "你能說慢一點嗎？",
-        "py": "Nǐ néng shuō màn yìdiǎn ma?",
-        "en": "Could you speak a little slower?"
+        "zh": "我要两张票。",
+        "zhTw": "我要兩張票。",
+        "py": "Wǒ yào liǎng zhāng piào.",
+        "en": "I want two tickets."
       }
     ],
-    "mistakeAlert": "Don't say \"我不懂你 (wǒ bù dǒng nǐ)\" — it sounds like \"I don't understand you as a person\". Use 我听不懂 (wǒ tīng bù dǒng) for listening, 我看不懂 (wǒ kàn bù dǒng) for reading."
+    "mistakeAlert": "我要 (wǒ yào) is direct but natural when ordering: 我要一杯热茶 (wǒ yào yì bēi rè chá). To sound softer, say 我想要 (wǒ xiǎng yào) or 请给我 (qǐng gěi wǒ) before the item."
   },
   {
     "id": "pat_09",
@@ -2478,5 +2478,36 @@
       }
     ],
     "mistakeAlert": "不但…而且 (bù dàn … ér qiě)… needs two parallel positives. Don't use it with a negative in the first half — for \"not only didn't…, but also…\", use 不但没…反而 (bù dàn méi … fǎn ér)…."
+  },
+  {
+    "id": "pat_81",
+    "isFree": true,
+    "category": "starter",
+    "tag": "Starter · Change Over Time",
+    "patternZh": "越来越 [ Adjective ]",
+    "patternZhTw": "越來越 [ Adjective ]",
+    "patternPy": "yuè lái yuè [ Adjective ]",
+    "patternEn": "More and more [adjective] / increasingly [state]",
+    "examples": [
+      {
+        "zh": "天气越来越热了。",
+        "zhTw": "天氣越來越熱了。",
+        "py": "Tiānqì yuè lái yuè rè le.",
+        "en": "The weather is getting hotter and hotter."
+      },
+      {
+        "zh": "我觉得这个办法越来越好。",
+        "zhTw": "我覺得這個辦法越來越好。",
+        "py": "Wǒ juéde zhège bànfǎ yuè lái yuè hǎo.",
+        "en": "I think this approach is getting better and better."
+      },
+      {
+        "zh": "她的中文说得越来越流利了。",
+        "zhTw": "她的中文說得越來越流利了。",
+        "py": "Tā de Zhōngwén shuō de yuè lái yuè liúlì le.",
+        "en": "Her Chinese is getting more and more fluent."
+      }
+    ],
+    "mistakeAlert": "越来越 (yuè lái yuè) describes a gradual change over time and is followed by an adjective or descriptive phrase: 天气越来越热 (tiānqì yuè lái yuè rè). For a direct comparison between two things, use 更 (gèng) for “more”."
   }
 ]
