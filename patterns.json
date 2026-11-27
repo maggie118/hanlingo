@@ -1,0 +1,2482 @@
+[
+  {
+    "id": "pat_01",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Greetings",
+    "patternZh": "你好 / 您好 / 你们好 / 大家好",
+    "patternZhTw": "你好 / 您好 / 你們好 / 大家好",
+    "patternPy": "nǐ hǎo / nín hǎo / nǐmen hǎo / dàjiā hǎo",
+    "patternEn": "Hello / Hi / Hello everyone (choose by who you're addressing)",
+    "examples": [
+      {
+        "zh": "你好！很高兴认识你。",
+        "zhTw": "你好！很高興認識你。",
+        "py": "Nǐ hǎo! Hěn gāoxìng rènshi nǐ.",
+        "en": "Hi! Nice to meet you."
+      },
+      {
+        "zh": "您好，请问几点开门？",
+        "zhTw": "您好，請問幾點開門？",
+        "py": "Nín hǎo, qǐngwèn jǐ diǎn kāimén?",
+        "en": "Hello, may I ask what time you open?"
+      },
+      {
+        "zh": "大家好，今天先简单介绍一下。",
+        "zhTw": "大家好，今天先簡單介紹一下。",
+        "py": "Dàjiā hǎo, jīntiān xiān jiǎndān jièshào yíxià.",
+        "en": "Hi everyone, let me do a quick intro first."
+      }
+    ],
+    "mistakeAlert": "Don't use 您好 (nín hǎo) with every single person — it can sound stiff with peers or friends. Use 你好 (nǐ hǎo) in daily chat, 您好 (nín hǎo) for polite service/respect, and 大家好 (dà jiā hǎo) for a group."
+  },
+  {
+    "id": "pat_02",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Introducing Yourself",
+    "patternZh": "我叫 [ Name ]",
+    "patternZhTw": "我叫 [ Name ]",
+    "patternPy": "wǒ jiào [ Name ]",
+    "patternEn": "My name is [Name] / I'm [Name]",
+    "examples": [
+      {
+        "zh": "我叫 David，很高兴认识你。",
+        "zhTw": "我叫 David，很高興認識你。",
+        "py": "Wǒ jiào David, hěn gāoxìng rènshi nǐ.",
+        "en": "I'm David — nice to meet you."
+      },
+      {
+        "zh": "你可以叫我 Mina。",
+        "zhTw": "你可以叫我 Mina。",
+        "py": "Nǐ kěyǐ jiào wǒ Mina.",
+        "en": "You can call me Mina."
+      },
+      {
+        "zh": "我叫 Liam，刚搬来这边。",
+        "zhTw": "我叫 Liam，剛搬來這邊。",
+        "py": "Wǒ jiào Liam, gāng bānlái zhèbiān.",
+        "en": "I'm Liam — I just moved around here."
+      }
+    ],
+    "mistakeAlert": "我叫 (wǒ jiào)… is much more natural and conversational in everyday introductions than formal \"我的名字是 (wǒ de míng zì shì)…\"."
+  },
+  {
+    "id": "pat_03",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Where You're From",
+    "patternZh": "我是 [ Country ] 人",
+    "patternZhTw": "我是 [ Country ] 人",
+    "patternPy": "wǒ shì [ Country ] rén",
+    "patternEn": "I'm from [country] / I'm [nationality]",
+    "examples": [
+      {
+        "zh": "我是美国人。",
+        "zhTw": "我是美國人。",
+        "py": "Wǒ shì Měiguó rén.",
+        "en": "I'm American."
+      },
+      {
+        "zh": "我是英国人，在新加坡工作。",
+        "zhTw": "我是英國人，在新加坡工作。",
+        "py": "Wǒ shì Yīngguó rén, zài Xīnjiāpō gōngzuò.",
+        "en": "I'm British and I work in Singapore."
+      },
+      {
+        "zh": "我是从澳大利亚来的。",
+        "zhTw": "我是從澳大利亞來的。",
+        "py": "Wǒ shì cóng Àodàlìyà lái de.",
+        "en": "I'm from Australia."
+      }
+    ],
+    "mistakeAlert": "Don't add 人 (rén) after every place name casually — if you mean where you live or travel from, 我从……来 (wǒ cóng …… lái) or 我在……工作 (wǒ zài …… gōng zuò) is often clearer and more natural."
+  },
+  {
+    "id": "pat_04",
+    "isFree": true,
+    "category": "starter",
+    "tag": "Starter · Getting Around",
+    "patternZh": "[ Place ] 在哪儿？",
+    "patternZhTw": "[ Place ] 在哪兒？",
+    "patternPy": "[ Place ] zài nǎr?",
+    "patternEn": "Where is [the place]?",
+    "examples": [
+      {
+        "zh": "洗手间在哪儿？",
+        "zhTw": "洗手間在哪兒？",
+        "py": "Xǐshǒujiān zài nǎr?",
+        "en": "Where is the restroom?"
+      },
+      {
+        "zh": "地铁站在哪儿？",
+        "zhTw": "地鐵站在哪兒？",
+        "py": "Dìtiězhàn zài nǎr?",
+        "en": "Where is the subway / MRT station?"
+      },
+      {
+        "zh": "会议室在哪儿？",
+        "zhTw": "會議室在哪兒？",
+        "py": "Huìyìshì zài nǎr?",
+        "en": "Where is the meeting room?"
+      }
+    ],
+    "mistakeAlert": "Don't copy English word order (\"在哪儿洗手间 (zài nǎr xǐ shǒu jiān)？\"). Always put the place first, and put 在哪儿 (zài nǎr) at the end."
+  },
+  {
+    "id": "pat_05",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Prices",
+    "patternZh": "[ Item ] 多少钱？",
+    "patternZhTw": "[ Item ] 多少錢？",
+    "patternPy": "[ Item ] duōshao qián?",
+    "patternEn": "How much is [item]?",
+    "examples": [
+      {
+        "zh": "这个多少钱？",
+        "zhTw": "這個多少錢？",
+        "py": "Zhège duōshao qián?",
+        "en": "How much is this?"
+      },
+      {
+        "zh": "一杯咖啡多少钱？",
+        "zhTw": "一杯咖啡多少錢？",
+        "py": "Yì bēi kāfēi duōshao qián?",
+        "en": "How much is a cup of coffee?"
+      },
+      {
+        "zh": "到机场多少钱？",
+        "zhTw": "到機場多少錢？",
+        "py": "Dào jīchǎng duōshao qián?",
+        "en": "How much is it to the airport?"
+      }
+    ],
+    "mistakeAlert": "Don't say \"多少钱这个 (duō shǎo qián zhè ge)？\" — the item always comes first. Also, 多少钱 (duō shǎo qián) already means \"how much money\", so don't add 钱 (qián) twice."
+  },
+  {
+    "id": "pat_06",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Thanks & Sorry",
+    "patternZh": "谢谢 / 对不起 / 没关系",
+    "patternZhTw": "謝謝 / 對不起 / 沒關係",
+    "patternPy": "xièxie / duìbuqǐ / méi guānxi",
+    "patternEn": "Thanks / Sorry / It's okay",
+    "examples": [
+      {
+        "zh": "谢谢你的帮助。",
+        "zhTw": "謝謝你的幫助。",
+        "py": "Xièxie nǐ de bāngzhù.",
+        "en": "Thanks for your help."
+      },
+      {
+        "zh": "对不起，我来晚了。",
+        "zhTw": "對不起，我來晚了。",
+        "py": "Duìbuqǐ, wǒ lái wǎn le.",
+        "en": "Sorry, I'm late."
+      },
+      {
+        "zh": "没关系，慢慢来。",
+        "zhTw": "沒關係，慢慢來。",
+        "py": "Méi guānxi, mànmàn lái.",
+        "en": "It's okay, take your time."
+      }
+    ],
+    "mistakeAlert": "For small bumps or minor inconveniences, 不好意思 (bù hǎo yì sī) is softer and more common than 对不起 (duì bù qǐ). Save 对不起 (duì bù qǐ) for real apologies."
+  },
+  {
+    "id": "pat_07",
+    "isFree": true,
+    "category": "starter",
+    "tag": "Starter · Asking Politely",
+    "patternZh": "请问 [ Question ]？",
+    "patternZhTw": "請問 [ Question ]？",
+    "patternPy": "qǐngwèn [ Question ]?",
+    "patternEn": "Excuse me, may I ask [question]?",
+    "examples": [
+      {
+        "zh": "请问洗手间在哪儿？",
+        "zhTw": "請問洗手間在哪兒？",
+        "py": "Qǐngwèn xǐshǒujiān zài nǎr?",
+        "en": "Excuse me, where is the restroom?"
+      },
+      {
+        "zh": "请问这个怎么用？",
+        "zhTw": "請問這個怎麼用？",
+        "py": "Qǐngwèn zhège zěnme yòng?",
+        "en": "May I ask how to use this?"
+      },
+      {
+        "zh": "请问你贵姓？",
+        "zhTw": "請問你貴姓？",
+        "py": "Qǐngwèn nǐ guìxìng?",
+        "en": "May I ask your surname?"
+      }
+    ],
+    "mistakeAlert": "请问 (qǐng wèn) is not a general \"please\". Don't say \"请问帮我 (qǐng wèn bāng wǒ)\" — use it only before a question, not before a request."
+  },
+  {
+    "id": "pat_08",
+    "isFree": true,
+    "category": "starter",
+    "tag": "Starter · Not Understanding",
+    "patternZh": "我听不懂 / 请再说一遍",
+    "patternZhTw": "我聽不懂 / 請再說一遍",
+    "patternPy": "wǒ tīng bu dǒng / qǐng zài shuō yí biàn",
+    "patternEn": "I don't understand (by listening) / Please say it again",
+    "examples": [
+      {
+        "zh": "不好意思，我听不懂。",
+        "zhTw": "不好意思，我聽不懂。",
+        "py": "Bù hǎoyìsi, wǒ tīng bu dǒng.",
+        "en": "Sorry, I don't understand."
+      },
+      {
+        "zh": "请再说一遍，好吗？",
+        "zhTw": "請再說一遍，好嗎？",
+        "py": "Qǐng zài shuō yí biàn, hǎo ma?",
+        "en": "Could you say that again?"
+      },
+      {
+        "zh": "你能说慢一点吗？",
+        "zhTw": "你能說慢一點嗎？",
+        "py": "Nǐ néng shuō màn yìdiǎn ma?",
+        "en": "Could you speak a little slower?"
+      }
+    ],
+    "mistakeAlert": "Don't say \"我不懂你 (wǒ bù dǒng nǐ)\" — it sounds like \"I don't understand you as a person\". Use 我听不懂 (wǒ tīng bù dǒng) for listening, 我看不懂 (wǒ kàn bù dǒng) for reading."
+  },
+  {
+    "id": "pat_09",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Basic Wants",
+    "patternZh": "我要 [ Item ]",
+    "patternZhTw": "我要 [ Item ]",
+    "patternPy": "wǒ yào [ Item ]",
+    "patternEn": "I want [item] / I'll have [item]",
+    "examples": [
+      {
+        "zh": "我要一杯水。",
+        "zhTw": "我要一杯水。",
+        "py": "Wǒ yào yì bēi shuǐ.",
+        "en": "I'll have a glass of water."
+      },
+      {
+        "zh": "我要这个。",
+        "zhTw": "我要這個。",
+        "py": "Wǒ yào zhège.",
+        "en": "I'll take this one."
+      },
+      {
+        "zh": "我要两张票。",
+        "zhTw": "我要兩張票。",
+        "py": "Wǒ yào liǎng zhāng piào.",
+        "en": "I'd like two tickets."
+      }
+    ],
+    "mistakeAlert": "我要 (wǒ yào) is direct. At cafés or counters, 我想要 (wǒ xiǎng yào) sounds softer; at fast-food counters, 我要 (wǒ yào) is perfectly fine. Don't use 我要 (wǒ yào) with people — it sounds like a demand."
+  },
+  {
+    "id": "pat_10",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Reacting",
+    "patternZh": "太 [ Adjective ] 了",
+    "patternZhTw": "太 [ Adjective ] 了",
+    "patternPy": "tài [ Adjective ] le",
+    "patternEn": "So / too [adjective]",
+    "examples": [
+      {
+        "zh": "太贵了！",
+        "zhTw": "太貴了！",
+        "py": "Tài guì le!",
+        "en": "That's too expensive!"
+      },
+      {
+        "zh": "太好了！",
+        "zhTw": "太好了！",
+        "py": "Tài hǎo le!",
+        "en": "That's great!"
+      },
+      {
+        "zh": "今天太累了。",
+        "zhTw": "今天太累了。",
+        "py": "Jīntiān tài lèi le.",
+        "en": "I'm so tired today."
+      }
+    ],
+    "mistakeAlert": "Don't drop 了 (le) — \"太贵 (tài guì)\" alone sounds unfinished. 太…了 (tài … le) is a fixed frame: 太 (tài) + adjective + 了 (le)."
+  },
+  {
+    "id": "pat_11",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Existence",
+    "patternZh": "有 [ Item ] 吗？",
+    "patternZhTw": "有 [ Item ] 嗎？",
+    "patternPy": "yǒu [ Item ] ma?",
+    "patternEn": "Do you have [item]?",
+    "examples": [
+      {
+        "zh": "有冰水吗？",
+        "zhTw": "有冰水嗎？",
+        "py": "Yǒu bīngshuǐ ma?",
+        "en": "Do you have cold water?"
+      },
+      {
+        "zh": "有中文菜单吗？",
+        "zhTw": "有中文菜單嗎？",
+        "py": "Yǒu Zhōngwén càidān ma?",
+        "en": "Do you have a Chinese menu?"
+      },
+      {
+        "zh": "这附近有地铁站吗？",
+        "zhTw": "這附近有地鐵站嗎？",
+        "py": "Zhè fùjìn yǒu dìtiězhàn ma?",
+        "en": "Is there an MRT station nearby?"
+      }
+    ],
+    "mistakeAlert": "Don't answer \"有 (yǒu)\" to mean \"yes, I want it\". 有 (yǒu) answers \"do you have\", not \"do you want\". For wanting, use 要 (yào) or 想 (xiǎng)."
+  },
+  {
+    "id": "pat_12",
+    "isFree": true,
+    "category": "starter",
+    "tag": "Starter · Permission",
+    "patternZh": "可以 [ Verb ] 吗？",
+    "patternZhTw": "可以 [ Verb ] 嗎？",
+    "patternPy": "kěyǐ [ Verb ] ma?",
+    "patternEn": "Can I / May I [do something]?",
+    "examples": [
+      {
+        "zh": "可以刷卡吗？",
+        "zhTw": "可以刷卡嗎？",
+        "py": "Kěyǐ shuākǎ ma?",
+        "en": "Can I pay by card?"
+      },
+      {
+        "zh": "可以坐这儿吗？",
+        "zhTw": "可以坐這兒嗎？",
+        "py": "Kěyǐ zuò zhèr ma?",
+        "en": "Can I sit here?"
+      },
+      {
+        "zh": "可以打包吗？",
+        "zhTw": "可以打包嗎？",
+        "py": "Kěyǐ dǎbāo ma?",
+        "en": "Can I get this to go?"
+      }
+    ],
+    "mistakeAlert": "可以…吗 (kě yǐ … ma) asks for permission. Don't use it to ask for help with yourself — \"可以帮我 (kě yǐ bāng wǒ)\" sounds like you're asking whether you're allowed to help me. Use 能不能帮我 (néng bù néng bāng wǒ) for that."
+  },
+  {
+    "id": "pat_13",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Quantities",
+    "patternZh": "[ Number ] + [ Measure Word ] + [ Noun ]",
+    "patternZhTw": "[ Number ] + [ Measure Word ] + [ Noun ]",
+    "patternPy": "[ Number ] + [ Measure Word ] + [ Noun ]",
+    "patternEn": "[Number] + [measure word] + [noun]",
+    "examples": [
+      {
+        "zh": "一杯咖啡，谢谢。",
+        "zhTw": "一杯咖啡，謝謝。",
+        "py": "Yì bēi kāfēi, xièxie.",
+        "en": "One coffee, please."
+      },
+      {
+        "zh": "两份炒饭。",
+        "zhTw": "兩份炒飯。",
+        "py": "Liǎng fèn chǎofàn.",
+        "en": "Two fried rice, please."
+      },
+      {
+        "zh": "三个人。",
+        "zhTw": "三個人。",
+        "py": "Sān ge rén.",
+        "en": "Three people."
+      }
+    ],
+    "mistakeAlert": "Don't say \"一咖啡 (yì kā fēi)\" without a measure word. Every noun needs one: 一杯咖啡 (yì bēi kā fēi), 两份饭 (liǎng fèn fàn), 三个人 (sān gè rén), 一张票 (yì zhāng piào)."
+  },
+  {
+    "id": "pat_14",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Refusing",
+    "patternZh": "不要 [ Item ] / 不用 [ Verb ]",
+    "patternZhTw": "不要 [ Item ] / 不用 [ Verb ]",
+    "patternPy": "bú yào [ Item ] / bú yòng [ Verb ]",
+    "patternEn": "No [item] / No need to [verb]",
+    "examples": [
+      {
+        "zh": "不要辣椒，谢谢。",
+        "zhTw": "不要辣椒，謝謝。",
+        "py": "Bú yào làjiāo, xièxie.",
+        "en": "No chili, please."
+      },
+      {
+        "zh": "不用袋子，谢谢。",
+        "zhTw": "不用袋子，謝謝。",
+        "py": "Bú yòng dàizi, xièxie.",
+        "en": "No bag, thanks."
+      },
+      {
+        "zh": "不用了，谢谢。",
+        "zhTw": "不用了，謝謝。",
+        "py": "Bú yòng le, xièxie.",
+        "en": "No need, thanks."
+      }
+    ],
+    "mistakeAlert": "不要 (bú yào) sounds blunt on its own. Add 谢谢 (xiè xiè) or use 不用了 (bù yòng le) for a softer refusal. 不要 (bú yào)… is fine when ordering food without an ingredient."
+  },
+  {
+    "id": "pat_15",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Location",
+    "patternZh": "我在 [ Place ]",
+    "patternZhTw": "我在 [ Place ]",
+    "patternPy": "wǒ zài [ Place ]",
+    "patternEn": "I'm at / in [place]",
+    "examples": [
+      {
+        "zh": "我在门口。",
+        "zhTw": "我在門口。",
+        "py": "Wǒ zài ménkǒu.",
+        "en": "I'm at the entrance."
+      },
+      {
+        "zh": "我在新加坡工作。",
+        "zhTw": "我在新加坡工作。",
+        "py": "Wǒ zài Xīnjiāpō gōngzuò.",
+        "en": "I work in Singapore."
+      },
+      {
+        "zh": "我在家。",
+        "zhTw": "我在家。",
+        "py": "Wǒ zài jiā.",
+        "en": "I'm at home."
+      }
+    ],
+    "mistakeAlert": "Don't say \"我是新加坡工作 (wǒ shì xīn jiā pō gōng zuò)\" — for location or ongoing activity, use 在 (zài), not 是 (shì). 是 (shì) links two nouns; 在 (zài) links a person to a place."
+  },
+  {
+    "id": "pat_16",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Time",
+    "patternZh": "现在几点？",
+    "patternZhTw": "現在幾點？",
+    "patternPy": "xiànzài jǐ diǎn?",
+    "patternEn": "What time is it now?",
+    "examples": [
+      {
+        "zh": "现在几点？",
+        "zhTw": "現在幾點？",
+        "py": "Xiànzài jǐ diǎn?",
+        "en": "What time is it now?"
+      },
+      {
+        "zh": "你们几点开门？",
+        "zhTw": "你們幾點開門？",
+        "py": "Nǐmen jǐ diǎn kāimén?",
+        "en": "What time do you open?"
+      },
+      {
+        "zh": "我们几点见面？",
+        "zhTw": "我們幾點見面？",
+        "py": "Wǒmen jǐ diǎn jiànmiàn?",
+        "en": "What time shall we meet?"
+      }
+    ],
+    "mistakeAlert": "几点 (jǐ diǎn) is for clock time. Don't use 几点 (jǐ diǎn) to ask \"what date\" — that's 几号 (jǐ hào). And don't say \"现在是什么时间 (xiàn zài shì shén me shí jiān)\" in casual talk; it sounds like a news broadcast."
+  },
+  {
+    "id": "pat_17",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Availability",
+    "patternZh": "[ Time ] 有空吗？",
+    "patternZhTw": "[ Time ] 有空嗎？",
+    "patternPy": "[ Time ] yǒu kòng ma?",
+    "patternEn": "Are you free [time]?",
+    "examples": [
+      {
+        "zh": "明天下午有空吗？",
+        "zhTw": "明天下午有空嗎？",
+        "py": "Míngtiān xiàwǔ yǒu kòng ma?",
+        "en": "Are you free tomorrow afternoon?"
+      },
+      {
+        "zh": "这周末有空吗？",
+        "zhTw": "這週末有空嗎？",
+        "py": "Zhè zhōumò yǒu kòng ma?",
+        "en": "Are you free this weekend?"
+      },
+      {
+        "zh": "你什么时候有空？",
+        "zhTw": "你什麼時候有空？",
+        "py": "Nǐ shénme shíhou yǒu kòng?",
+        "en": "When are you free?"
+      }
+    ],
+    "mistakeAlert": "有空 (yǒu kòng) means \"have free time\", not \"have time to do something\". For a specific task, say 有时间 (yǒu shí jiān) + verb, e.g. 明天有时间开会吗 (míng tiān yǒu shí jiān kāi huì ma)？"
+  },
+  {
+    "id": "pat_18",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Directions",
+    "patternZh": "从 [ A ] 到 [ B ] 怎么走？",
+    "patternZhTw": "從 [ A ] 到 [ B ] 怎麼走？",
+    "patternPy": "cóng [ A ] dào [ B ] zěnme zǒu?",
+    "patternEn": "How do I get from [A] to [B]?",
+    "examples": [
+      {
+        "zh": "从这里到机场怎么走？",
+        "zhTw": "從這裡到機場怎麼走？",
+        "py": "Cóng zhèlǐ dào jīchǎng zěnme zǒu?",
+        "en": "How do I get from here to the airport?"
+      },
+      {
+        "zh": "从酒店到地铁站怎么走？",
+        "zhTw": "從酒店到地鐵站怎麼走？",
+        "py": "Cóng jiǔdiàn dào dìtiězhàn zěnme zǒu?",
+        "en": "How do I get from the hotel to the MRT station?"
+      },
+      {
+        "zh": "到市中心要多久？",
+        "zhTw": "到市中心要多久？",
+        "py": "Dào shìzhōngxīn yào duōjiǔ?",
+        "en": "How long does it take to get downtown?"
+      }
+    ],
+    "mistakeAlert": "怎么走 (zěn me zǒu) asks for directions on foot or by route. For transport options, say 怎么去 (zěn me qù) — 怎么走 (zěn me zǒu) usually means \"which way do I walk\"."
+  },
+  {
+    "id": "pat_19",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Duration",
+    "patternZh": "要多久？",
+    "patternZhTw": "要多久？",
+    "patternPy": "yào duōjiǔ?",
+    "patternEn": "How long does it take?",
+    "examples": [
+      {
+        "zh": "到机场要多久？",
+        "zhTw": "到機場要多久？",
+        "py": "Dào jīchǎng yào duōjiǔ?",
+        "en": "How long does it take to the airport?"
+      },
+      {
+        "zh": "等车要多久？",
+        "zhTw": "等車要多久？",
+        "py": "Děng chē yào duōjiǔ?",
+        "en": "How long is the wait for the bus?"
+      },
+      {
+        "zh": "修好要多久？",
+        "zhTw": "修好要多久？",
+        "py": "Xiū hǎo yào duōjiǔ?",
+        "en": "How long does the repair take?"
+      }
+    ],
+    "mistakeAlert": "Don't confuse 多久 (duō jiǔ) (duration) with 几点 (jǐ diǎn) (clock time). 多久 (duō jiǔ) answers \"how long\", 几点 (jǐ diǎn) answers \"what time\"."
+  },
+  {
+    "id": "pat_20",
+    "isFree": false,
+    "category": "starter",
+    "tag": "Starter · Future",
+    "patternZh": "明天 / 后天 / 下周",
+    "patternZhTw": "明天 / 後天 / 下週",
+    "patternPy": "míngtiān / hòutiān / xià zhōu",
+    "patternEn": "Tomorrow / the day after tomorrow / next week",
+    "examples": [
+      {
+        "zh": "明天见。",
+        "zhTw": "明天見。",
+        "py": "Míngtiān jiàn.",
+        "en": "See you tomorrow."
+      },
+      {
+        "zh": "后天我有空。",
+        "zhTw": "後天我有空。",
+        "py": "Hòutiān wǒ yǒu kòng.",
+        "en": "I'm free the day after tomorrow."
+      },
+      {
+        "zh": "下周我们开会。",
+        "zhTw": "下週我們開會。",
+        "py": "Xià zhōu wǒmen kāihuì.",
+        "en": "We have a meeting next week."
+      }
+    ],
+    "mistakeAlert": "Don't say \"明天的明天 (míng tiān de míng tiān)\" for the day after tomorrow — it's 后天 (hòu tiān). Similarly, \"last night\" is 昨晚 (zuó wǎn), not 昨天晚上 (zuó tiān wǎn shàng)."
+  },
+  {
+    "id": "pat_21",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Already Done",
+    "patternZh": "已经 [ Verb ] 了",
+    "patternZhTw": "已經 [ Verb ] 了",
+    "patternPy": "yǐjīng [ Verb ] le",
+    "patternEn": "Already [done]",
+    "examples": [
+      {
+        "zh": "我已经吃过了。",
+        "zhTw": "我已經吃過了。",
+        "py": "Wǒ yǐjīng chī guo le.",
+        "en": "I've already eaten."
+      },
+      {
+        "zh": "他已经走了。",
+        "zhTw": "他已經走了。",
+        "py": "Tā yǐjīng zǒu le.",
+        "en": "He's already left."
+      },
+      {
+        "zh": "我已经收到了。",
+        "zhTw": "我已經收到了。",
+        "py": "Wǒ yǐjīng shōudào le.",
+        "en": "I've already received it."
+      }
+    ],
+    "mistakeAlert": "已经 (yǐ jīng) usually pairs with 了 (le). Saying \"我已经吃 (wǒ yǐ jīng chī)\" without 了 (le) sounds unfinished, like you're about to add \"but...\"."
+  },
+  {
+    "id": "pat_22",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Not Yet",
+    "patternZh": "还没 [ Verb ] 呢",
+    "patternZhTw": "還沒 [ Verb ] 呢",
+    "patternPy": "hái méi [ Verb ] ne",
+    "patternEn": "Haven't [done] yet",
+    "examples": [
+      {
+        "zh": "我还没吃饭呢。",
+        "zhTw": "我還沒吃飯呢。",
+        "py": "Wǒ hái méi chīfàn ne.",
+        "en": "I haven't eaten yet."
+      },
+      {
+        "zh": "他还没回来呢。",
+        "zhTw": "他還沒回來呢。",
+        "py": "Tā hái méi huílái ne.",
+        "en": "He hasn't come back yet."
+      },
+      {
+        "zh": "还没决定呢。",
+        "zhTw": "還沒決定呢。",
+        "py": "Hái méi juédìng ne.",
+        "en": "I haven't decided yet."
+      }
+    ],
+    "mistakeAlert": "Don't say \"还不吃饭 (hái bù chī fàn)\" for \"haven't eaten yet\". The frame is 还没 (hái méi) + verb + 呢 (ne). 还不 (hái bù) means \"still not (and shouldn't be)\"."
+  },
+  {
+    "id": "pat_23",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Confirming",
+    "patternZh": "是不是 [ A ]？",
+    "patternZhTw": "是不是 [ A ]？",
+    "patternPy": "shì bu shì [ A ]?",
+    "patternEn": "Is it [A] or not? / Isn't it [A]?",
+    "examples": [
+      {
+        "zh": "你是不是不舒服？",
+        "zhTw": "你是不是不舒服？",
+        "py": "Nǐ shì bu shì bù shūfu?",
+        "en": "Are you feeling unwell?"
+      },
+      {
+        "zh": "这是不是你的？",
+        "zhTw": "這是不是你的？",
+        "py": "Zhè shì bu shì nǐ de?",
+        "en": "Is this yours?"
+      },
+      {
+        "zh": "是不是明天开始？",
+        "zhTw": "是不是明天開始？",
+        "py": "Shì bu shì míngtiān kāishǐ?",
+        "en": "Does it start tomorrow?"
+      }
+    ],
+    "mistakeAlert": "是不是 (shì bú shì) already contains the question. Don't add 吗 (ma) at the end — \"是不是…吗 (shì bú shì … ma)？\" is a double question and sounds wrong."
+  },
+  {
+    "id": "pat_24",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Checking",
+    "patternZh": "[ A ] 对不对？/ 好不好？/ 行不行？",
+    "patternZhTw": "[ A ] 對不對？/ 好不好？/ 行不行？",
+    "patternPy": "[ A ] duì bu duì? / hǎo bu hǎo? / xíng bu xíng?",
+    "patternEn": "[A], right? / Is [A] okay?",
+    "examples": [
+      {
+        "zh": "这样写，对不对？",
+        "zhTw": "這樣寫，對不對？",
+        "py": "Zhèyàng xiě, duì bu duì?",
+        "en": "Writing it this way — is that right?"
+      },
+      {
+        "zh": "我们六点见，好不好？",
+        "zhTw": "我們六點見，好不好？",
+        "py": "Wǒmen liù diǎn jiàn, hǎo bu hǎo?",
+        "en": "Let's meet at six — okay?"
+      },
+      {
+        "zh": "明天去，行不行？",
+        "zhTw": "明天去，行不行？",
+        "py": "Míngtiān qù, xíng bu xíng?",
+        "en": "Going tomorrow — is that okay?"
+      }
+    ],
+    "mistakeAlert": "Pick the pair that matches the verb: 对不对 (duì bú duì) for correctness, 好不好 (hǎo bù hǎo) for suggestions, 行不行 (xíng bù xíng) for feasibility. Mixing them sounds unnatural."
+  },
+  {
+    "id": "pat_25",
+    "isFree": true,
+    "category": "everyday",
+    "tag": "Everyday · Opinions",
+    "patternZh": "我觉得 [ Opinion ]",
+    "patternZhTw": "我覺得 [ Opinion ]",
+    "patternPy": "wǒ juéde [ Opinion ]",
+    "patternEn": "I think / I feel [opinion]",
+    "examples": [
+      {
+        "zh": "我觉得这个不错。",
+        "zhTw": "我覺得這個不錯。",
+        "py": "Wǒ juéde zhège búcuò.",
+        "en": "I think this one is pretty good."
+      },
+      {
+        "zh": "我觉得有点贵。",
+        "zhTw": "我覺得有點貴。",
+        "py": "Wǒ juéde yǒudiǎn guì.",
+        "en": "I think it's a bit expensive."
+      },
+      {
+        "zh": "我觉得可以试试。",
+        "zhTw": "我覺得可以試試。",
+        "py": "Wǒ juéde kěyǐ shìshi.",
+        "en": "I think it's worth a try."
+      }
+    ],
+    "mistakeAlert": "Don't say \"我觉得他是很好 (wǒ jué de tā shì hěn hǎo)\" — after 觉得 (jué de), use a full clause: 我觉得他很好 (wǒ jué de tā hěn hǎo). 觉得 (jué de) is followed by a statement, not a noun."
+  },
+  {
+    "id": "pat_26",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Comparing",
+    "patternZh": "[ A ] 比 [ B ] + Adjective",
+    "patternZhTw": "[ A ] 比 [ B ] + Adjective",
+    "patternPy": "[ A ] bǐ [ B ] + Adjective",
+    "patternEn": "[A] is more [adjective] than [B]",
+    "examples": [
+      {
+        "zh": "这个比那个便宜。",
+        "zhTw": "這個比那個便宜。",
+        "py": "Zhège bǐ nàge piányi.",
+        "en": "This one is cheaper than that one."
+      },
+      {
+        "zh": "今天比昨天冷。",
+        "zhTw": "今天比昨天冷。",
+        "py": "Jīntiān bǐ zuótiān lěng.",
+        "en": "Today is colder than yesterday."
+      },
+      {
+        "zh": "地铁比打车快。",
+        "zhTw": "地鐵比打車快。",
+        "py": "Dìtiě bǐ dǎchē kuài.",
+        "en": "The MRT is faster than taking a taxi."
+      }
+    ],
+    "mistakeAlert": "Don't add 很 (hěn) after 比 (bǐ) — \"比…很贵 (bǐ … hěn guì)\" is wrong. In a 比 (bǐ) sentence, the adjective stands alone: 比…贵 (bǐ … guì)."
+  },
+  {
+    "id": "pat_27",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Cause & Result",
+    "patternZh": "因为 [ A ]，所以 [ B ]",
+    "patternZhTw": "因為 [ A ]，所以 [ B ]",
+    "patternPy": "yīnwèi [ A ], suǒyǐ [ B ]",
+    "patternEn": "Because [A], so [B]",
+    "examples": [
+      {
+        "zh": "因为下雨，所以我没去。",
+        "zhTw": "因為下雨，所以我沒去。",
+        "py": "Yīnwèi xiàyǔ, suǒyǐ wǒ méi qù.",
+        "en": "Because it rained, I didn't go."
+      },
+      {
+        "zh": "因为太贵，所以没买。",
+        "zhTw": "因為太貴，所以沒買。",
+        "py": "Yīnwèi tài guì, suǒyǐ méi mǎi.",
+        "en": "Because it was too expensive, I didn't buy it."
+      },
+      {
+        "zh": "因为他忙，所以没来。",
+        "zhTw": "因為他忙，所以沒來。",
+        "py": "Yīnwèi tā máng, suǒyǐ méi lái.",
+        "en": "Because he was busy, he didn't come."
+      }
+    ],
+    "mistakeAlert": "In English you use either \"because\" or \"so\", not both. In Chinese, 因为…所以 (yīn wèi … suǒ yǐ)… often appear together — dropping 所以 (suǒ yǐ) is fine, but keeping both is natural."
+  },
+  {
+    "id": "pat_28",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Contrast",
+    "patternZh": "虽然 [ A ]，但是 [ B ]",
+    "patternZhTw": "雖然 [ A ]，但是 [ B ]",
+    "patternPy": "suīrán [ A ], dànshì [ B ]",
+    "patternEn": "Although [A], (but) [B]",
+    "examples": [
+      {
+        "zh": "虽然很贵，但是很好吃。",
+        "zhTw": "雖然很貴，但是很好吃。",
+        "py": "Suīrán hěn guì, dànshì hěn hǎochī.",
+        "en": "Although it's expensive, it's really tasty."
+      },
+      {
+        "zh": "虽然下雨，但是我们还是去了。",
+        "zhTw": "雖然下雨，但是我們還是去了。",
+        "py": "Suīrán xiàyǔ, dànshì wǒmen háishi qù le.",
+        "en": "Although it rained, we still went."
+      },
+      {
+        "zh": "虽然很累，但是很开心。",
+        "zhTw": "雖然很累，但是很開心。",
+        "py": "Suīrán hěn lèi, dànshì hěn kāixīn.",
+        "en": "Although I'm tired, I'm happy."
+      }
+    ],
+    "mistakeAlert": "Don't translate English \"although... but...\" as wrong — in Chinese, 虽然…但是 (suī rán … dàn shì)… is the natural pair. Dropping 但是 (dàn shì) is also fine, but keeping both is not an error."
+  },
+  {
+    "id": "pat_29",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Conditions",
+    "patternZh": "如果 [ A ]，就 [ B ]",
+    "patternZhTw": "如果 [ A ]，就 [ B ]",
+    "patternPy": "rúguǒ [ A ], jiù [ B ]",
+    "patternEn": "If [A], then [B]",
+    "examples": [
+      {
+        "zh": "如果下雨，我们就不去。",
+        "zhTw": "如果下雨，我們就不去。",
+        "py": "Rúguǒ xiàyǔ, wǒmen jiù bú qù.",
+        "en": "If it rains, we won't go."
+      },
+      {
+        "zh": "如果你有时间，就来吧。",
+        "zhTw": "如果你有時間，就來吧。",
+        "py": "Rúguǒ nǐ yǒu shíjiān, jiù lái ba.",
+        "en": "If you have time, come along."
+      },
+      {
+        "zh": "如果不舒服，就休息一下。",
+        "zhTw": "如果不舒服，就休息一下。",
+        "py": "Rúguǒ bù shūfu, jiù xiūxi yíxià.",
+        "en": "If you don't feel well, take a rest."
+      }
+    ],
+    "mistakeAlert": "Don't add 了 (le) inside the 如果 (rú guǒ) clause for future events — \"如果下雨了 (rú guǒ xià yǔ le)，我们就 (wǒ men jiù)…\" is okay in speech, but the clean frame is 如果…就 (rú guǒ … jiù)… without 了 (le)."
+  },
+  {
+    "id": "pat_30",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Preferences",
+    "patternZh": "我喜欢 [ Thing ]",
+    "patternZhTw": "我喜歡 [ Thing ]",
+    "patternPy": "wǒ xǐhuan [ Thing ]",
+    "patternEn": "I like [thing]",
+    "examples": [
+      {
+        "zh": "我喜欢喝茶。",
+        "zhTw": "我喜歡喝茶。",
+        "py": "Wǒ xǐhuan hē chá.",
+        "en": "I like drinking tea."
+      },
+      {
+        "zh": "我喜欢这个地方。",
+        "zhTw": "我喜歡這個地方。",
+        "py": "Wǒ xǐhuan zhège dìfang.",
+        "en": "I like this place."
+      },
+      {
+        "zh": "我不太喜欢辣的。",
+        "zhTw": "我不太喜歡辣的。",
+        "py": "Wǒ bú tài xǐhuan là de.",
+        "en": "I don't really like spicy food."
+      }
+    ],
+    "mistakeAlert": "For mild dislike, 不太喜欢 (bù tài xǐ huān) is much softer than 不喜欢 (bù xǐ huān). Saying 我不喜欢 (wǒ bù xǐ huān) directly can sound blunt when refusing food or an invitation."
+  },
+  {
+    "id": "pat_31",
+    "isFree": false,
+    "category": "requests",
+    "tag": "Requests · Please",
+    "patternZh": "请 [ Verb ]",
+    "patternZhTw": "請 [ Verb ]",
+    "patternPy": "qǐng [ Verb ]",
+    "patternEn": "Please [do something]",
+    "examples": [
+      {
+        "zh": "请稍等。",
+        "zhTw": "請稍等。",
+        "py": "Qǐng shāo děng.",
+        "en": "Please wait a moment."
+      },
+      {
+        "zh": "请给我一杯水。",
+        "zhTw": "請給我一杯水。",
+        "py": "Qǐng gěi wǒ yì bēi shuǐ.",
+        "en": "Please give me a glass of water."
+      },
+      {
+        "zh": "请再说一遍。",
+        "zhTw": "請再說一遍。",
+        "py": "Qǐng zài shuō yí biàn.",
+        "en": "Please say that again."
+      }
+    ],
+    "mistakeAlert": "请 (qǐng) is formal and slightly distant. In casual settings with friends, 麻烦你 (má fán nǐ)… or 能不能 (néng bù néng)… sounds warmer. Save 请 (qǐng) for service staff and formal situations."
+  },
+  {
+    "id": "pat_32",
+    "isFree": false,
+    "category": "requests",
+    "tag": "Requests · Trouble",
+    "patternZh": "麻烦你 [ Verb ]",
+    "patternZhTw": "麻煩你 [ Verb ]",
+    "patternPy": "máfan nǐ [ Verb ]",
+    "patternEn": "Sorry to trouble you, could you [verb]",
+    "examples": [
+      {
+        "zh": "麻烦你帮我拿一下。",
+        "zhTw": "麻煩你幫我拿一下。",
+        "py": "Máfan nǐ bāng wǒ ná yíxià.",
+        "en": "Sorry to trouble you — could you grab it for me?"
+      },
+      {
+        "zh": "麻烦你等一下。",
+        "zhTw": "麻煩你等一下。",
+        "py": "Máfan nǐ děng yíxià.",
+        "en": "Could you wait a moment, please?"
+      },
+      {
+        "zh": "麻烦你再说一次。",
+        "zhTw": "麻煩你再說一次。",
+        "py": "Máfan nǐ zài shuō yí cì.",
+        "en": "Sorry, could you say that once more?"
+      }
+    ],
+    "mistakeAlert": "麻烦你 (má fán nǐ) already carries \"sorry to trouble you\". Don't add 对不起 (duì bù qǐ) in front — \"对不起麻烦你 (duì bù qǐ má fán nǐ)\" sounds like you did something wrong."
+  },
+  {
+    "id": "pat_33",
+    "isFree": false,
+    "category": "requests",
+    "tag": "Requests · Help",
+    "patternZh": "可以帮我 [ Verb ] 吗？",
+    "patternZhTw": "可以幫我 [ Verb ] 嗎？",
+    "patternPy": "kěyǐ bāng wǒ [ Verb ] ma?",
+    "patternEn": "Could you help me [verb]?",
+    "examples": [
+      {
+        "zh": "可以帮我拍张照吗？",
+        "zhTw": "可以幫我拍張照嗎？",
+        "py": "Kěyǐ bāng wǒ pāi zhāng zhào ma?",
+        "en": "Could you help me take a photo?"
+      },
+      {
+        "zh": "可以帮我叫辆车吗？",
+        "zhTw": "可以幫我叫輛車嗎？",
+        "py": "Kěyǐ bāng wǒ jiào liàng chē ma?",
+        "en": "Could you help me call a car?"
+      },
+      {
+        "zh": "可以帮我看一下吗？",
+        "zhTw": "可以幫我看一下嗎？",
+        "py": "Kěyǐ bāng wǒ kàn yíxià ma?",
+        "en": "Could you take a look for me?"
+      }
+    ],
+    "mistakeAlert": "可以帮我…吗 (kě yǐ bāng wǒ … ma) is fine, but 能不能帮我 (néng bù néng bāng wǒ)…? is warmer and more common in speech. 可以…吗 (kě yǐ … ma) can sound slightly formal or like you're checking permission."
+  },
+  {
+    "id": "pat_34",
+    "isFree": false,
+    "category": "requests",
+    "tag": "Requests · Asking a Question",
+    "patternZh": "我想问一下 [ Question ]",
+    "patternZhTw": "我想問一下 [ Question ]",
+    "patternPy": "wǒ xiǎng wèn yíxià [ Question ]",
+    "patternEn": "I'd like to ask — [question]",
+    "examples": [
+      {
+        "zh": "我想问一下，这个怎么走？",
+        "zhTw": "我想問一下，這個怎麼走？",
+        "py": "Wǒ xiǎng wèn yíxià, zhège zěnme zǒu?",
+        "en": "I'd like to ask — how do I get to this place?"
+      },
+      {
+        "zh": "我想问一下，多少钱？",
+        "zhTw": "我想問一下，多少錢？",
+        "py": "Wǒ xiǎng wèn yíxià, duōshao qián?",
+        "en": "May I ask how much it is?"
+      },
+      {
+        "zh": "我想问一下，还有房间吗？",
+        "zhTw": "我想問一下，還有房間嗎？",
+        "py": "Wǒ xiǎng wèn yíxià, hái yǒu fángjiān ma?",
+        "en": "May I ask if there are still rooms available?"
+      }
+    ],
+    "mistakeAlert": "Don't say \"我想问你一个问题 (wǒ xiǎng wèn nǐ yí gè wèn tí)\" every time — it sounds heavy. 我想问一下 (wǒ xiǎng wèn yí xià) is the lightweight, natural opener for almost any question."
+  },
+  {
+    "id": "pat_35",
+    "isFree": false,
+    "category": "requests",
+    "tag": "Requests · Soft Apology",
+    "patternZh": "不好意思，[ Request ]",
+    "patternZhTw": "不好意思，[ Request ]",
+    "patternPy": "bù hǎoyìsi, [ Request ]",
+    "patternEn": "Sorry / Excuse me — [request]",
+    "examples": [
+      {
+        "zh": "不好意思，让一下。",
+        "zhTw": "不好意思，讓一下。",
+        "py": "Bù hǎoyìsi, ràng yíxià.",
+        "en": "Excuse me, could I get through?"
+      },
+      {
+        "zh": "不好意思，我来晚了。",
+        "zhTw": "不好意思，我來晚了。",
+        "py": "Bù hǎoyìsi, wǒ lái wǎn le.",
+        "en": "Sorry, I'm late."
+      },
+      {
+        "zh": "不好意思，可以再便宜一点吗？",
+        "zhTw": "不好意思，可以再便宜一點嗎？",
+        "py": "Bù hǎoyìsi, kěyǐ zài piányi yìdiǎn ma?",
+        "en": "Sorry — could you make it a little cheaper?"
+      }
+    ],
+    "mistakeAlert": "不好意思 (bù hǎo yì sī) is for small things: bumping into someone, interrupting, asking a favour. For a serious apology, use 对不起 (duì bù qǐ) or 真的很抱歉 (zhēn de hěn bào qiàn)."
+  },
+  {
+    "id": "pat_36",
+    "isFree": false,
+    "category": "requests",
+    "tag": "Requests · Asking Someone To",
+    "patternZh": "你能不能 [ Verb ]？",
+    "patternZhTw": "你能不能 [ Verb ]？",
+    "patternPy": "nǐ néng bu néng [ Verb ]?",
+    "patternEn": "Can you [verb]?",
+    "examples": [
+      {
+        "zh": "你能不能帮我一下？",
+        "zhTw": "你能不能幫我一下？",
+        "py": "Nǐ néng bu néng bāng wǒ yíxià?",
+        "en": "Can you give me a hand?"
+      },
+      {
+        "zh": "你能不能慢一点？",
+        "zhTw": "你能不能慢一點？",
+        "py": "Nǐ néng bu néng màn yìdiǎn?",
+        "en": "Can you slow down a bit?"
+      },
+      {
+        "zh": "你能不能明天来？",
+        "zhTw": "你能不能明天來？",
+        "py": "Nǐ néng bu néng míngtiān lái?",
+        "en": "Can you come tomorrow?"
+      }
+    ],
+    "mistakeAlert": "你能不能 (nǐ néng bù néng) can sound impatient if your tone is flat. Add 帮我 (bāng wǒ) or 一下 (yí xià) to soften it, or use 能不能麻烦你 (néng bù néng má fán nǐ)… for a more polite version."
+  },
+  {
+    "id": "pat_37",
+    "isFree": false,
+    "category": "requests",
+    "tag": "Requests · Inviting",
+    "patternZh": "要不要 [ Verb ]？",
+    "patternZhTw": "要不要 [ Verb ]？",
+    "patternPy": "yào bu yào [ Verb ]?",
+    "patternEn": "Do you want to [verb]? / How about [verb]?",
+    "examples": [
+      {
+        "zh": "要不要一起吃饭？",
+        "zhTw": "要不要一起吃飯？",
+        "py": "Yào bu yào yìqǐ chīfàn?",
+        "en": "Do you want to grab a meal together?"
+      },
+      {
+        "zh": "要不要喝点什么？",
+        "zhTw": "要不要喝點什麼？",
+        "py": "Yào bu yào hē diǎn shénme?",
+        "en": "Do you want something to drink?"
+      },
+      {
+        "zh": "要不要我帮你？",
+        "zhTw": "要不要我幫你？",
+        "py": "Yào bu yào wǒ bāng nǐ?",
+        "en": "Do you want me to help you?"
+      }
+    ],
+    "mistakeAlert": "要不要 (yào bù yào) is a low-pressure invitation. Don't use 你想不想 (nǐ xiǎng bù xiǎng) for offers — it can sound like you're probing their feelings. 要不要 (yào bù yào) is the natural offer frame."
+  },
+  {
+    "id": "pat_38",
+    "isFree": false,
+    "category": "requests",
+    "tag": "Requests · Suggesting Together",
+    "patternZh": "我们一起 [ Verb ] 吧",
+    "patternZhTw": "我們一起 [ Verb ] 吧",
+    "patternPy": "wǒmen yìqǐ [ Verb ] ba",
+    "patternEn": "Let's [verb] together",
+    "examples": [
+      {
+        "zh": "我们一起走吧。",
+        "zhTw": "我們一起走吧。",
+        "py": "Wǒmen yìqǐ zǒu ba.",
+        "en": "Let's go together."
+      },
+      {
+        "zh": "我们一起吃吧。",
+        "zhTw": "我們一起 eat 吧。",
+        "py": "Wǒmen yìqǐ chī ba.",
+        "en": "Let's eat together."
+      },
+      {
+        "zh": "我们一起想办法吧。",
+        "zhTw": "我們一起想辦法吧。",
+        "py": "Wǒmen yìqǐ xiǎng bànfǎ ba.",
+        "en": "Let's figure out a solution together."
+      }
+    ],
+    "mistakeAlert": "吧 (ba) at the end softens a suggestion into \"let's\". Without 吧 (ba), 我们一起走 (wǒ men yì qǐ zǒu) sounds like a command or a statement, not an invitation."
+  },
+  {
+    "id": "pat_39",
+    "isFree": false,
+    "category": "requests",
+    "tag": "Requests · Sequencing",
+    "patternZh": "你先 [ Verb ]，我再 [ Verb ]",
+    "patternZhTw": "你先 [ Verb ]，我再 [ Verb ]",
+    "patternPy": "nǐ xiān [ Verb ], wǒ zài [ Verb ]",
+    "patternEn": "You [verb] first, then I'll [verb]",
+    "examples": [
+      {
+        "zh": "你先走，我再等一会儿。",
+        "zhTw": "你先走，我再等一會兒。",
+        "py": "Nǐ xiān zǒu, wǒ zài děng yíhuìr.",
+        "en": "You go first — I'll wait a bit longer."
+      },
+      {
+        "zh": "你先吃，我再做一点。",
+        "zhTw": "你先吃，我再做一點。",
+        "py": "Nǐ xiān chī, wǒ zài zuò yìdiǎn.",
+        "en": "You eat first — I'll make a little more."
+      },
+      {
+        "zh": "你先看，我再看。",
+        "zhTw": "你先看，我再看。",
+        "py": "Nǐ xiān kàn, wǒ zài kàn.",
+        "en": "You look first, then I will."
+      }
+    ],
+    "mistakeAlert": "Don't confuse 再 (zài) (then / again) with 在 (zài) (at). In sequencing, it's 先…再 (xiān … zài)…, not 先…在 (xiān … zài)…."
+  },
+  {
+    "id": "pat_40",
+    "isFree": false,
+    "category": "requests",
+    "tag": "Requests · Let Me",
+    "patternZh": "让我 [ Verb ] 一下",
+    "patternZhTw": "讓我 [ Verb ] 一下",
+    "patternPy": "ràng wǒ [ Verb ] yíxià",
+    "patternEn": "Let me [verb] for a moment",
+    "examples": [
+      {
+        "zh": "让我看一下。",
+        "zhTw": "讓我看一下。",
+        "py": "Ràng wǒ kàn yíxià.",
+        "en": "Let me take a look."
+      },
+      {
+        "zh": "让我想一下。",
+        "zhTw": "讓我想一下。",
+        "py": "Ràng wǒ xiǎng yíxià.",
+        "en": "Let me think for a moment."
+      },
+      {
+        "zh": "让我试一下。",
+        "zhTw": "讓我試一下。",
+        "py": "Ràng wǒ shì yíxià.",
+        "en": "Let me give it a try."
+      }
+    ],
+    "mistakeAlert": "让我…一下 (ràng wǒ … yí xià) is for asking to do something yourself. Don't use it to ask someone else — \"让我帮你 (ràng wǒ bāng nǐ)\" sounds like you're insisting, not offering."
+  },
+  {
+    "id": "pat_41",
+    "isFree": false,
+    "category": "social",
+    "tag": "Social · Names",
+    "patternZh": "你叫什么名字？",
+    "patternZhTw": "你叫什麼名字？",
+    "patternPy": "nǐ jiào shénme míngzi?",
+    "patternEn": "What's your name?",
+    "examples": [
+      {
+        "zh": "你叫什么名字？",
+        "zhTw": "你叫什麼名字？",
+        "py": "Nǐ jiào shénme míngzi?",
+        "en": "What's your name?"
+      },
+      {
+        "zh": "请问你叫什么名字？",
+        "zhTw": "請問你叫什麼名字？",
+        "py": "Qǐngwèn nǐ jiào shénme míngzi?",
+        "en": "May I ask your name?"
+      },
+      {
+        "zh": "我应该怎么称呼你？",
+        "zhTw": "我應該怎麼稱呼你？",
+        "py": "Wǒ yīnggāi zěnme chēnghu nǐ?",
+        "en": "How should I address you?"
+      }
+    ],
+    "mistakeAlert": "你叫什么名字 (nǐ jiào shén me míng zì) is fine with peers, but to elders or clients, 您贵姓 (nín guì xìng) or 怎么称呼您 (zěn me chēng hū nín) is more polite. Don't use 你叫什么名字 (nǐ jiào shén me míng zì) with a boss on first meeting."
+  },
+  {
+    "id": "pat_42",
+    "isFree": false,
+    "category": "social",
+    "tag": "Social · Nationality",
+    "patternZh": "你是哪国人？",
+    "patternZhTw": "你是哪國人？",
+    "patternPy": "nǐ shì nǎ guó rén?",
+    "patternEn": "What nationality are you? / Where are you from?",
+    "examples": [
+      {
+        "zh": "你是哪国人？",
+        "zhTw": "你是哪國人？",
+        "py": "Nǐ shì nǎ guó rén?",
+        "en": "Where are you from?"
+      },
+      {
+        "zh": "你是从哪儿来的？",
+        "zhTw": "你是從哪兒來的？",
+        "py": "Nǐ shì cóng nǎr lái de?",
+        "en": "Where are you from?"
+      },
+      {
+        "zh": "你在哪儿长大？",
+        "zhTw": "你在哪兒長大？",
+        "py": "Nǐ zài nǎr zhǎngdà?",
+        "en": "Where did you grow up?"
+      }
+    ],
+    "mistakeAlert": "哪国人 (nǎ guó rén) asks nationality; 从哪儿来 (cóng nǎr lái) asks where you came from. For someone who grew up in one country but lives in another, 从哪儿来 (cóng nǎr lái) is often the safer question."
+  },
+  {
+    "id": "pat_43",
+    "isFree": false,
+    "category": "social",
+    "tag": "Social · Work",
+    "patternZh": "你做什么工作？",
+    "patternZhTw": "你做什麼工作？",
+    "patternPy": "nǐ zuò shénme gōngzuò?",
+    "patternEn": "What do you do for work?",
+    "examples": [
+      {
+        "zh": "你做什么工作？",
+        "zhTw": "你做什麼工作？",
+        "py": "Nǐ zuò shénme gōngzuò?",
+        "en": "What do you do?"
+      },
+      {
+        "zh": "我在一家科技公司工作。",
+        "zhTw": "我在一家科技公司工作。",
+        "py": "Wǒ zài yì jiā kējì gōngsī gōngzuò.",
+        "en": "I work at a tech company."
+      },
+      {
+        "zh": "我是做设计的。",
+        "zhTw": "我是做設計的。",
+        "py": "Wǒ shì zuò shèjì de.",
+        "en": "I work in design."
+      }
+    ],
+    "mistakeAlert": "Don't answer \"我是工程师工作 (wǒ shì gōng chéng shī gōng zuò)\" — pick one frame: 我是 (wǒ shì) + noun (我是工程师 (wǒ shì gōng chéng shī)) or 我做 (wǒ zuò) + noun (我做设计 (wǒ zuò shè jì)). Mixing 是 (shì) and 做 (zuò) sounds wrong."
+  },
+  {
+    "id": "pat_44",
+    "isFree": false,
+    "category": "social",
+    "tag": "Social · Home",
+    "patternZh": "你住在哪儿？",
+    "patternZhTw": "你住在哪兒？",
+    "patternPy": "nǐ zhù zài nǎr?",
+    "patternEn": "Where do you live?",
+    "examples": [
+      {
+        "zh": "你住在哪儿？",
+        "zhTw": "你住在哪兒？",
+        "py": "Nǐ zhù zài nǎr?",
+        "en": "Where do you live?"
+      },
+      {
+        "zh": "我住在市中心。",
+        "zhTw": "我住在市中心。",
+        "py": "Wǒ zhù zài shìzhōngxīn.",
+        "en": "I live downtown."
+      },
+      {
+        "zh": "你住得远吗？",
+        "zhTw": "你住得遠嗎？",
+        "py": "Nǐ zhù de yuǎn ma?",
+        "en": "Do you live far away?"
+      }
+    ],
+    "mistakeAlert": "住在 (zhù zài) needs the 在 (zài) before the place. Saying \"我住市中心 (wǒ zhù shì zhōng xīn)\" is understandable but slightly less natural than 我住在市中心 (wǒ zhù zài shì zhōng xīn)."
+  },
+  {
+    "id": "pat_45",
+    "isFree": false,
+    "category": "social",
+    "tag": "Social · Preferences",
+    "patternZh": "你喜不喜欢 [ Thing ]？",
+    "patternZhTw": "你喜不喜歡 [ Thing ]？",
+    "patternPy": "nǐ xǐ bu xǐhuan [ Thing ]?",
+    "patternEn": "Do you like [thing]?",
+    "examples": [
+      {
+        "zh": "你喜不喜欢吃辣的？",
+        "zhTw": "你喜不喜歡吃辣的？",
+        "py": "Nǐ xǐ bu xǐhuan chī là de?",
+        "en": "Do you like spicy food?"
+      },
+      {
+        "zh": "你喜不喜欢这个城市？",
+        "zhTw": "你喜不喜歡這個城市？",
+        "py": "Nǐ xǐ bu xǐhuan zhège chéngshì?",
+        "en": "Do you like this city?"
+      },
+      {
+        "zh": "你喜不喜欢喝茶？",
+        "zhTw": "你喜不喜歡喝茶？",
+        "py": "Nǐ xǐ bu xǐhuan hē chá?",
+        "en": "Do you like tea?"
+      }
+    ],
+    "mistakeAlert": "喜不喜欢 (xǐ bù xǐ huān) is the A-not-A form. Don't add 吗 (ma) — \"喜不喜欢吗 (xǐ bù xǐ huān ma)\" is a double question. Use either 喜不喜欢 (xǐ bù xǐ huān)…？ or 喜欢…吗 (xǐ huān … ma)？"
+  },
+  {
+    "id": "pat_46",
+    "isFree": false,
+    "category": "social",
+    "tag": "Social · Interest",
+    "patternZh": "我觉得 [ Thing ] 很有意思",
+    "patternZhTw": "我覺得 [ Thing ] 很有意思",
+    "patternPy": "wǒ juéde [ Thing ] hěn yǒu yìsi",
+    "patternEn": "I find [thing] really interesting",
+    "examples": [
+      {
+        "zh": "我觉得中文很有意思。",
+        "zhTw": "我覺得中文很有意思。",
+        "py": "Wǒ juéde Zhōngwén hěn yǒu yìsi.",
+        "en": "I find Chinese really interesting."
+      },
+      {
+        "zh": "我觉得这个展览很有意思。",
+        "zhTw": "我覺得這個展覽很有意思。",
+        "py": "Wǒ juéde zhège zhǎnlǎn hěn yǒu yìsi.",
+        "en": "I think this exhibition is really interesting."
+      },
+      {
+        "zh": "我觉得他的想法很有意思。",
+        "zhTw": "我覺得他的想法很有意思。",
+        "py": "Wǒ juéde tā de xiǎngfǎ hěn yǒu yìsi.",
+        "en": "I find his idea really interesting."
+      }
+    ],
+    "mistakeAlert": "有意思 (yǒu yì si) means \"interesting\", not \"meaningful\". Don't use it to mean \"meaningful\" — that's 有意义 (yǒu yì yì). Mixing them changes your compliment completely."
+  },
+  {
+    "id": "pat_47",
+    "isFree": false,
+    "category": "social",
+    "tag": "Social · Surprise",
+    "patternZh": "真的吗？",
+    "patternZhTw": "真的嗎？",
+    "patternPy": "zhēn de ma?",
+    "patternEn": "Really?",
+    "examples": [
+      {
+        "zh": "真的吗？我不知道。",
+        "zhTw": "真的嗎？我不知道。",
+        "py": "Zhēn de ma? Wǒ bù zhīdào.",
+        "en": "Really? I didn't know that."
+      },
+      {
+        "zh": "真的吗？太好了！",
+        "zhTw": "真的嗎？太好了！",
+        "py": "Zhēn de ma? Tài hǎo le!",
+        "en": "Really? That's great!"
+      },
+      {
+        "zh": "真的吗？我不太相信。",
+        "zhTw": "真的嗎？我不太相信。",
+        "py": "Zhēn de ma? Wǒ bú tài xiāngxìn.",
+        "en": "Really? I don't quite believe it."
+      }
+    ],
+    "mistakeAlert": "真的吗 (zhēn de ma) can sound skeptical if your tone drops. To show genuine surprise, raise your tone or add 哇 (wa) at the start. In text, add ！ to avoid sounding doubtful."
+  },
+  {
+    "id": "pat_48",
+    "isFree": false,
+    "category": "social",
+    "tag": "Social · Good News",
+    "patternZh": "太好了！",
+    "patternZhTw": "太好了！",
+    "patternPy": "tài hǎo le!",
+    "patternEn": "That's great!",
+    "examples": [
+      {
+        "zh": "太好了，我们成功了！",
+        "zhTw": "太好了，我們成功了！",
+        "py": "Tài hǎo le, wǒmen chénggōng le!",
+        "en": "That's great — we succeeded!"
+      },
+      {
+        "zh": "太好了，那就这么定了。",
+        "zhTw": "太好了，那就這麼定了。",
+        "py": "Tài hǎo le, nà jiù zhème dìng le.",
+        "en": "Great — then it's settled."
+      },
+      {
+        "zh": "太好了，我正好有时间。",
+        "zhTw": "太好了，我正好有時間。",
+        "py": "Tài hǎo le, wǒ zhènghǎo yǒu shíjiān.",
+        "en": "Great — I happen to have time."
+      }
+    ],
+    "mistakeAlert": "太好了 (tài hǎo le) is for genuine good news. Don't use it to acknowledge bad news politely — for that, 好的 (hǎo de) or 知道了 (zhī dào le) is safer."
+  },
+  {
+    "id": "pat_49",
+    "isFree": false,
+    "category": "social",
+    "tag": "Social · Realization",
+    "patternZh": "怪不得 [ Observation ]，原来 [ Reason ]",
+    "patternZhTw": "怪不得 [ Observation ]，原來 [ Reason ]",
+    "patternPy": "guàibude [ Observation ], yuánlái [ Reason ]",
+    "patternEn": "No wonder..., turns out...",
+    "examples": [
+      {
+        "zh": "怪不得这家店天天排队，原来味道这么正宗。",
+        "zhTw": "怪不得這家店天天排隊，原來味道這麼正宗。",
+        "py": "Guàibude zhè jiā diàn tiāntiān páiduì, yuánlái wèidào zhème zhèngzōng.",
+        "en": "No wonder there's a line out the door every day — turns out the food is this authentic."
+      },
+      {
+        "zh": "怪不得你中文说得这么好，原来在这里待了五年。",
+        "zhTw": "怪不得你中文說得這麼好，原來在這裡待了五年。",
+        "py": "Guàibude nǐ Zhōngwén shuō de zhème hǎo, yuánlái zài zhèlǐ dāi le wǔ nián.",
+        "en": "No wonder your Mandarin is so good — turns out you've been living here for five years."
+      },
+      {
+        "zh": "怪不得今天这么冷，原来昨晚降温了。",
+        "zhTw": "怪不得今天這麼冷，原來昨晚降溫了。",
+        "py": "Guàibude jīntiān zhème lěng, yuánlái zuówǎn jiàngwēn le.",
+        "en": "No wonder it's so cold today — turns out the temperature dropped last night."
+      }
+    ],
+    "mistakeAlert": "Using 因为 (yīn wèi) here sounds like a grammar drill. Native speakers almost always pair 怪不得 (guài bù dé) with 原来 (yuán lái) when reacting to new information in casual conversation."
+  },
+  {
+    "id": "pat_50",
+    "isFree": false,
+    "category": "social",
+    "tag": "Social · Rare Occasion",
+    "patternZh": "难得 [ Occasion ]，[ Action ]",
+    "patternZhTw": "難得 [ Occasion ]，[ Action ]",
+    "patternPy": "nándé [ Occasion ], [ Action ]",
+    "patternEn": "Since it's a rare chance that..., let's...",
+    "examples": [
+      {
+        "zh": "难得大家聚这么齐，今天一定要多喝两杯。",
+        "zhTw": "難得大家聚這麼齊，今天一定要多喝兩杯。",
+        "py": "Nándé dàjiā jù zhème qí, jīntiān yídìng yào duō hē liǎng bēi.",
+        "en": "It's rare to get everyone together like this — we definitely have to have a few drinks today."
+      },
+      {
+        "zh": "难得你来一趟，这顿饭无论如何我来请。",
+        "zhTw": "難得你來一趟，這頓飯無論如何我來請。",
+        "py": "Nándé nǐ lái yí tàng, zhè dùn fàn wúlùn rúhé wǒ lái qǐng.",
+        "en": "Since you rarely make it out here, I insist on treating you to this meal no matter what."
+      },
+      {
+        "zh": "难得周末天气这么好，出去走走吧。",
+        "zhTw": "難得週末天氣這麼好，出去走走吧。",
+        "py": "Nándé zhōumò tiānqì zhème hǎo, chūqù zǒuzou ba.",
+        "en": "It's rare to have such great weather on a weekend — let's head out for a walk."
+      }
+    ],
+    "mistakeAlert": "Don't translate \"rare\" as 很少 (hěn shǎo) here — \"很少我们见面 (hěn shǎo wǒ men jiàn miàn)\" sounds unnatural. 难得 (nán dé) carries warmth, appreciation, and social grace."
+  },
+  {
+    "id": "pat_51",
+    "isFree": true,
+    "category": "workplace",
+    "tag": "Workplace · Clarifying",
+    "patternZh": "不是 [ A ]，而是 [ B ]",
+    "patternZhTw": "不是 [ A ]，而是 [ B ]",
+    "patternPy": "bú shì [ A ], ér shì [ B ]",
+    "patternEn": "Not A, rather B — to reframe or clarify diplomatically",
+    "examples": [
+      {
+        "zh": "这不是钱的问题，而是信任的问题。",
+        "zhTw": "這不是錢的問題，而是信任的問題。",
+        "py": "Zhè bú shì qián de wèntí, ér shì xìnrèn de wèntí.",
+        "en": "This isn't a money issue; it's a matter of trust."
+      },
+      {
+        "zh": "我不是反对这个方案，而是觉得时间太紧了。",
+        "zhTw": "我不是反對這個方案，而是覺得時間太緊了。",
+        "py": "Wǒ bú shì fǎnduì zhège fāng'àn, ér shì juéde shíjiān tài jǐn le.",
+        "en": "I'm not against this plan; I just think the timeline is too tight."
+      },
+      {
+        "zh": "他不是不想去，而是实在抽不开身。",
+        "zhTw": "他不是不想去，而是實在抽不開身。",
+        "py": "Tā bú shì bù xiǎng qù, ér shì shízài chōu bù kāi shēn.",
+        "en": "It's not that he doesn't want to go; he genuinely can't get away."
+      }
+    ],
+    "mistakeAlert": "Beginners often split this into two clunky sentences (\"我不想……我想 (wǒ bù xiǎng …… wǒ xiǎng)……\"). Keeping 不是…而是 (bú shì … ér shì)… in one breath sounds calm, objective, and professional."
+  },
+  {
+    "id": "pat_52",
+    "isFree": false,
+    "category": "workplace",
+    "tag": "Workplace · Pushing Back",
+    "patternZh": "按理说 [ Rule ]，不过 [ Reality ]",
+    "patternZhTw": "按理說 [ Rule ]，不過 [ Reality ]",
+    "patternPy": "àn lǐ shuō [ Rule ], búguò [ Reality ]",
+    "patternEn": "Logically / Normally..., however...",
+    "examples": [
+      {
+        "zh": "按理说今天应该出结果了，不过系统还在维护。",
+        "zhTw": "按理說今天應該出結果了，不過系統還在維護。",
+        "py": "Àn lǐ shuō jīntiān yīnggāi chū jiéguǒ le, búguò xìtǒng hái zài wéihù.",
+        "en": "Logically the results should be out today, though the system is still under maintenance."
+      },
+      {
+        "zh": "按理说这事不归我管，不过我可以先帮你问问。",
+        "zhTw": "按理說這事不歸我管，不過我可以先幫你問問。",
+        "py": "Àn lǐ shuō zhè shì bù guī wǒ guǎn, búguò wǒ kěyǐ xiān bāng nǐ wènwen.",
+        "en": "Technically this isn't under my scope, though I can help ask around for you first."
+      },
+      {
+        "zh": "按理说预算已经批了，不过财务那边还没走完流程。",
+        "zhTw": "按理說預算已經批了，不過財務那邊還沒走完流程。",
+        "py": "Àn lǐ shuō yùsuàn yǐjīng pī le, búguò cáiwù nàbiān hái méi zǒu wán liúchéng.",
+        "en": "In theory the budget is approved, though finance hasn't finished processing it yet."
+      }
+    ],
+    "mistakeAlert": "Avoid starting with a blunt 但是 (dàn shì) when talking to colleagues or clients. 按理说…不过 (àn lǐ shuō … bù guò)… softens the pushback by showing you understand the rules first."
+  },
+  {
+    "id": "pat_53",
+    "isFree": false,
+    "category": "workplace",
+    "tag": "Workplace · Starting a Task",
+    "patternZh": "我先 [ Verb ] 一下",
+    "patternZhTw": "我先 [ Verb ] 一下",
+    "patternPy": "wǒ xiān [ Verb ] yíxià",
+    "patternEn": "Let me [verb] first",
+    "examples": [
+      {
+        "zh": "我先看一下资料。",
+        "zhTw": "我先看一下資料。",
+        "py": "Wǒ xiān kàn yíxià zīliào.",
+        "en": "Let me look at the materials first."
+      },
+      {
+        "zh": "我先确认一下时间。",
+        "zhTw": "我先確認一下時間。",
+        "py": "Wǒ xiān quèrèn yíxià shíjiān.",
+        "en": "Let me confirm the time first."
+      },
+      {
+        "zh": "我先跟团队讨论一下。",
+        "zhTw": "我先跟團隊討論一下。",
+        "py": "Wǒ xiān gēn tuánduì tǎolùn yíxià.",
+        "en": "Let me discuss it with the team first."
+      }
+    ],
+    "mistakeAlert": "我先…一下 (wǒ xiān … yí xià) signals a small, bounded action. Don't use it for long tasks — \"我先做这个项目一下 (wǒ xiān zuò zhè ge xiàng mù yí xià)\" sounds odd. Use 我先开始做 (wǒ xiān kāi shǐ zuò)… for larger work."
+  },
+  {
+    "id": "pat_54",
+    "isFree": false,
+    "category": "workplace",
+    "tag": "Workplace · Deadlines",
+    "patternZh": "这个 [ Item ] 什么时候能好？",
+    "patternZhTw": "這個 [ Item ] 什麼時候能好？",
+    "patternPy": "zhège [ Item ] shénme shíhou néng hǎo?",
+    "patternEn": "When will this [item] be ready?",
+    "examples": [
+      {
+        "zh": "这个报告什么时候能好？",
+        "zhTw": "這個報告什麼時候能好？",
+        "py": "Zhège bàogào shénme shíhou néng hǎo?",
+        "en": "When will this report be ready?"
+      },
+      {
+        "zh": "这个设计什么时候能好？",
+        "zhTw": "這個設計什麼時候能好？",
+        "py": "Zhège shèjì shénme shíhou néng hǎo?",
+        "en": "When will this design be ready?"
+      },
+      {
+        "zh": "这个功能什么时候能上线？",
+        "zhTw": "這個功能什麼時候能上線？",
+        "py": "Zhège gōngnéng shénme shíhou néng shàngxiàn?",
+        "en": "When will this feature go live?"
+      }
+    ],
+    "mistakeAlert": "能好 (néng hǎo) is casual for \"be ready/done\". In formal emails, use 什么时候可以完成 (shén me shí hòu kě yǐ wán chéng) — 能好 (néng hǎo) can sound too relaxed with clients."
+  },
+  {
+    "id": "pat_55",
+    "isFree": false,
+    "category": "workplace",
+    "tag": "Workplace · Confirming Details",
+    "patternZh": "麻烦你确认一下 [ Detail ]",
+    "patternZhTw": "麻煩你確認一下 [ Detail ]",
+    "patternPy": "máfan nǐ quèrèn yíxià [ Detail ]",
+    "patternEn": "Could you please confirm [detail]",
+    "examples": [
+      {
+        "zh": "麻烦你确认一下地址。",
+        "zhTw": "麻煩你確認一下地址。",
+        "py": "Máfan nǐ quèrèn yíxià dìzhǐ.",
+        "en": "Could you please confirm the address?"
+      },
+      {
+        "zh": "麻烦你确认一下时间。",
+        "zhTw": "麻煩你確認一下時間。",
+        "py": "Máfan nǐ quèrèn yíxià shíjiān.",
+        "en": "Could you please confirm the time?"
+      },
+      {
+        "zh": "麻烦你确认一下金额。",
+        "zhTw": "麻煩你確認一下金額。",
+        "py": "Máfan nǐ quèrèn yíxià jīn'é.",
+        "en": "Could you please confirm the amount?"
+      }
+    ],
+    "mistakeAlert": "确认一下 (què rèn yí xià) is softer than 确认 (què rèn). Without 一下 (yí xià), 麻烦你确认地址 (má fán nǐ què rèn dì zhǐ) sounds like an order. The 一下 (yí xià) makes it a polite request."
+  },
+  {
+    "id": "pat_56",
+    "isFree": false,
+    "category": "workplace",
+    "tag": "Workplace · Scheduling",
+    "patternZh": "我们 [ Time ] 开会",
+    "patternZhTw": "我們 [ Time ] 開會",
+    "patternPy": "wǒmen [ Time ] kāihuì",
+    "patternEn": "We'll have a meeting [time]",
+    "examples": [
+      {
+        "zh": "我们明天上午开会。",
+        "zhTw": "我們明天上午開會。",
+        "py": "Wǒmen míngtiān shàngwǔ kāihuì.",
+        "en": "We'll have a meeting tomorrow morning."
+      },
+      {
+        "zh": "我们十点开会。",
+        "zhTw": "我們十點開會。",
+        "py": "Wǒmen shí diǎn kāihuì.",
+        "en": "We'll meet at ten."
+      },
+      {
+        "zh": "我们下周找个时间开会吧。",
+        "zhTw": "我們下週找個時間開會吧。",
+        "py": "Wǒmen xià zhōu zhǎo ge shíjiān kāihuì ba.",
+        "en": "Let's find a time to meet next week."
+      }
+    ],
+    "mistakeAlert": "Time expressions go before the verb in Chinese: 我们明天开会 (wǒ men míng tiān kāi huì), not 我们开会明天 (wǒ men kāi huì míng tiān). Putting time at the end is a classic English word-order error."
+  },
+  {
+    "id": "pat_57",
+    "isFree": false,
+    "category": "workplace",
+    "tag": "Workplace · Agreeing",
+    "patternZh": "我同意 / 我不同意",
+    "patternZhTw": "我同意 / 我不同意",
+    "patternPy": "wǒ tóngyì / wǒ bù tóngyì",
+    "patternEn": "I agree / I disagree",
+    "examples": [
+      {
+        "zh": "我同意这个方案。",
+        "zhTw": "我同意這個方案。",
+        "py": "Wǒ tóngyì zhège fāng'àn.",
+        "en": "I agree with this plan."
+      },
+      {
+        "zh": "我不同意这个做法。",
+        "zhTw": "我不同意這個做法。",
+        "py": "Wǒ bù tóngyì zhège zuòfǎ.",
+        "en": "I disagree with this approach."
+      },
+      {
+        "zh": "我基本同意，不过有一点想补充。",
+        "zhTw": "我基本同意，不過有一點想補充。",
+        "py": "Wǒ jīběn tóngyì, búguò yǒu yìdiǎn xiǎng bǔchōng.",
+        "en": "I mostly agree, though I'd like to add one point."
+      }
+    ],
+    "mistakeAlert": "我不同意 (wǒ bù tóng yì) is direct and can feel confrontational. In meetings, 我有一点不同看法 (wǒ yǒu yì diǎn bù tóng kàn fǎ) or 我基本同意 (wǒ jī běn tóng yì)，不过 (bù guò)… softens disagreement without losing clarity."
+  },
+  {
+    "id": "pat_58",
+    "isFree": false,
+    "category": "workplace",
+    "tag": "Workplace · Possibility",
+    "patternZh": "有没有可能 [ Verb ]？",
+    "patternZhTw": "有沒有可能 [ Verb ]？",
+    "patternPy": "yǒu méi yǒu kěnéng [ Verb ]?",
+    "patternEn": "Is it possible to [verb]?",
+    "examples": [
+      {
+        "zh": "有没有可能提前一天？",
+        "zhTw": "有沒有可能提前一天？",
+        "py": "Yǒu méi yǒu kěnéng tíqián yì tiān?",
+        "en": "Is it possible to move it one day earlier?"
+      },
+      {
+        "zh": "有没有可能再便宜一点？",
+        "zhTw": "有沒有可能再便宜一點？",
+        "py": "Yǒu méi yǒu kěnéng zài piányi yìdiǎn?",
+        "en": "Is it possible to make it a little cheaper?"
+      },
+      {
+        "zh": "有没有可能换一个时间？",
+        "zhTw": "有沒有可能換一個時間？",
+        "py": "Yǒu méi yǒu kěnéng huàn yí ge shíjiān?",
+        "en": "Is it possible to change to another time?"
+      }
+    ],
+    "mistakeAlert": "有没有可能 (yǒu méi yǒu kě néng) is a soft way to propose a change without pressuring. Don't say 可不可以可能 (kě bù kě yǐ kě néng) — that's a double modal and sounds wrong."
+  },
+  {
+    "id": "pat_59",
+    "isFree": false,
+    "category": "workplace",
+    "tag": "Workplace · Buying Time",
+    "patternZh": "我需要 [ Time ] 考虑一下",
+    "patternZhTw": "我需要 [ Time ] 考慮一下",
+    "patternPy": "wǒ xūyào [ Time ] kǎolǜ yíxià",
+    "patternEn": "I need [time] to think it over",
+    "examples": [
+      {
+        "zh": "我需要一点时间考虑一下。",
+        "zhTw": "我需要一點時間考慮一下。",
+        "py": "Wǒ xūyào yìdiǎn shíjiān kǎolǜ yíxià.",
+        "en": "I need a little time to think it over."
+      },
+      {
+        "zh": "我需要两天考虑一下。",
+        "zhTw": "我需要兩天考慮一下。",
+        "py": "Wǒ xūyào liǎng tiān kǎolǜ yíxià.",
+        "en": "I need two days to think it over."
+      },
+      {
+        "zh": "我需要跟家人商量一下。",
+        "zhTw": "我需要跟家人商量一下。",
+        "py": "Wǒ xūyào gēn jiārén shāngliang yíxià.",
+        "en": "I need to discuss it with my family."
+      }
+    ],
+    "mistakeAlert": "考虑一下 (kǎo lǜ yí xià) is polite and clear. Don't say 我想想 (wǒ xiǎng xiǎng) without a time frame in a work context — it can sound like you're brushing the person off."
+  },
+  {
+    "id": "pat_60",
+    "isFree": false,
+    "category": "workplace",
+    "tag": "Workplace · Appreciation",
+    "patternZh": "辛苦了",
+    "patternZhTw": "辛苦了",
+    "patternPy": "xīnkǔ le",
+    "patternEn": "Thanks for your hard work",
+    "examples": [
+      {
+        "zh": "辛苦了，早点休息。",
+        "zhTw": "辛苦了，早點休息。",
+        "py": "Xīnkǔ le, zǎo diǎn xiūxi.",
+        "en": "Thanks for your hard work — get some rest early."
+      },
+      {
+        "zh": "大家辛苦了！",
+        "zhTw": "大家辛苦了！",
+        "py": "Dàjiā xīnkǔ le!",
+        "en": "Thanks for the hard work, everyone!"
+      },
+      {
+        "zh": "这次真的辛苦你了。",
+        "zhTw": "這次真的辛苦你了。",
+        "py": "Zhè cì zhēn de xīnkǔ nǐ le.",
+        "en": "You really worked hard on this one."
+      }
+    ],
+    "mistakeAlert": "辛苦了 (xīn kǔ le) is for acknowledging effort, not a general \"thank you\". Don't say it when someone gives you a gift — use 谢谢 (xiè xiè) instead."
+  },
+  {
+    "id": "pat_61",
+    "isFree": false,
+    "category": "spoken",
+    "tag": "Spoken · Getting to the Point",
+    "patternZh": "说白了就是 [ Core Truth ]",
+    "patternZhTw": "說白了就是 [ Core Truth ]",
+    "patternPy": "shuō bái le jiù shì [ Core Truth ]",
+    "patternEn": "To put it bluntly / Basically, it's just...",
+    "examples": [
+      {
+        "zh": "说白了就是预算不够，其他都是借口。",
+        "zhTw": "說白了就是預算不夠，其他都是藉口。",
+        "py": "Shuō bái le jiù shì yùsuàn bú gòu, qítā dōu shì jièkǒu.",
+        "en": "To put it bluntly, there's just not enough budget — everything else is an excuse."
+      },
+      {
+        "zh": "这事说白了就是沟通没到位。",
+        "zhTw": "這事說白了就是溝通沒到位。",
+        "py": "Zhè shì shuō bái le jiù shì gōutōng méi dàowèi.",
+        "en": "Basically, this whole thing comes down to poor communication."
+      },
+      {
+        "zh": "他忙了半天，说白了就是在做无用功。",
+        "zhTw": "他忙了半天，說白了就是在做無用功。",
+        "py": "Tā máng le bàntiān, shuō bái le jiù shì zài zuò wúyònggōng.",
+        "en": "He's been busy all day, but frankly he's just spinning his wheels."
+      }
+    ],
+    "mistakeAlert": "Textbooks teach 总而言之 (zǒng ér yán zhī), which sounds like a formal speech. In real life, 说白了就是 (shuō bái le jiù shì) instantly makes you sound like an insider cutting through jargon."
+  },
+  {
+    "id": "pat_62",
+    "isFree": false,
+    "category": "spoken",
+    "tag": "Spoken · Emphasis",
+    "patternZh": "连 [ Extreme Example ] 都 / 也 [ Verb ]",
+    "patternZhTw": "連 [ Extreme Example ] 都 / 也 [ Verb ]",
+    "patternPy": "lián [ Extreme Example ] dōu / yě [ Verb ]",
+    "patternEn": "Even X does/doesn't...",
+    "examples": [
+      {
+        "zh": "他忙得连午饭都顾不上吃。",
+        "zhTw": "他忙得連午飯都顧不上吃。",
+        "py": "Tā máng de lián wǔfàn dōu gùbushàng chī.",
+        "en": "He's so busy he didn't even have time for lunch."
+      },
+      {
+        "zh": "这么简单的道理，连小孩都懂。",
+        "zhTw": "這麼簡單的道理，連小孩都懂。",
+        "py": "Zhème jiǎndān de dàolǐ, lián xiǎohái dōu dǒng.",
+        "en": "Even a child understands a principle this simple."
+      },
+      {
+        "zh": "我最近累得连话都不想说了。",
+        "zhTw": "我最近累得連話都不想說了。",
+        "py": "Wǒ zuìjìn lèi de lián huà dōu bù xiǎng shuō le.",
+        "en": "I've been so tired lately I don't even feel like talking."
+      }
+    ],
+    "mistakeAlert": "Beginners forget the mandatory partner 都 (dōu) or 也 (yě) after 连 (lián) — saying 连他不知道 (lián tā bù zhī dào) instead of 连他都不知道 (lián tā dōu bù zhī dào). Keeping 连…都 (lián … dōu)… locked together fixes 90% of emphasis errors."
+  },
+  {
+    "id": "pat_63",
+    "isFree": false,
+    "category": "spoken",
+    "tag": "Spoken · The More, The More",
+    "patternZh": "越 [ A ] 越 [ B ]",
+    "patternZhTw": "越 [ A ] 越 [ B ]",
+    "patternPy": "yuè [ A ] yuè [ B ]",
+    "patternEn": "The more [A], the more [B]",
+    "examples": [
+      {
+        "zh": "越便宜越好。",
+        "zhTw": "越便宜越好。",
+        "py": "Yuè piányi yuè hǎo.",
+        "en": "The cheaper, the better."
+      },
+      {
+        "zh": "越学越有意思。",
+        "zhTw": "越學越有意思。",
+        "py": "Yuè xué yuè yǒu yìsi.",
+        "en": "The more I learn, the more interesting it gets."
+      },
+      {
+        "zh": "天气越冷，人越不想出门。",
+        "zhTw": "天氣越冷，人越不想出門。",
+        "py": "Tiānqì yuè lěng, rén yuè bù xiǎng chūmén.",
+        "en": "The colder the weather, the less people want to go out."
+      }
+    ],
+    "mistakeAlert": "Don't say 越贵越买不起想 (yuè guì yuè mǎi bù qǐ xiǎng) — keep each 越 (yuè) directly before its adjective or verb. 越…越 (yuè … yuè)… links two changes, not three."
+  },
+  {
+    "id": "pat_64",
+    "isFree": false,
+    "category": "spoken",
+    "tag": "Spoken · As Soon As",
+    "patternZh": "一 [ Verb ] 就 [ Result ]",
+    "patternZhTw": "一 [ Verb ] 就 [ Result ]",
+    "patternPy": "yī [ Verb ] jiù [ Result ]",
+    "patternEn": "As soon as [verb], [result]",
+    "examples": [
+      {
+        "zh": "我一到家就给你打电话。",
+        "zhTw": "我一到家就給你打電話。",
+        "py": "Wǒ yí dào jiā jiù gěi nǐ dǎ diànhuà.",
+        "en": "I'll call you as soon as I get home."
+      },
+      {
+        "zh": "他一说我就明白了。",
+        "zhTw": "他一說我就明白了。",
+        "py": "Tā yì shuō wǒ jiù míngbai le.",
+        "en": "As soon as he said it, I understood."
+      },
+      {
+        "zh": "一到周末我就想休息。",
+        "zhTw": "一到週末我就想休息。",
+        "py": "Yí dào zhōumò wǒ jiù xiǎng xiūxi.",
+        "en": "As soon as the weekend comes, I just want to rest."
+      }
+    ],
+    "mistakeAlert": "一 (yī) changes tone before a verb: yì / yí / yī depending on the next syllable. Don't write 一 (yī) as yī in every phrase — in 一…就 (yī … jiù)… it's usually yì or yí."
+  },
+  {
+    "id": "pat_65",
+    "isFree": false,
+    "category": "spoken",
+    "tag": "Spoken · Besides",
+    "patternZh": "除了 [ A ] 以外，还 [ B ]",
+    "patternZhTw": "除了 [ A ] 以外，還 [ B ]",
+    "patternPy": "chúle [ A ] yǐwài, hái [ B ]",
+    "patternEn": "Besides [A], also [B]",
+    "examples": [
+      {
+        "zh": "除了中文，我还在学日语。",
+        "zhTw": "除了中文，我還在學日語。",
+        "py": "Chúle Zhōngwén, wǒ hái zài xué Rìyǔ.",
+        "en": "Besides Chinese, I'm also learning Japanese."
+      },
+      {
+        "zh": "除了周末，我平时都很忙。",
+        "zhTw": "除了週末，我平時都很忙。",
+        "py": "Chúle zhōumò, wǒ píngshí dōu hěn máng.",
+        "en": "Besides weekends, I'm busy most of the time."
+      },
+      {
+        "zh": "除了他，其他人都来了。",
+        "zhTw": "除了他，其他人都來了。",
+        "py": "Chúle tā, qítā rén dōu lái le.",
+        "en": "Everyone came except him."
+      }
+    ],
+    "mistakeAlert": "除了…以外 (chú le … yǐ wài) can mean \"besides\" (including) or \"except\" (excluding). The difference is 还 (hái)/都 (dōu): 除了 (chú le)A，还 (hái)B = besides; 除了 (chú le)A，都 (dōu)B = except."
+  },
+  {
+    "id": "pat_66",
+    "isFree": false,
+    "category": "spoken",
+    "tag": "Spoken · From Someone's Perspective",
+    "patternZh": "对 [ Person ] 来说，[ Statement ]",
+    "patternZhTw": "對 [ Person ] 來說，[ Statement ]",
+    "patternPy": "duì [ Person ] lái shuō, [ Statement ]",
+    "patternEn": "For [person], [statement]",
+    "examples": [
+      {
+        "zh": "对我来说，中文不难。",
+        "zhTw": "對我來說，中文不難。",
+        "py": "Duì wǒ lái shuō, Zhōngwén bù nán.",
+        "en": "For me, Chinese isn't hard."
+      },
+      {
+        "zh": "对新手来说，这个有点复杂。",
+        "zhTw": "對新手來說，這個有點複雜。",
+        "py": "Duì xīnshǒu lái shuō, zhège yǒudiǎn fùzá.",
+        "en": "For beginners, this is a bit complicated."
+      },
+      {
+        "zh": "对他来说，钱不是问题。",
+        "zhTw": "對他來說，錢不是問題。",
+        "py": "Duì tā lái shuō, qián bú shì wèntí.",
+        "en": "For him, money isn't an issue."
+      }
+    ],
+    "mistakeAlert": "对…来说 (duì … lái shuō) is only for people or groups, not things. Don't say 对这个菜来说 (duì zhè ge cài lái shuō) — use 对这道菜而言 (duì zhè dào cài ér yán) or just 这道菜 (zhè dào cài)."
+  },
+  {
+    "id": "pat_67",
+    "isFree": false,
+    "category": "spoken",
+    "tag": "Spoken · Concession",
+    "patternZh": "[ A ] 是 [ A ]，就是 [ B ]",
+    "patternZhTw": "[ A ] 是 [ A ]，就是 [ B ]",
+    "patternPy": "[ A ] shì [ A ], jiù shì [ B ]",
+    "patternEn": "[A] is indeed [A], but [B]",
+    "examples": [
+      {
+        "zh": "便宜是便宜，就是有点旧。",
+        "zhTw": "便宜是便宜，就是有點舊。",
+        "py": "Piányi shì piányi, jiù shì yǒudiǎn jiù.",
+        "en": "It's cheap, sure, but it's a bit old."
+      },
+      {
+        "zh": "好吃是好吃，就是太贵了。",
+        "zhTw": "好吃是好吃，就是太貴了。",
+        "py": "Hǎochī shì hǎochī, jiù shì tài guì le.",
+        "en": "It's tasty, sure, but it's too expensive."
+      },
+      {
+        "zh": "近是近，就是有点吵。",
+        "zhTw": "近是近，就是有點吵。",
+        "py": "Jìn shì jìn, jiù shì yǒudiǎn chǎo.",
+        "en": "It's close, sure, but it's a bit noisy."
+      }
+    ],
+    "mistakeAlert": "This frame concedes a point, then adds a drawback. Don't use it for pure praise — 好吃是好吃 (hǎo chī shì hǎo chī)，就是 (jiù shì)… always signals a \"but\"."
+  },
+  {
+    "id": "pat_68",
+    "isFree": false,
+    "category": "spoken",
+    "tag": "Spoken · Maybe",
+    "patternZh": "说不定 [ Possibility ]",
+    "patternZhTw": "說不定 [ Possibility ]",
+    "patternPy": "shuōbudìng [ Possibility ]",
+    "patternEn": "Maybe / Perhaps [possibility]",
+    "examples": [
+      {
+        "zh": "说不定他已经走了。",
+        "zhTw": "說不定他已經走了。",
+        "py": "Shuōbudìng tā yǐjīng zǒu le.",
+        "en": "Maybe he's already left."
+      },
+      {
+        "zh": "说不定明天会下雨。",
+        "zhTw": "說不定明天會下雨。",
+        "py": "Shuōbudìng míngtiān huì xiàyǔ.",
+        "en": "Maybe it'll rain tomorrow."
+      },
+      {
+        "zh": "说不定这是个好机会。",
+        "zhTw": "說不定這是個好機會。",
+        "py": "Shuōbudìng zhè shì ge hǎo jīhuì.",
+        "en": "Maybe this is a good opportunity."
+      }
+    ],
+    "mistakeAlert": "说不定 (shuō bù dìng) is more casual than 也许 (yě xǔ) or 可能 (kě néng). Don't use it in formal writing — for reports, use 可能 (kě néng) or 或许 (huò xǔ)."
+  },
+  {
+    "id": "pat_69",
+    "isFree": false,
+    "category": "spoken",
+    "tag": "Spoken · Anyway",
+    "patternZh": "反正 [ Statement ]",
+    "patternZhTw": "反正 [ Statement ]",
+    "patternPy": "fǎnzhèng [ Statement ]",
+    "patternEn": "Anyway / In any case, [statement]",
+    "examples": [
+      {
+        "zh": "反正我也不去，你们决定吧。",
+        "zhTw": "反正我也不去，你們決定吧。",
+        "py": "Fǎnzhèng wǒ yě bú qù, nǐmen juédìng ba.",
+        "en": "Anyway, I'm not going either — you all decide."
+      },
+      {
+        "zh": "反正都来了，就看看吧。",
+        "zhTw": "反正都來了，就看看吧。",
+        "py": "Fǎnzhèng dōu lái le, jiù kànkan ba.",
+        "en": "Since we're here anyway, let's take a look."
+      },
+      {
+        "zh": "反正时间还早，不急。",
+        "zhTw": "反正時間還早，不急。",
+        "py": "Fǎnzhèng shíjiān hái zǎo, bù jí.",
+        "en": "It's still early anyway — no rush."
+      }
+    ],
+    "mistakeAlert": "反正 (fǎn zhèng) can sound dismissive. Don't use it when someone is sharing a concern — it can come across as \"I don't care\". Use 总之 (zǒng zhī) for a neutral summary."
+  },
+  {
+    "id": "pat_70",
+    "isFree": false,
+    "category": "spoken",
+    "tag": "Spoken · Back to the Point",
+    "patternZh": "话说回来，[ Statement ]",
+    "patternZhTw": "話說回來，[ Statement ]",
+    "patternPy": "huà shuō huílái, [ Statement ]",
+    "patternEn": "Coming back to the point, [statement]",
+    "examples": [
+      {
+        "zh": "话说回来，这件事你怎么看？",
+        "zhTw": "話說回來，這件事你怎麼看？",
+        "py": "Huà shuō huílái, zhè jiàn shì nǐ zěnme kàn?",
+        "en": "Coming back to it — what do you think about this?"
+      },
+      {
+        "zh": "话说回来，价格还是有点高。",
+        "zhTw": "話說回來，價格還是有點高。",
+        "py": "Huà shuō huílái, jiàgé háishi yǒudiǎn gāo.",
+        "en": "That said, the price is still a bit high."
+      },
+      {
+        "zh": "话说回来，我们时间不多了。",
+        "zhTw": "話說回來，我們時間不多了。",
+        "py": "Huà shuō huílái, wǒmen shíjiān bù duō le.",
+        "en": "Coming back to it — we don't have much time left."
+      }
+    ],
+    "mistakeAlert": "话说回来 (huà shuō huí lái) redirects a conversation, not a formal transition. Don't use it in written reports — for writing, use 回到…这个话题 (huí dào … zhè ge huà tí)."
+  },
+  {
+    "id": "pat_71",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Frequency",
+    "patternZh": "我一般 [ Verb ]",
+    "patternZhTw": "我一般 [ Verb ]",
+    "patternPy": "wǒ yìbān [ Verb ]",
+    "patternEn": "I usually [verb]",
+    "examples": [
+      {
+        "zh": "我一般早上七点起床。",
+        "zhTw": "我一般早上七點起床。",
+        "py": "Wǒ yìbān zǎoshang qī diǎn qǐchuáng.",
+        "en": "I usually get up at seven."
+      },
+      {
+        "zh": "我一般周末在家。",
+        "zhTw": "我一般週末在家。",
+        "py": "Wǒ yìbān zhōumò zài jiā.",
+        "en": "I'm usually at home on weekends."
+      },
+      {
+        "zh": "我一般不怎么喝咖啡。",
+        "zhTw": "我一般不怎么喝咖啡。",
+        "py": "Wǒ yìbān bù zěnme hē kāfēi.",
+        "en": "I don't usually drink much coffee."
+      }
+    ],
+    "mistakeAlert": "一般 (yì bān) before a verb means \"usually\". Don't confuse it with 一般般 (yì bān bān), which means \"so-so\" when describing quality."
+  },
+  {
+    "id": "pat_72",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Past Experience",
+    "patternZh": "我 [ Verb ] 过 [ Object ]",
+    "patternZhTw": "我 [ Verb ] 過 [ Object ]",
+    "patternPy": "wǒ [ Verb ] guo [ Object ]",
+    "patternEn": "I've [done] [something] before",
+    "examples": [
+      {
+        "zh": "我去过中国。",
+        "zhTw": "我去過中國。",
+        "py": "Wǒ qù guo Zhōngguó.",
+        "en": "I've been to China."
+      },
+      {
+        "zh": "我吃过这个菜。",
+        "zhTw": "我吃過這個菜。",
+        "py": "Wǒ chī guo zhège cài.",
+        "en": "I've had this dish before."
+      },
+      {
+        "zh": "我没学过中文。",
+        "zhTw": "我沒學過中文。",
+        "py": "Wǒ méi xué guo Zhōngwén.",
+        "en": "I've never studied Chinese."
+      }
+    ],
+    "mistakeAlert": "过 (guò) marks past experience, not completion. 我吃了 (wǒ chī le) = I ate (just now); 我吃过 (wǒ chī guò) = I've eaten it before. Don't mix them."
+  },
+  {
+    "id": "pat_73",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Ongoing Action",
+    "patternZh": "我正在 [ Verb ]",
+    "patternZhTw": "我正在 [ Verb ]",
+    "patternPy": "wǒ zhèngzài [ Verb ]",
+    "patternEn": "I'm in the middle of [verb]ing",
+    "examples": [
+      {
+        "zh": "我正在开会。",
+        "zhTw": "我正在開會。",
+        "py": "Wǒ zhèngzài kāihuì.",
+        "en": "I'm in a meeting right now."
+      },
+      {
+        "zh": "我正在吃饭。",
+        "zhTw": "我正在吃飯。",
+        "py": "Wǒ zhèngzài chīfàn.",
+        "en": "I'm eating right now."
+      },
+      {
+        "zh": "我正在找地址。",
+        "zhTw": "我正在找地址。",
+        "py": "Wǒ zhèngzài zhǎo dìzhǐ.",
+        "en": "I'm looking for the address right now."
+      }
+    ],
+    "mistakeAlert": "在 (zài) / 正在 (zhèng zài) marks an action in progress. Don't add 了 (le) — \"我正在吃了 (wǒ zhèng zài chī le)\" sounds like you're finishing. Use 我正在吃 (wǒ zhèng zài chī) for \"I'm eating right now\"."
+  },
+  {
+    "id": "pat_74",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Intent",
+    "patternZh": "我打算 [ Verb ]",
+    "patternZhTw": "我打算 [ Verb ]",
+    "patternPy": "wǒ dǎsuàn [ Verb ]",
+    "patternEn": "I plan to [verb]",
+    "examples": [
+      {
+        "zh": "我打算下个月去旅行。",
+        "zhTw": "我打算下個月去旅行。",
+        "py": "Wǒ dǎsuàn xià ge yuè qù lǚxíng.",
+        "en": "I plan to travel next month."
+      },
+      {
+        "zh": "我打算换个工作。",
+        "zhTw": "我打算換個工作。",
+        "py": "Wǒ dǎsuàn huàn ge gōngzuò.",
+        "en": "I'm planning to change jobs."
+      },
+      {
+        "zh": "我打算先休息一阵子。",
+        "zhTw": "我打算先休息一陣子。",
+        "py": "Wǒ dǎsuàn xiān xiūxi yízhènzi.",
+        "en": "I plan to rest for a while first."
+      }
+    ],
+    "mistakeAlert": "打算 (dǎ suàn) is for personal plans. For official plans or schedules, use 计划 (jì huà). 打算 (dǎ suàn) sounds more casual and personal."
+  },
+  {
+    "id": "pat_75",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Advice",
+    "patternZh": "你应该 [ Verb ]",
+    "patternZhTw": "你應該 [ Verb ]",
+    "patternPy": "nǐ yīnggāi [ Verb ]",
+    "patternEn": "You should [verb]",
+    "examples": [
+      {
+        "zh": "你应该早点休息。",
+        "zhTw": "你應該早點休息。",
+        "py": "Nǐ yīnggāi zǎo diǎn xiūxi.",
+        "en": "You should get some rest earlier."
+      },
+      {
+        "zh": "你应该试试这个。",
+        "zhTw": "你應該試試這個。",
+        "py": "Nǐ yīnggāi shìshi zhège.",
+        "en": "You should try this."
+      },
+      {
+        "zh": "你应该先问一下他。",
+        "zhTw": "你應該先問一下他。",
+        "py": "Nǐ yīnggāi xiān wèn yíxià tā.",
+        "en": "You should ask him first."
+      }
+    ],
+    "mistakeAlert": "你应该 (nǐ yīng gāi) can sound like a lecture. For softer advice, use 你可以试试 (nǐ kě yǐ shì shì)… or 我觉得你可以 (wǒ jué de nǐ kě yǐ)… — especially with peers or elders."
+  },
+  {
+    "id": "pat_76",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Offering",
+    "patternZh": "要不要我 [ Verb ]？",
+    "patternZhTw": "要不要我 [ Verb ]？",
+    "patternPy": "yào bu yào wǒ [ Verb ]?",
+    "patternEn": "Do you want me to [verb]?",
+    "examples": [
+      {
+        "zh": "要不要我帮你拿？",
+        "zhTw": "要不要我幫你拿？",
+        "py": "Yào bu yào wǒ bāng nǐ ná?",
+        "en": "Do you want me to carry it for you?"
+      },
+      {
+        "zh": "要不要我送你回去？",
+        "zhTw": "要不要我送你回去？",
+        "py": "Yào bu yào wǒ sòng nǐ huíqù?",
+        "en": "Do you want me to drive you back?"
+      },
+      {
+        "zh": "要不要我叫车？",
+        "zhTw": "要不要我叫車？",
+        "py": "Yào bu yào wǒ jiào chē?",
+        "en": "Do you want me to call a car?"
+      }
+    ],
+    "mistakeAlert": "要不要我 (yào bù yào wǒ)… is a gentle offer. Don't say 我帮你 (wǒ bāng nǐ)… without asking — it can sound like you're taking over. The question form respects the other person's choice."
+  },
+  {
+    "id": "pat_77",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Regret",
+    "patternZh": "早知道 [ A ]，就 [ B ] 了",
+    "patternZhTw": "早知道 [ A ]，就 [ B ] 了",
+    "patternPy": "zǎo zhīdào [ A ], jiù [ B ] le",
+    "patternEn": "If I'd known [A] earlier, I would have [B]",
+    "examples": [
+      {
+        "zh": "早知道这么贵，我就不买了。",
+        "zhTw": "早知道這麼貴，我就不買了。",
+        "py": "Zǎo zhīdào zhème guì, wǒ jiù bú mǎi le.",
+        "en": "If I'd known it was this expensive, I wouldn't have bought it."
+      },
+      {
+        "zh": "早知道下雨，我就带伞了。",
+        "zhTw": "早知道下雨，我就帶傘了。",
+        "py": "Zǎo zhīdào xiàyǔ, wǒ jiù dài sǎn le.",
+        "en": "If I'd known it would rain, I'd have brought an umbrella."
+      },
+      {
+        "zh": "早知道你不来，我就不等了。",
+        "zhTw": "早知道你不來，我就不等了。",
+        "py": "Zǎo zhīdào nǐ bù lái, wǒ jiù bù děng le.",
+        "en": "If I'd known you weren't coming, I wouldn't have waited."
+      }
+    ],
+    "mistakeAlert": "早知道…就…了 (zǎo zhī dào … jiù … le) is for regret about the past. Don't use it for future conditions — that's 如果…就 (rú guǒ … jiù)…. 早知道 (zǎo zhī dào) implies you already know the outcome."
+  },
+  {
+    "id": "pat_78",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Even If",
+    "patternZh": "就算 [ A ]，也 [ B ]",
+    "patternZhTw": "就算 [ A ]，也 [ B ]",
+    "patternPy": "jiùsuàn [ A ], yě [ B ]",
+    "patternEn": "Even if [A], still [B]",
+    "examples": [
+      {
+        "zh": "就算下雨，我也要去。",
+        "zhTw": "就算下雨，我也要去。",
+        "py": "Jiùsuàn xiàyǔ, wǒ yě yào qù.",
+        "en": "Even if it rains, I'm still going."
+      },
+      {
+        "zh": "就算很贵，也值得。",
+        "zhTw": "就算很貴，也值得。",
+        "py": "Jiùsuàn hěn guì, yě zhídé.",
+        "en": "Even if it's expensive, it's worth it."
+      },
+      {
+        "zh": "就算失败，也没关系。",
+        "zhTw": "就算失敗，也沒關係。",
+        "py": "Jiùsuàn shībài, yě méi guānxi.",
+        "en": "Even if it fails, it's okay."
+      }
+    ],
+    "mistakeAlert": "就算…也 (jiù suàn … yě)… is stronger and more concessive than 虽然…但是 (suī rán … dàn shì)…. Don't use 就算 (jiù suàn) for a real fact — it's for hypothetical or extreme cases."
+  },
+  {
+    "id": "pat_79",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Only If",
+    "patternZh": "只有 [ A ]，才 [ B ]",
+    "patternZhTw": "只有 [ A ]，才 [ B ]",
+    "patternPy": "zhǐyǒu [ A ], cái [ B ]",
+    "patternEn": "Only if [A], then [B]",
+    "examples": [
+      {
+        "zh": "只有多练习，才能说得好。",
+        "zhTw": "只有多練習，才能說得好。",
+        "py": "Zhǐyǒu duō liànxí, cái néng shuō de hǎo.",
+        "en": "Only by practising more can you speak well."
+      },
+      {
+        "zh": "只有你帮我，我才能完成。",
+        "zhTw": "只有你幫我，我才能完成。",
+        "py": "Zhǐyǒu nǐ bāng wǒ, wǒ cái néng wánchéng.",
+        "en": "Only if you help me can I finish."
+      },
+      {
+        "zh": "只有这个办法，才行得通。",
+        "zhTw": "只有這個辦法，才行得通。",
+        "py": "Zhǐyǒu zhège bànfǎ, cái xíng de tōng.",
+        "en": "Only this approach will work."
+      }
+    ],
+    "mistakeAlert": "只有 (zhǐ yǒu) must pair with 才 (cái), not 就 (jiù). Saying 只有…就 (zhǐ yǒu … jiù)… is a common learner error. The fixed frame is 只有…才 (zhǐ yǒu … cái)…."
+  },
+  {
+    "id": "pat_80",
+    "isFree": false,
+    "category": "everyday",
+    "tag": "Everyday · Not Only But Also",
+    "patternZh": "不但 [ A ]，而且 [ B ]",
+    "patternZhTw": "不但 [ A ]，而且 [ B ]",
+    "patternPy": "búdàn [ A ], érqiě [ B ]",
+    "patternEn": "Not only [A], but also [B]",
+    "examples": [
+      {
+        "zh": "他不但会说中文，而且说得很流利。",
+        "zhTw": "他不但會說中文，而且說得很流利。",
+        "py": "Tā búdàn huì shuō Zhōngwén, érqiě shuō de hěn liúlì.",
+        "en": "He not only speaks Chinese, but speaks it fluently."
+      },
+      {
+        "zh": "这个不但便宜，而且好吃。",
+        "zhTw": "這個不但便宜，而且好吃。",
+        "py": "Zhège búdàn piányi, érqiě hǎochī.",
+        "en": "This is not only cheap but also tasty."
+      },
+      {
+        "zh": "我不但去过，而且去过两次。",
+        "zhTw": "我不但去過，而且去過兩次。",
+        "py": "Wǒ búdàn qù guo, érqiě qù guo liǎng cì.",
+        "en": "I've not only been there — I've been twice."
+      }
+    ],
+    "mistakeAlert": "不但…而且 (bù dàn … ér qiě)… needs two parallel positives. Don't use it with a negative in the first half — for \"not only didn't…, but also…\", use 不但没…反而 (bù dàn méi … fǎn ér)…."
+  }
+]
