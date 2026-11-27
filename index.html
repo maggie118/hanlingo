@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <title>HanLingo | Practical Mandarin Patterns for Work &amp; Daily Life</title>
   <meta name="description" content="Learn practical Mandarin one pattern at a time. Explore 80 high-frequency sentence patterns with pinyin, real-life examples, audio, and mistake alerts." />
   <meta name="theme-color" content="#E11D48" />
@@ -137,6 +138,26 @@
       padding: 3px 9px;
       border-radius: var(--radius-pill);
     }
+
+    .install-app-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 9px 15px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .install-app-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .install-app-btn svg { width: 17px; height: 17px; }
+    .install-app-btn[hidden] { display: none; }
 
     .streak-badge.active {
       background: var(--accent-soft);
@@ -593,7 +614,11 @@
     </section>
 
     <footer>
-      hanlingo.app · One Actually Usable Mandarin Pattern a Day
+      <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+      <button id="installAppBtn" class="install-app-btn" type="button" aria-label="Install HanLingo on your device">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+        <span>Download to Desktop</span>
+      </button>
     </footer>
   </div>
 
@@ -615,15 +640,6 @@
         ],
         mistakeAlert: "Don't use 您好 with every single person — it can sound stiff with peers or friends. Use 你好 in daily chat, 您好 for polite service/respect, and 大家好 for a group."
       }
-    ];
-
-    const ARCHIVE_PREVIEWS = [
-      { tag: "Starter", zh: "太 [ Adjective ] 了！", zhTw: "太 [ Adjective ] 了！", en: "So [adjective]! / Too [adjective]!" },
-      { tag: "Starter", zh: "有点儿 [ Adjective ]", zhTw: "有點兒 [ Adjective ]", en: "A little bit [adjective] (for minor complaints)" },
-      { tag: "Starter", zh: "可以 [ Action ] 吗？", zhTw: "可以 [ Action ] 嗎？", en: "Can I / Is it okay to [do something]?" },
-      { tag: "Workplace", zh: "先不说 [ A ]，[ B ] 才是关键", zhTw: "先不說 [ A ]，[ B ] 才是關鍵", en: "Putting A aside, B is what matters" },
-      { tag: "Dining", zh: "难得 [ Occasion ]，[ Action ]", zhTw: "難得 [ Occasion ]，[ Action ]", en: "Since it's a rare chance, let's..." },
-      { tag: "Spoken", zh: "说白了就是 [ Core Truth ]", zhTw: "說白了就是 [ Core Truth ]", en: "To put it bluntly, it's just..." }
     ];
 
     let allPatterns = [];
@@ -782,8 +798,8 @@
       unlockBanner.hidden = isUnlocked;
       lockedGrid.innerHTML = isUnlocked
         ? allPatterns.filter((p) => !p.isFree).map((p) => buildCardHtml({ ...p, tag: "Unlocked ✓ · " + p.tag }, false, "")).join("")
-        : ARCHIVE_PREVIEWS.map((item) => {
-            const zh = useTraditional ? item.zhTw : item.zh;
+        : allPatterns.filter((p) => !p.isFree).slice(0, 6).map((item) => {
+            const zh = useTraditional ? item.patternZhTw : item.patternZh;
             return `
               <div class="locked-item" onclick="document.querySelector('.unlock-banner').scrollIntoView({behavior:'smooth'})">
                 <div class="locked-top">
@@ -791,7 +807,7 @@
                   <span>🔒</span>
                 </div>
                 <div class="locked-zh zh-font">${zh}</div>
-                <div class="locked-en">${item.en}</div>
+                <div class="locked-en">${item.patternEn}</div>
               </div>
             `;
           }).join("");
@@ -818,6 +834,36 @@
       e.target.textContent = useTraditional ? "Traditional" : "Simplified";
       renderAll();
     });
+
+    let deferredInstallPrompt = null;
+    const installAppBtn = document.getElementById("installAppBtn");
+    const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone()) installAppBtn.hidden = true;
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      installAppBtn.hidden = true;
+    });
+    installAppBtn.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        return;
+      }
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
+      if (isIOS) {
+        window.alert("To install HanLingo, tap Share in Safari, then choose ‘Add to Home Screen’.");
+      } else {
+        window.alert("Open HanLingo in Chrome or Edge, then use the browser menu and choose ‘Install HanLingo’ or ‘Add to desktop’.");
+      }
+    });
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("./sw.js").catch((error) => console.error("Service worker registration failed:", error));
+    }
 
     init();
   </script>

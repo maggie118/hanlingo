@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "hanlingo-patterns-v18";
+const CACHE_NAME = "hanlingo-patterns-v21";
 const APP_SHELL = [
   "./",
   "./index.html",
