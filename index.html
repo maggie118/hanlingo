@@ -131,13 +131,20 @@
     }
 
     .streak-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
       background: var(--bg-row);
       color: var(--text-muted);
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 3px 9px;
+      line-height: 1.15;
+      padding: 5px 9px;
       border-radius: var(--radius-pill);
+      white-space: nowrap;
     }
+    .streak-total { font-size: 0.64rem; font-weight: 500; }
 
     .install-app-btn {
       display: inline-flex;
@@ -553,7 +560,10 @@
           <img src="logo.svg" alt="" class="brand-logo" />
           <span>HanLingo</span>
         </a>
-        <span id="streakBadge" class="streak-badge">0-day streak</span>
+        <span id="streakBadge" class="streak-badge">
+          <span id="streakCurrent">0-day streak</span>
+          <span id="learnedDaysCount" class="streak-total">0 days learned</span>
+        </span>
       </div>
       <div class="nav-actions">
         <button id="scriptToggle" class="script-toggle" type="button">Simplified</button>
@@ -588,7 +598,7 @@
       <div class="unlock-banner">
         <div class="unlock-copy">
           <h3>Unlock the Complete 80-Pattern Library</h3>
-          <p>All 80 daily patterns organized by real situations, with audio & mistake alerts. One-time payment.</p>
+          <p>All 80 daily patterns organized by real situations, with audio & mistake alerts. One-time payment. New content will be added regularly at no extra cost.</p>
         </div>
         <div class="unlock-action">
           <span class="price-text">$19</span>
@@ -644,7 +654,9 @@
 
     let allPatterns = [];
     let useTraditional = false;
-    const STORAGE_KEY = "hanlingo_learned_today_v1";
+    const STORAGE_KEY = "hanlingo_learned_today_v1"; // legacy flag, migrated once
+    const LEARNED_DATES_KEY = "hanlingo_learned_dates_v1";
+    const LEARNED_MIGRATION_KEY = "hanlingo_learned_dates_migrated_v1";
     const UNLOCK_KEY = "hanlingo_full_unlocked_v1";
     const VALID_CODES = ["HANLINGO19"];
 
@@ -701,7 +713,7 @@
 
     function buildCardHtml(item, isHero, labelText) {
       const patternText = useTraditional ? item.patternZhTw : item.patternZh;
-      const isLearned = isHero && localStorage.getItem(STORAGE_KEY) === "true";
+      const isLearned = isHero && hasLearnedToday();
 
       const examplesHtml = item.examples.map((ex) => {
         const zhText = useTraditional ? ex.zhTw : ex.zh;
@@ -750,16 +762,65 @@
       `;
     }
 
+    function localDateKey(date = new Date()) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function getLearnedDates() {
+      try {
+        const dates = JSON.parse(localStorage.getItem(LEARNED_DATES_KEY) || "[]");
+        return new Set(Array.isArray(dates) ? dates.filter((date) => /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)) : []);
+      } catch (error) {
+        return new Set();
+      }
+    }
+
+    function saveLearnedDates(dates) {
+      localStorage.setItem(LEARNED_DATES_KEY, JSON.stringify([...dates].sort()));
+    }
+
+    function migrateLearnedDates() {
+      if (localStorage.getItem(LEARNED_MIGRATION_KEY) === "true") return;
+      const dates = getLearnedDates();
+      if (localStorage.getItem(STORAGE_KEY) === "true") dates.add(localDateKey());
+      saveLearnedDates(dates);
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.setItem(LEARNED_MIGRATION_KEY, "true");
+    }
+
+    function hasLearnedToday() {
+      return getLearnedDates().has(localDateKey());
+    }
+
+    function getCurrentStreak(dates) {
+      const today = new Date();
+      today.setHours(12, 0, 0, 0);
+      if (!dates.has(localDateKey(today))) today.setDate(today.getDate() - 1);
+      let streak = 0;
+      while (dates.has(localDateKey(today))) {
+        streak += 1;
+        today.setDate(today.getDate() - 1);
+      }
+      return streak;
+    }
+
     function updateStreakUI() {
-      const isLearned = localStorage.getItem(STORAGE_KEY) === "true";
-      const badge = document.getElementById("streakBadge");
-      badge.textContent = isLearned ? "1-day streak" : "0-day streak";
-      badge.classList.toggle("active", isLearned);
+      const dates = getLearnedDates();
+      const streak = getCurrentStreak(dates);
+      document.getElementById("streakCurrent").textContent = `${streak}-day streak`;
+      document.getElementById("learnedDaysCount").textContent = `${dates.size} ${dates.size === 1 ? "day" : "days"} learned`;
+      document.getElementById("streakBadge").classList.toggle("active", streak > 0);
     }
 
     window.toggleLearned = function() {
-      const current = localStorage.getItem(STORAGE_KEY) === "true";
-      localStorage.setItem(STORAGE_KEY, String(!current));
+      const dates = getLearnedDates();
+      const today = localDateKey();
+      if (dates.has(today)) dates.delete(today);
+      else dates.add(today);
+      saveLearnedDates(dates);
       renderAll();
     };
 
@@ -816,6 +877,7 @@
     }
 
     async function init() {
+      migrateLearnedDates();
       const unlockedByRedirect = checkRedirectUnlock();
       try {
         const res = await fetch("./patterns.json", { cache: "no-store" });
