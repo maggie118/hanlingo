@@ -542,7 +542,7 @@ a { color: inherit; }
 
 .stage-name { font-size: 1.06rem; font-weight: 700; }
 .stage-name small { font-weight: 500; color: var(--text-muted); font-size: 0.78rem; margin-left: 6px; }
-.stage-goal { font-size: 0.86rem; color: var(--text-muted); flex: 1; }
+.stage-goal { font-size: 0.86rem; color: var(--text-muted); flex: 1; line-height: 1.45; }
 .stage-count { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
 
 .progress-track { height: 6px; border-radius: 999px; background: var(--bg-row); overflow: hidden; }
@@ -948,7 +948,7 @@ a { color: inherit; }
 
 .review-done h2 { font-size: 1.18rem; margin-bottom: 6px; }
 .review-done p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
-.region-toggle.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -1025,4 +1025,11 @@ a { color: inherit; }
 .review-answer small {
   color: #6b7280;
   font-size: 0.8rem;
+}
+
+.stage-intro {
+  margin: -6px 0 14px;
+  font-size: 0.9rem;
+  color: #6b7280;
+  max-width: 62ch;
 }
