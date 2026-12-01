@@ -15,6 +15,7 @@
   const REGION_KEY = "hanlingo_region_v1";
   const BLOCKS_KEY = "hanlingo_review_blocks_v1";
   const FAVORITES_KEY = "hanlingo_favorite_days_v1";
+  const PINYIN_KEY = "hanlingo_pinyin_v1";
   const REGIONS = { sg: "新加坡", us: "欧美" };
   const REGION_LABELS = { "新加坡": "Singapore", "欧美": "US / Europe" };
   /* 数据地址带版本号：旧版 Service Worker 用 cache-first 缓存 JSON，换地址可强制拿到新数据 */
@@ -239,6 +240,71 @@
   function exportDays() {
     const days = new Set([...getLearnedDays(), ...getFavoriteDays()]);
     return [...days].sort((a, b) => a - b);
+  }
+
+  /* ---------- 拼音开关记忆（默认显示） ---------- */
+  function isPinyinOn() {
+    return safeGet(PINYIN_KEY) !== "off";
+  }
+
+  function savePinyinPref(on) {
+    safeSet(PINYIN_KEY, on ? "on" : "off");
+  }
+
+  /* ---------- 进度备份：换设备或清缓存后能恢复 ---------- */
+  function buildBackup() {
+    return {
+      app: "hanlingo",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      learnedDays: [...getLearnedDays()].sort((a, b) => a - b),
+      learnedDates: [...getLearnedDates()].sort(),
+      favoriteDays: [...getFavoriteDays()].sort((a, b) => a - b),
+      region: getRegion(),
+      pinyin: isPinyinOn() ? "on" : "off"
+    };
+  }
+
+  function downloadProgressBackup() {
+    const blob = new Blob([JSON.stringify(buildBackup(), null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `hanlingo-progress-${localDateKey()}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    track("progress_export");
+  }
+
+  /* 合并而不是覆盖：在已有记录的设备上恢复，只补不删 */
+  function importProgress(text) {
+    let data = null;
+    try { data = JSON.parse(text); } catch (error) { return { ok: false, reason: "parse" }; }
+    if (!data || data.app !== "hanlingo") return { ok: false, reason: "format" };
+
+    const cleanDays = (list) => (Array.isArray(list) ? list : [])
+      .map(Number)
+      .filter((day) => Number.isInteger(day) && day >= 1 && day <= 100);
+    const cleanDates = (list) => (Array.isArray(list) ? list : [])
+      .filter((date) => typeof date === "string" && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date));
+
+    const learned = getLearnedDays();
+    cleanDays(data.learnedDays).forEach((day) => learned.add(day));
+    const favorites = getFavoriteDays();
+    cleanDays(data.favoriteDays).forEach((day) => favorites.add(day));
+    const dates = getLearnedDates();
+    cleanDates(data.learnedDates).forEach((date) => dates.add(date));
+
+    saveLearnedDays(learned);
+    saveLearnedDates(dates);
+    safeSet(FAVORITES_KEY, JSON.stringify([...favorites].sort((a, b) => a - b)));
+    if (data.region === "sg" || data.region === "us") safeSet(REGION_KEY, data.region);
+    if (data.pinyin === "on" || data.pinyin === "off") safeSet(PINYIN_KEY, data.pinyin);
+
+    track("progress_import");
+    return { ok: true, learned: learned.size, favorites: favorites.size };
   }
 
   function getCurrentStreak(dates) {
@@ -534,15 +600,17 @@
       `
       : "";
 
+    const pinyinOn = isPinyinOn();
+
     return `
-      <article class="pattern-card ${isHero ? "hero-card" : ""}" id="card-${item.id}">
+      <article class="pattern-card ${isHero ? "hero-card" : ""} ${pinyinOn ? "" : "pinyin-off"}" id="card-${item.id}">
         <div class="card-meta">
           <div class="card-labels">
             ${isHero && opts.label ? `<span class="date-pill">${opts.label}</span>` : ""}
             <span class="card-tag">${dayTag}</span>
             <span class="card-topic">${topicLabel}</span>
           </div>
-          <button class="pinyin-btn on" type="button" onclick="toggleCardPinyin('${item.id}', this)">Pinyin: ON</button>
+          <button class="pinyin-btn ${pinyinOn ? "on" : ""}" type="button" onclick="toggleCardPinyin('${item.id}', this)">Pinyin: ${pinyinOn ? "ON" : "OFF"}</button>
         </div>
         <div class="pattern-main zh-font">${formatPatternSlots(patternText)}</div>
         <div class="pattern-difficulty"><strong>Difficulty:</strong> <span>${difficultyStars}</span></div>
@@ -551,7 +619,7 @@
         ${locked
           ? `<div class="notice">This day is part of the paid library. The full lesson has usage notes, three examples, swap-in words, the mistake to avoid, the practice prompt and local examples.</div>
              <div class="btn-row">
-               <a class="btn-primary" href="./library.html#unlock">Get lifetime access · US$39.99</a>
+               <a class="btn-primary" href="#" onclick="event.preventDefault(); HL.startCheckout();">Get lifetime access · US$39.99</a>
                <a class="btn-ghost" href="./today.html">See a free lesson</a>
              </div>`
           : `${usageHtml}
@@ -935,6 +1003,10 @@
   HL.isDayFavorite = isDayFavorite;
   HL.toggleFavoriteDay = toggleFavoriteDay;
   HL.exportDays = exportDays;
+  HL.downloadProgressBackup = downloadProgressBackup;
+  HL.importProgress = importProgress;
+  HL.isPinyinOn = isPinyinOn;
+  HL.savePinyinPref = savePinyinPref;
   HL.getCurrentStreak = getCurrentStreak;
   HL.updateStreakUI = updateStreakUI;
   HL.isFullUnlocked = isFullUnlocked;
@@ -990,6 +1062,7 @@
     const isNowOff = card.classList.toggle("pinyin-off");
     button.classList.toggle("on", !isNowOff);
     button.textContent = isNowOff ? "Pinyin: OFF" : "Pinyin: ON";
+    savePinyinPref(!isNowOff);
   };
 
   window.showPracticeAnswer = function (id) {
