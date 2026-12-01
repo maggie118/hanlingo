@@ -6,8 +6,8 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <title>Pricing · HanLingo 100 Mandarin Patterns</title>
-  <meta name="description" content="HanLingo pricing: Day 1–10 free, then the full 100-day library at the Founding Learner Price of US$39.99 — one payment, lifetime access, no subscription." />
+  <title>Pricing · Practical Mandarin for Real Life | HanLingo</title>
+  <meta name="description" content="Practical Mandarin for Real Life: 100 sentence patterns for everyday life and work. Day 1–10 free, then US$39.99 at the Founding Learner Price — one payment, lifetime access, no subscription." />
   <meta name="theme-color" content="#E11D48" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hanlingo.app/pricing.html" />
@@ -24,8 +24,8 @@
     {
       "@context": "https://schema.org",
       "@type": "Product",
-      "name": "HanLingo · 100 Mandarin Sentence Patterns",
-      "description": "A 100-day course of swappable Mandarin sentence patterns with pinyin, English, three examples per lesson, a 10-day review per block and a mistake log.",
+      "name": "HanLingo · Practical Mandarin for Real Life",
+      "description": "100 sentence patterns for everyday life and work, with pinyin, English, three examples per lesson, a review every 10 days and a mistake log.",
       "brand": { "@type": "Brand", "name": "HanLingo" },
       "offers": {
         "@type": "Offer",
@@ -49,13 +49,17 @@
       </div>
       <nav class="nav-links" aria-label="Main navigation">
         
-        <a class="nav-link" href="./today.html">Today</a>
-        <a class="nav-link" href="./library.html">100 Days</a>
-        <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <details class="nav-menu">
+          <summary class="nav-link">Learn</summary>
+          <div class="nav-menu-panel">
+            <a href="./today.html">Today's lesson</a>
+            <a href="./library.html">100 Days</a>
+            <a href="./scenarios.html">Scenarios</a>
+            <a href="./review.html">Review &amp; Quiz</a>
+          </div>
+        </details>
         <a class="nav-link" href="./pricing.html">Pricing</a>
-        <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
-        <a class="nav-link" href="./subscribe.html">Daily Reminder</a>
       </nav>
     </div>
   </header>
@@ -64,7 +68,7 @@
     <section class="page-head">
       <span class="eyebrow">Pricing</span>
       <h1 class="page-title">One payment. Lifetime access.</h1>
-      <p class="page-sub">Start free with the first 10 days. Pay once if you want the rest — no subscription, no renewal, nothing to cancel.</p>
+      <p class="page-sub">Practical Mandarin for Real Life: 100 sentence patterns for everyday life and work. Start free with the first 10 days; pay once if you want the rest — no subscription, nothing to cancel.</p>
     </section>
 
     <section class="section">
@@ -103,6 +107,8 @@
             <a id="unlockPayBtn" class="btn-primary" href="#" onclick="event.preventDefault(); HL.startCheckout();">Get lifetime access · US$39.99</a>
           </div>
           <button class="unlock-code-link" type="button" onclick="promptUnlockCode()">Already purchased? Enter your unlock code</button>
+          <p class="license-lost">Lost your code? <a href="mailto:support@hanlingo.app?subject=Lost%20unlock%20code">Email support</a> with your Stripe receipt and we resend it within one business day.</p>
+          <div id="licenseMount" hidden></div>
         </div>
       </div>
     </section>
@@ -127,10 +133,11 @@
     <section class="section">
       <div class="section-head">
         <h2 class="section-title">Questions before paying</h2>
+        <span class="section-note">Practical Mandarin for Real Life · 100 sentence patterns</span>
       </div>
       <div class="panel">
-        <p><strong>Is this a subscription?</strong><br>No. One payment of US$39.99 at the Founding Learner price unlocks the library for good. Nothing renews, and there is nothing to cancel.</p>
-        <p><strong>What do I get for free?</strong><br>Day 1–10 in full, the Day 1–10 review, the mistake log and both regional example sets. You can finish a whole block before paying anything.</p>
+        <p><strong>Is this a subscription?</strong><br>No. One payment of US$39.99 at the Founding Learner price unlocks all 100 patterns for good. Nothing renews, and there is nothing to cancel.</p>
+        <p><strong>What do I get for free?</strong><br>Day 1–10 in full — ordering, asking where things are, prices, and how to say you don't understand. Plus the Day 1–10 review, the mistake log and both regional example sets. You can finish a whole block before paying anything.</p>
         <p><strong>How do I open the paid lessons after paying?</strong><br>You get an unlock code on the page Stripe sends you back to. Enter it once with “Already purchased? Enter your unlock code”, or click the one-tap link on that page, and the paid days open.</p>
         <p><strong>Can I use one code on more than one device?</strong><br>Yes. The code is tied to your order, not to a device. Open hanlingo.app on a laptop, type the code once, and the paid days open there too.</p>
         <p><strong>What if the code never arrives?</strong><br>Stripe sends you back to a page showing the code right after payment. If you closed that page, email <a href="mailto:support@hanlingo.app">support@hanlingo.app</a> with your receipt and we send the code within one business day.</p>
@@ -172,12 +179,23 @@
 
   <script src="js/app.js"></script>
   <script>
+    /* 已购买的人在这里能随时看到自己的兑换码，不用翻邮箱或收据 */
+    function renderLicense() {
+      const mount = document.getElementById("licenseMount");
+      if (!mount) return;
+      const unlocked = HL.isFullUnlocked();
+      mount.hidden = !unlocked;
+      mount.innerHTML = unlocked ? HL.licensePanelHtml() : "";
+    }
+
     document.addEventListener("hanlingo:ready", () => {
+      renderLicense();
       if (!HL.isFullUnlocked()) return;
       const cta = document.getElementById("unlockPayBtn");
       if (cta) cta.textContent = "You already have full access · Open the library";
       if (cta) cta.setAttribute("href", "./library.html");
     });
+    document.addEventListener("hanlingo:paidunlock", renderLicense);
   </script>
 <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f3007e8254ad47b0822d361487ec5e4d"}'></script>

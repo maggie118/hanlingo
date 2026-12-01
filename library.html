@@ -57,13 +57,17 @@
       </div>
       <nav class="nav-links" aria-label="Main navigation">
         
-        <a class="nav-link" href="./today.html">Today</a>
-        <a class="nav-link" href="./library.html">100 Days</a>
-        <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <details class="nav-menu">
+          <summary class="nav-link">Learn</summary>
+          <div class="nav-menu-panel">
+            <a href="./today.html">Today's lesson</a>
+            <a href="./library.html">100 Days</a>
+            <a href="./scenarios.html">Scenarios</a>
+            <a href="./review.html">Review &amp; Quiz</a>
+          </div>
+        </details>
         <a class="nav-link" href="./pricing.html">Pricing</a>
-        <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
-        <a class="nav-link" href="./subscribe.html">Daily Reminder</a>
       </nav>
     </div>
   </header>
@@ -126,6 +130,7 @@
             <button class="unlock-code-link" type="button" onclick="promptUnlockCode()">Already purchased? Enter your unlock code</button>
           </div>
           <span class="offer-secure">One-time payment · No recurring subscription</span>
+          <p class="license-lost">Lost your code? <a href="mailto:support@hanlingo.app?subject=Lost%20unlock%20code">Email support</a> with your Stripe receipt and we resend it within one business day.</p>
         </div>
       </div>
       <div class="free-archive-bridge" id="unlockBridge">
@@ -133,7 +138,11 @@
         <a href="./today.html">See today's free lesson →</a>
       </div>
     </section>
-  <section class="section" id="backup">
+  <section class="section" id="licenseSection" hidden>
+      <div id="licenseMount"></div>
+    </section>
+
+    <section class="section" id="backup">
       <h2 class="section-title">Back up your progress</h2>
       <p class="section-note">Your learned days, saved days and settings live only in this browser, so they do not follow you to a new device on their own. Save a backup file and restore it anywhere — no account, no email.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -270,6 +279,18 @@
     document.addEventListener("hanlingo:ready", renderLibrary);
     document.addEventListener("hanlingo:regionchange", renderLibrary);
     document.addEventListener("hanlingo:progresschange", renderLibrary);
+
+    /* 已解锁时把兑换码摆在页面上，避免用户担心「我的购买是不是丢了」 */
+    function renderLicense() {
+      const section = document.getElementById("licenseSection");
+      const mount = document.getElementById("licenseMount");
+      if (!section || !mount) return;
+      const unlocked = HL.isFullUnlocked();
+      section.hidden = !unlocked;
+      mount.innerHTML = unlocked ? HL.licensePanelHtml() : "";
+    }
+    document.addEventListener("hanlingo:ready", renderLicense);
+    document.addEventListener("hanlingo:paidunlock", renderLicense);
 
     /* 进度备份与恢复：没有账号系统，换设备就靠这个文件 */
     document.getElementById("backupBtn").addEventListener("click", () => {

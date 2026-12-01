@@ -40,13 +40,17 @@
       </div>
       <nav class="nav-links" aria-label="Main navigation">
         
-        <a class="nav-link" href="./today.html">Today</a>
-        <a class="nav-link" href="./library.html">100 Days</a>
-        <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <details class="nav-menu">
+          <summary class="nav-link">Learn</summary>
+          <div class="nav-menu-panel">
+            <a href="./today.html">Today's lesson</a>
+            <a href="./library.html">100 Days</a>
+            <a href="./scenarios.html">Scenarios</a>
+            <a href="./review.html">Review &amp; Quiz</a>
+          </div>
+        </details>
         <a class="nav-link" href="./pricing.html">Pricing</a>
-        <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
-        <a class="nav-link" href="./subscribe.html">Daily Reminder</a>
       </nav>
     </div>
   </header>
@@ -72,6 +76,21 @@
         <button class="check-btn" type="button" id="learnBtn">Mark as learned</button>
       </div>
     </nav>
+
+    <p class="reminder-hint" id="reminderHint" hidden>That is today's lesson done. <a href="./subscribe.html">Set a one-minute daily reminder →</a></p>
+
+    <section class="win-wrap" id="winWrap" hidden>
+      <div class="win-card">
+        <p class="win-eyebrow">You can now say this.</p>
+        <p class="win-zh zh-font" id="winZh"></p>
+        <p class="win-py py-text" id="winPy"></p>
+        <p class="win-en" id="winEn"></p>
+        <div class="win-actions">
+          <button class="speak-btn" type="button" id="winListen">▶ Listen</button>
+          <span class="win-note">One useful sentence learned.</span>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="gradWrap" hidden>
       <div class="grad-card">
@@ -205,7 +224,7 @@
           <p><strong>Usage:</strong> ${pattern.usageEn || ""}</p>
           <p><strong>Chinese explanation:</strong> ${pattern.usageZh || ""}</p>
         </div>
-        <section class="daily-section"><h3>Swap-in words</h3><div class="word-chips">${swap}</div></section>
+        <section class="daily-section"><h3>Swap-in words</h3><div class="word-chips">${swap}</div><p class="swap-hint">Say your own sentence out loud with a different word, then mark the day as learned.</p></section>
         <div class="examples">
           <div class="examples-heading">Examples</div>
           ${examples}
@@ -257,11 +276,27 @@
         : "Mark each day you have practised — your progress stays on this device.";
     }
 
+    /* 学会之后给一个具体成果：不是数字 +1，而是「你现在能说出这句话」 */
+    function renderWin(pattern) {
+      const example = (pattern.examples || [])[0];
+      const zh = example ? example.zh : pattern.patternZh;
+      const py = example ? example.py : pattern.patternPy;
+      const en = example ? example.en : pattern.patternEn;
+      document.getElementById("winZh").textContent = zh;
+      document.getElementById("winPy").textContent = py;
+      document.getElementById("winEn").textContent = en;
+      document.getElementById("winListen").onclick = () => speakText(zh);
+    }
+
     function renderLearnButton() {
       const button = document.getElementById("learnBtn");
       const learned = HL.isDayLearned(currentDay);
       button.classList.toggle("done", learned);
       button.textContent = learned ? `✓ Learned · Day ${currentDay}` : "Mark as learned";
+      const hint = document.getElementById("reminderHint");
+      if (hint) hint.hidden = !learned;
+      const win = document.getElementById("winWrap");
+      if (win) win.hidden = !learned;
     }
 
     function renderFavButton() {
@@ -354,6 +389,7 @@
       }
 
       renderBody(entry, pattern, readable);
+      renderWin(pattern);
       renderLearnButton();
       renderFavButton();
       renderGraduation();

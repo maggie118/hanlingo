@@ -6,15 +6,15 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <title>Speak Chinese in Real Life · 100 Practical Patterns | HanLingo</title>
-  <meta name="description" content="Learn 100 practical Mandarin sentence patterns in 100 days: from your first introduction to everyday conversations at work, in restaurants and around Singapore. Start with 10 free days." />
+  <title>Practical Mandarin for Real Life · 100 Patterns | HanLingo</title>
+  <meta name="description" content="Practical Mandarin for real life: 100 sentence patterns for everyday life and work, from ordering food and taking a taxi to workplace meetings. Start with 10 free days." />
   <meta name="theme-color" content="#E11D48" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hanlingo.app/" />
   <link rel="stylesheet" href="css/site.css" />
   <meta property="og:site_name" content="HanLingo" />
   <meta property="og:title" content="Speak Chinese in Real Life | HanLingo" />
-  <meta property="og:description" content="Learn 100 practical Mandarin sentence patterns in 100 days. Learn the pattern. Change the words. Speak with confidence. Start with 10 free days." />
+  <meta property="og:description" content="Practical Mandarin for Real Life: 100 sentence patterns for everyday life and work. Learn the pattern. Change the words. Speak with confidence. Start with 10 free days." />
   <meta property="og:url" content="https://hanlingo.app/" />
   <meta property="og:image" content="https://hanlingo.app/hanlingo-og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -56,38 +56,42 @@
         <span class="streak-badge" data-streak>0-day streak</span>
       </div>
       <nav class="nav-links" aria-label="Main navigation">
-        
-        <a class="nav-link" href="./today.html">Today</a>
-        <a class="nav-link" href="./library.html">100 Days</a>
-        <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <details class="nav-menu">
+          <summary class="nav-link">Learn</summary>
+          <div class="nav-menu-panel">
+            <a href="./today.html">Today's lesson</a>
+            <a href="./library.html">100 Days</a>
+            <a href="./scenarios.html">Scenarios</a>
+            <a href="./review.html">Review &amp; Quiz</a>
+          </div>
+        </details>
         <a class="nav-link" href="./pricing.html">Pricing</a>
-        <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
-        <a class="nav-link" href="./subscribe.html">Daily Reminder</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="page-head hero-head">
-      <span class="eyebrow">HanLingo · 100 practical patterns</span>
+      <span class="eyebrow">HanLingo · Practical Mandarin for Real Life</span>
       <h1 class="page-title">Speak Chinese in Real Life.</h1>
-      <p class="page-sub">Learn 100 practical Mandarin sentence patterns in 100 days.<br>
-      From your first introduction to everyday conversations at work, in restaurants and around Singapore.</p>
-      <p class="page-sub">Learn the pattern. Change the words. Speak with confidence.</p>
-      <div class="btn-row">
-        <a class="btn-primary" href="./library.html#starter">Start with 10 free days</a>
-        <a class="btn-ghost" href="./today.html">See today's lesson</a>
-      </div>
+      <p class="page-sub">100 sentence patterns for everyday life and work. Learn one, use it the same day.</p>
+      <p class="hero-meta">100 patterns · 1 minute a day</p>
     </section>
 
     <section class="section" id="today">
+      <p class="eyebrow" style="margin-bottom:8px">Today's pattern</p>
       <div id="todayCard"></div>
+      <a class="cta-block" id="startCta" href="./day.html?day=1">
+        <strong id="startCtaLabel">Start learning free</strong>
+        <span id="startCtaNote">10 complete lessons · No sign-up</span>
+      </a>
+      <p class="hero-closing">Learn the pattern. Change the words. Speak with confidence.</p>
     </section>
 
     <section class="section" id="path">
       <div class="section-head">
-        <h2 class="section-title">Three entry points</h2>
+        <h2 class="section-title">What the 100 days cover</h2>
         <span class="section-note">Three stages, Day 1–100</span>
       </div>
       <div class="path-grid" id="pathGrid"></div>
@@ -170,9 +174,34 @@
               <button class="speak-btn" type="button" onclick="speakText('${exampleZh.replace(/'/g, "\\'")}')">▶ Listen</button>
             </div>
           </div>
-          <a class="btn-primary" href="./today.html">Open today's lesson</a>
         </article>
       `;
+    }
+
+    /* 首页只留一个主行动：第一次来是「Start learning free」，学过之后变成「Continue with Day N」 */
+    function renderStartCta() {
+      const cta = document.getElementById("startCta");
+      const label = document.getElementById("startCtaLabel");
+      const note = document.getElementById("startCtaNote");
+      if (!cta || !label || !note) return;
+      const learned = HL.getLearnedDays();
+      if (!learned.size) {
+        cta.href = "./day.html?day=1";
+        label.textContent = "Start learning free";
+        note.textContent = "10 complete lessons · No sign-up";
+        return;
+      }
+      let next = 1;
+      while (next <= 100 && learned.has(next)) next += 1;
+      if (next > 100) {
+        cta.href = "./review.html";
+        label.textContent = "Review all 100 days";
+        note.textContent = "All learned · keep it sharp with the quiz";
+        return;
+      }
+      cta.href = `./day.html?day=${next}`;
+      label.textContent = `Continue with Day ${next}`;
+      note.textContent = `${learned.size} day${learned.size > 1 ? "s" : ""} learned · 1 minute a day`;
     }
 
     function renderPath() {
@@ -199,6 +228,7 @@
 
     function renderHome() {
       renderTodayCard();
+      renderStartCta();
       renderPath();
       renderProgress();
       HL.updateStreakUI();

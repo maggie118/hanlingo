@@ -32,14 +32,18 @@
         <span class="streak-badge" data-streak>0-day streak</span>
       </div>
       <nav class="nav-links" aria-label="Main navigation">
-        <a class="nav-link" href="./index.html">Home</a>
-        <a class="nav-link" href="./today.html">Today</a>
-        <a class="nav-link" href="./library.html">100 Days</a>
-        <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        
+        <details class="nav-menu">
+          <summary class="nav-link">Learn</summary>
+          <div class="nav-menu-panel">
+            <a href="./today.html">Today's lesson</a>
+            <a href="./library.html">100 Days</a>
+            <a href="./scenarios.html">Scenarios</a>
+            <a href="./review.html">Review &amp; Quiz</a>
+          </div>
+        </details>
         <a class="nav-link" href="./pricing.html">Pricing</a>
-        <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
-        <a class="nav-link" href="./subscribe.html">Daily Reminder</a>
       </nav>
     </div>
   </header>
@@ -49,6 +53,14 @@
       <span class="eyebrow">Review &amp; Quiz</span>
       <h1 class="page-title">Review every 10 days, and keep the mistakes you made</h1>
       <p class="page-sub">Scene dialogues get you speaking; word-bank questions check the details. Any question you miss saves that day, with its Avoid this mistake note, to your mistake list.</p>
+    </section>
+
+    <section class="section" id="nextup">
+      <div class="section-head">
+        <h2 class="section-title">Practice next</h2>
+        <span class="section-note">Today · Review · Learned</span>
+      </div>
+      <div class="next-grid" id="nextGrid"></div>
     </section>
 
     <section class="section" id="progress">
@@ -101,6 +113,7 @@
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Daily Reminder</a>
+      <a href="./refund.html">Refund policy</a>
     </div>
     <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
@@ -296,8 +309,35 @@
       renderStats();
     });
 
-    document.addEventListener("hanlingo:ready", renderAll);
-    document.addEventListener("hanlingo:progresschange", renderStats);
+    /* 三分法：今天的新句型 / 最近学过还不熟的 / 已掌握。不做算法，只按学会日期分桶 */
+    function renderNextUp() {
+      const queue = HL.reviewQueue();
+      const todayPattern = queue.todayDay ? HL.patternForDay(queue.todayDay) : null;
+      const chips = (days) => days.length
+        ? days.map((day) => `<a class="chip" href="./day.html?day=${day}">Day ${day}</a>`).join("")
+        : `<span class="muted">Nothing to revisit yet.</span>`;
+
+      document.getElementById("nextGrid").innerHTML = `
+        <div class="next-card">
+          <h3>Today</h3>
+          <p class="next-lead">${todayPattern ? todayPattern.patternEn : "Today's new pattern"}</p>
+          ${queue.todayDay ? `<a class="chip" href="./day.html?day=${queue.todayDay}">Day ${queue.todayDay} · new today</a>` : ""}
+        </div>
+        <div class="next-card">
+          <h3>Review</h3>
+          <p class="next-lead">Learned in the last week — still fresh, worth saying again.</p>
+          <div class="chip-row">${chips(queue.review)}</div>
+        </div>
+        <div class="next-card">
+          <h3>Learned</h3>
+          <p class="next-lead">${queue.learnedCount} day${queue.learnedCount === 1 ? "" : "s"} marked learned${queue.masteredCount ? ` · ${queue.masteredCount} past the first week` : ""}.</p>
+          <a class="chip" href="./library.html">See every learned day</a>
+        </div>
+      `;
+    }
+
+    document.addEventListener("hanlingo:ready", () => { renderAll(); renderNextUp(); });
+    document.addEventListener("hanlingo:progresschange", () => { renderStats(); renderNextUp(); });
   </script>
 <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f3007e8254ad47b0822d361487ec5e4d"}'></script>
