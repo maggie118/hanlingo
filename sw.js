@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "hanlingo-patterns-v54";
+const CACHE_NAME = "hanlingo-patterns-v59";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -61,6 +61,23 @@ self.addEventListener("fetch", event => {
         return response;
       } catch (error) {
         return (await caches.match(request)) || (await caches.match("./index.html"));
+      }
+    })());
+    return;
+  }
+
+  /* 数据文件走网络优先，避免旧缓存里的 courseDay 缺失导致整站显示 Coming soon */
+  if (url.pathname.endsWith(".json")) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (error) {
+        return (await caches.match(request)) || Response.error();
       }
     })());
     return;

@@ -56,8 +56,8 @@
       </div>
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="./index.html">Home</a>
-        <a class="nav-link" href="./today.html">Today's Pattern</a>
-        <a class="nav-link" href="./library.html">Pattern Library</a>
+        <a class="nav-link" href="./today.html">Today</a>
+        <a class="nav-link" href="./library.html">100 Days</a>
         <a class="nav-link" href="./scenarios.html">Scenarios</a>
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
@@ -72,12 +72,13 @@
 
   <main class="container">
     <section class="page-head">
-      <span class="eyebrow">Pattern Library</span>
-      <h1 class="page-title">100 patterns, one a day</h1>
-      <p class="page-sub">Sorted by day, each with one pattern and one scene tag. Open a day for the frame, pinyin, three examples, the mistake to avoid and local word swaps.</p>
+      <span class="eyebrow">100 Days</span>
+      <h1 class="page-title">100 days, one a day</h1>
+      <p class="page-sub">Sorted by day, each with one sentence and one scene tag. Open a day for the frame, pinyin, three examples, the mistake to avoid and local word swaps.</p>
       <p class="section-note" id="libraryCountNote"></p>
+      <p class="section-note" id="exportNote"></p>
       <div class="btn-row" style="margin-top:14px">
-        <button class="btn-ghost" type="button" id="exportBtn">Export all 100 lessons · paid</button>
+        <button class="btn-ghost" type="button" id="exportBtn">Export my learned &amp; saved days · paid</button>
       </div>
     </section>
 
@@ -96,8 +97,8 @@
             <span class="offer-eyebrow">HANLINGO · LIFETIME ACCESS</span>
             <span class="early-access-badge">Early Access</span>
           </div>
-          <h2>Learn Chinese. One Pattern at a Time.</h2>
-          <p class="offer-lead">Get lifetime access to the full HanLingo pattern library.</p>
+          <h2>Learn Chinese. One Day at a Time.</h2>
+          <p class="offer-lead">Get lifetime access to the full HanLingo library.</p>
           <div class="offer-pricing">
             <span class="offer-price">$39.99</span>
             <span class="offer-regular">Regular price: <s>$59.99</s> USD</span>
@@ -106,11 +107,12 @@
           <hr>
           <h3>Your Lifetime Access Includes</h3>
           <ul class="offer-features">
-            <li>Every pattern in the library</li>
+            <li>All 100 days in the library</li>
             <li>Everyday and workplace Chinese</li>
             <li>Chinese, Pinyin and English explanations</li>
             <li>Audio pronunciation</li>
             <li>Unlimited learning and review</li>
+            <li>Export the days you learned or saved</li>
             <li>Future content updates included at no extra cost</li>
           </ul>
           <div class="offer-founder">
@@ -122,7 +124,7 @@
         <div class="unlock-action">
           <div class="offer-cta-row">
             <a id="unlockPayBtn" class="btn-primary" href="https://buy.stripe.com/fZu8wRev4cdr5Jq10sb7y0e" target="_blank" rel="noopener noreferrer">
-              Unlock all 100 patterns · $39.99
+              Unlock all 100 days · $39.99
             </a>
             <button class="unlock-code-link" type="button" onclick="promptUnlockCode()">Already purchased? Enter your unlock code</button>
           </div>
@@ -131,7 +133,7 @@
       </div>
       <div class="free-archive-bridge" id="unlockBridge">
         <p>Days marked Free open right away. For the rest, unlock the library to read the full lesson.</p>
-        <a href="./today.html">See today's free pattern →</a>
+        <a href="./today.html">See today's free lesson →</a>
       </div>
     </section>
   </main>
@@ -139,15 +141,15 @@
   <footer class="site-footer">
     <div class="footer-links">
       <a href="./index.html">Home</a>
-      <a href="./today.html">Today's Pattern</a>
-      <a href="./library.html">Pattern Library</a>
+      <a href="./today.html">Today</a>
+      <a href="./library.html">100 Days</a>
       <a href="./scenarios.html">Scenarios</a>
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Subscribe</a>
     </div>
-    <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+    <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
       <span>Download to Desktop</span>
@@ -186,45 +188,52 @@
         `100 days · ${readyDays} with full lessons · ${HL.patterns.filter((p) => p.isFree).length} free${unlocked ? " · fully unlocked" : ""}`;
 
       const exportBtn = document.getElementById("exportBtn");
-      exportBtn.textContent = unlocked ? "Export all 100 lessons" : "Export all 100 lessons · paid";
+      exportBtn.textContent = unlocked ? "Export my learned & saved days" : "Export my learned & saved days · paid";
+      const exportCount = HL.exportDays().length;
+      document.getElementById("exportNote").textContent = exportCount
+        ? `${exportCount} day${exportCount > 1 ? "s" : ""} learned or saved so far.`
+        : "Nothing to export yet: mark a day as learned or tap ☆ Save on a day page.";
     }
 
-    function buildExportText() {
-      const lines = ["# HanLingo · 100 Mandarin Sentence Patterns", ""];
-      HL.patterns
-        .filter((pattern) => pattern.courseDay)
-        .sort((a, b) => a.courseDay - b.courseDay)
-        .forEach((pattern) => {
-          lines.push(`## Day ${pattern.courseDay} · ${pattern.patternZh}`, "");
-          lines.push(`- Pinyin: ${pattern.patternPy}`);
-          lines.push(`- English: ${pattern.patternEn}`);
-          if (pattern.usageEn) lines.push(`- Usage: ${pattern.usageEn}`);
-          lines.push("", "### Examples");
-          (pattern.examples || []).forEach((example, index) => {
-            lines.push(`${index + 1}. ${example.zh}`, `   ${example.py}`, `   ${example.en}`);
-          });
-          if ((pattern.replaceWords || []).length) {
-            lines.push("", "### Swap-in words");
-            pattern.replaceWords.forEach((word) => lines.push(`- ${word.zh} ${word.py} — ${word.en}`));
-          }
-          if (pattern.mistakeAlert) lines.push("", `### Avoid this mistake`, pattern.mistakeAlert);
-          if (pattern.mistakeWrongPy || pattern.mistakeRightPy) {
-            lines.push(`✗ ${pattern.mistakeWrongPy || ""} · ✓ ${pattern.mistakeRightPy || ""}`);
-          }
-          if (pattern.practiceScenarioEn || pattern.practiceScenario) {
-            lines.push("", "### Daily practice", pattern.practiceScenarioEn || pattern.practiceScenario);
-            if (pattern.practiceAnswer) lines.push(`Answer: ${pattern.practiceAnswer}`);
-            if (pattern.practiceAnswerPy) lines.push(`        ${pattern.practiceAnswerPy}`);
-            if (pattern.practiceAnswerEn) lines.push(`        ${pattern.practiceAnswerEn}`);
-          }
-          if ((pattern.localReplacements || []).length) {
-            lines.push("", "### Local examples");
-            pattern.localReplacements.forEach((entry) =>
-              lines.push(`- ${HL.regionLabel(entry.region)}: ${entry.phrase} — ${entry.pinyin} — ${entry.english}`)
-            );
-          }
-          lines.push("", "---", "");
+    /* 只导出用户已学过或已收藏的天，不导出全部 100 天 */
+    function buildExportText(days) {
+      const learned = HL.getLearnedDays();
+      const saved = HL.getFavoriteDays();
+      const lines = ["# HanLingo · My learned and saved days", ""];
+      days.forEach((day) => {
+        const pattern = HL.patternForDay(day);
+        if (!pattern) return;
+        const marks = [learned.has(day) ? "learned" : "", saved.has(day) ? "saved" : ""].filter(Boolean).join(" · ");
+        lines.push(`## Day ${day}${marks ? ` · ${marks}` : ""} · ${pattern.patternZh}`, "");
+        lines.push(`- Pinyin: ${pattern.patternPy}`);
+        lines.push(`- English: ${pattern.patternEn}`);
+        if (pattern.usageEn) lines.push(`- Usage: ${pattern.usageEn}`);
+        lines.push("", "### Examples");
+        (pattern.examples || []).forEach((example, index) => {
+          lines.push(`${index + 1}. ${example.zh}`, `   ${example.py}`, `   ${example.en}`);
         });
+        if ((pattern.replaceWords || []).length) {
+          lines.push("", "### Swap-in words");
+          pattern.replaceWords.forEach((word) => lines.push(`- ${word.zh} ${word.py} — ${word.en}`));
+        }
+        if (pattern.mistakeAlert) lines.push("", `### Avoid this mistake`, pattern.mistakeAlert);
+        if (pattern.mistakeWrongPy || pattern.mistakeRightPy) {
+          lines.push(`✗ ${pattern.mistakeWrongPy || ""} · ✓ ${pattern.mistakeRightPy || ""}`);
+        }
+        if (pattern.practiceScenarioEn || pattern.practiceScenario) {
+          lines.push("", "### Daily practice", pattern.practiceScenarioEn || pattern.practiceScenario);
+          if (pattern.practiceAnswer) lines.push(`Answer: ${pattern.practiceAnswer}`);
+          if (pattern.practiceAnswerPy) lines.push(`        ${pattern.practiceAnswerPy}`);
+          if (pattern.practiceAnswerEn) lines.push(`        ${pattern.practiceAnswerEn}`);
+        }
+        if ((pattern.localReplacements || []).length) {
+          lines.push("", "### Local examples");
+          pattern.localReplacements.forEach((entry) =>
+            lines.push(`- ${HL.regionLabel(entry.region)}: ${entry.phrase} — ${entry.pinyin} — ${entry.english}`)
+          );
+        }
+        lines.push("", "---", "");
+      });
       return lines.join("\n");
     }
 
@@ -233,11 +242,16 @@
         window.location.href = "./pricing.html";
         return;
       }
-      const blob = new Blob([buildExportText()], { type: "text/markdown;charset=utf-8" });
+      const days = HL.exportDays();
+      if (!days.length) {
+        window.alert("Nothing to export yet.\n\nMark a day as learned, or tap ☆ Save on a day page, then export again.");
+        return;
+      }
+      const blob = new Blob([buildExportText(days)], { type: "text/markdown;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "hanlingo-100-patterns.md";
+      link.download = "hanlingo-my-days.md";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -247,6 +261,7 @@
     document.addEventListener("hanlingo:ready", renderLibrary);
     document.addEventListener("hanlingo:scriptchange", renderLibrary);
     document.addEventListener("hanlingo:regionchange", renderLibrary);
+    document.addEventListener("hanlingo:progresschange", renderLibrary);
   </script>
 </body>
 </html>

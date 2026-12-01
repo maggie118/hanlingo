@@ -32,8 +32,8 @@
       </div>
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="./index.html">Home</a>
-        <a class="nav-link" href="./today.html">Today's Pattern</a>
-        <a class="nav-link" href="./library.html">Pattern Library</a>
+        <a class="nav-link" href="./today.html">Today</a>
+        <a class="nav-link" href="./library.html">100 Days</a>
         <a class="nav-link" href="./scenarios.html">Scenarios</a>
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
@@ -48,7 +48,7 @@
 
   <main class="container">
     <section class="page-head">
-      <span class="eyebrow" id="todayEyebrow">Today's Pattern</span>
+      <span class="eyebrow" id="todayEyebrow">Today</span>
       <h1 class="page-title">One useful Mandarin sentence, today</h1>
       <p class="page-sub">Read the frame first, then the three examples, then say it once in the practice scene. Tap Mark as learned and your streak goes up by one.</p>
     </section>
@@ -68,7 +68,7 @@
         <div class="status-row">
           <span class="status-pill" id="planDayPill">Day —</span>
           <span class="status-pill" id="planStagePill">—</span>
-          <a class="section-note" href="./library.html">See patterns at this stage in the library →</a>
+          <a class="section-note" href="./library.html">See the days at this stage in the library →</a>
         </div>
       </div>
     </section>
@@ -80,8 +80,8 @@
       </div>
       <div class="card-list" id="freeList"></div>
       <div class="free-archive-bridge">
-        <p>Want all 100 patterns at once? The library splits them into Starter (Day 1–30), Everyday (Day 31–70) and Advanced (Day 71–100).</p>
-        <a href="./library.html">Open the pattern library →</a>
+        <p>Want all 100 days at once? The library splits them into Starter (Day 1–30), Everyday (Day 31–70) and Advanced (Day 71–100).</p>
+        <a href="./library.html">Open the 100-day library →</a>
       </div>
     </section>
   </main>
@@ -89,15 +89,15 @@
   <footer class="site-footer">
     <div class="footer-links">
       <a href="./index.html">Home</a>
-      <a href="./today.html">Today's Pattern</a>
-      <a href="./library.html">Pattern Library</a>
+      <a href="./today.html">Today</a>
+      <a href="./library.html">100 Days</a>
       <a href="./scenarios.html">Scenarios</a>
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Subscribe</a>
     </div>
-    <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+    <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
       <span>Download to Desktop</span>
@@ -116,7 +116,7 @@
       const plan = HL.todayPlanEntry();
       if (plan) {
         document.getElementById("planNote").textContent = `Day ${plan.day} / 100`;
-        document.getElementById("planScene").textContent = `Today's scene: ${plan.scene} · planned pattern "${plan.title}"`;
+        document.getElementById("planScene").textContent = `Today's scene: ${plan.scene} · planned day "${plan.title}"`;
         document.getElementById("planDayPill").textContent = `Day ${plan.day}`;
         document.getElementById("planStagePill").textContent = (HL.STAGES.find((stage) => stage.zh === plan.stage) || { en: plan.stage }).en;
         document.getElementById("planBar").style.width = `${Math.round((plan.day / 100) * 100)}%`;

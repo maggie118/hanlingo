@@ -39,8 +39,8 @@
       </div>
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="./index.html">Home</a>
-        <a class="nav-link" href="./today.html">Today's Pattern</a>
-        <a class="nav-link" href="./library.html">Pattern Library</a>
+        <a class="nav-link" href="./today.html">Today</a>
+        <a class="nav-link" href="./library.html">100 Days</a>
         <a class="nav-link" href="./scenarios.html">Scenarios</a>
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
@@ -56,7 +56,7 @@
   <main class="container">
     <section class="page-head">
       <span class="eyebrow" id="dayEyebrow">Day</span>
-      <h1 class="page-title" id="dayTitle">Loading pattern</h1>
+      <h1 class="page-title" id="dayTitle">Loading lesson</h1>
       <p class="section-note" id="dayNote"></p>
     </section>
 
@@ -69,22 +69,25 @@
         <a class="btn-ghost" id="prevBtn" href="#">← Previous</a>
         <a class="btn-ghost" id="nextBtn" href="#">Next →</a>
       </div>
-      <button class="check-btn" type="button" id="learnBtn">Mark as learned</button>
+      <div class="day-nav-side">
+        <button class="btn-ghost" type="button" id="favBtn">☆ Save</button>
+        <button class="check-btn" type="button" id="learnBtn">Mark as learned</button>
+      </div>
     </nav>
   </main>
 
   <footer class="site-footer">
     <div class="footer-links">
       <a href="./index.html">Home</a>
-      <a href="./today.html">Today's Pattern</a>
-      <a href="./library.html">Pattern Library</a>
+      <a href="./today.html">Today</a>
+      <a href="./library.html">100 Days</a>
       <a href="./scenarios.html">Scenarios</a>
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Subscribe</a>
     </div>
-    <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+    <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
       <span>Download to Desktop</span>
@@ -108,8 +111,8 @@
           <div class="pattern-main zh-font">${title}</div>
           <div class="notice">This lesson is still in progress: pinyin, English, examples, swap-in words, the mistake to avoid and the practice prompt are not online yet.</div>
           <div class="btn-row">
-            <a class="btn-ghost" href="./library.html">Back to the pattern library</a>
-            <a class="btn-ghost" href="./today.html">See today's free pattern</a>
+            <a class="btn-ghost" href="./library.html">Back to the 100-day library</a>
+            <a class="btn-ghost" href="./today.html">See today's free lesson</a>
           </div>
         `;
         return;
@@ -121,7 +124,7 @@
           <div class="pattern-pinyin"><strong>Pinyin:</strong> ${pattern.patternPy}</div>
           <div class="pattern-en"><strong>English:</strong> ${pattern.patternEn}</div>
           <div class="notice">The full lesson for this day (usage, swap-in words, three examples, the mistake to avoid, the practice prompt and local examples) is part of the paid library.</div>
-          <a class="btn-primary" href="./library.html#unlock">Unlock all 100 patterns · $39.99</a>
+          <a class="btn-primary" href="./library.html#unlock">Unlock all 100 days · $39.99</a>
         `;
         return;
       }
@@ -173,7 +176,7 @@
           ${examples}
           <div class="examples-note">One frame, three different scenes.</div>
         </div>
-        <div class="mistake-box"><span class="mistake-label">Avoid this mistake:</span>${pattern.mistakeAlert}${pattern.mistakeWrongPy || pattern.mistakeRightPy ? `<p class="mistake-py">${pattern.mistakeWrongPy ? `✗ ${pattern.mistakeWrongPy}` : ""}${pattern.mistakeWrongPy && pattern.mistakeRightPy ? " · " : ""}${pattern.mistakeRightPy ? `✓ ${pattern.mistakeRightPy}` : ""}</p>` : ""}</div>
+        ${HL.mistakeHtml(pattern, "Avoid this mistake")}
         <section class="daily-section practice-box">
           <h3>Daily practice</h3>
           <p>${pattern.practiceScenarioEn || pattern.practiceScenario || ""}</p>
@@ -185,7 +188,7 @@
             <span>${pattern.practiceAnswerEn || ""}</span>
           </div>
         </section>
-        <section class="daily-section"><h3>Local examples</h3><div class="local-examples">${local || "<p>None for this pattern yet.</p>"}</div></section>
+        <section class="daily-section"><h3>Local examples</h3><div class="local-examples">${local || "<p>None for this day yet.</p>"}</div></section>
       `;
     }
 
@@ -194,6 +197,13 @@
       const learned = HL.isDayLearned(currentDay);
       button.classList.toggle("done", learned);
       button.textContent = learned ? `✓ Learned · Day ${currentDay}` : "Mark as learned";
+    }
+
+    function renderFavButton() {
+      const button = document.getElementById("favBtn");
+      const saved = HL.isDayFavorite(currentDay);
+      button.classList.toggle("done", saved);
+      button.textContent = saved ? `★ Saved · Day ${currentDay}` : "☆ Save";
     }
 
     function setMeta(attr, key, value) {
@@ -215,8 +225,8 @@
       if (!entry) {
         document.getElementById("dayTitle").textContent = "Day not found";
         document.getElementById("dayBody").innerHTML = `
-          <div class="notice">Open a day from the pattern library, Day 1 to Day 100.</div>
-          <a class="btn-primary" href="./library.html">Open the pattern library</a>
+          <div class="notice">Open any day from the library, Day 1 to Day 100.</div>
+          <a class="btn-primary" href="./library.html">Open the 100-day library</a>
         `;
         document.getElementById("prevBtn").setAttribute("aria-disabled", "true");
         document.getElementById("nextBtn").setAttribute("aria-disabled", "true");
@@ -272,17 +282,22 @@
       document.getElementById("dayTitle").textContent = `Day ${entry.day} · ${headline}`;
       document.getElementById("dayNote").textContent = pattern
         ? (readable ? "Read it three times, then make one sentence of your own. That counts as today's lesson." : "The full lesson for this day is part of the paid library.")
-        : "This lesson is still in progress. The pattern and its scene are ready to preview.";
+        : "This day is still in progress. The title and its scene are ready to preview.";
 
       renderBody(entry, pattern, readable);
       renderLearnButton();
+      renderFavButton();
 
       const prevBtn = document.getElementById("prevBtn");
       const nextBtn = document.getElementById("nextBtn");
       const hasPrev = currentDay > 1;
       const hasNext = currentDay < 100;
+      const prevEntry = HL.coursePlan.find((item) => Number(item.day) === currentDay - 1);
+      const nextEntry = HL.coursePlan.find((item) => Number(item.day) === currentDay + 1);
       prevBtn.href = `./day.html?day=${currentDay - 1}`;
       nextBtn.href = `./day.html?day=${currentDay + 1}`;
+      prevBtn.textContent = prevEntry ? `← Day ${prevEntry.day} · ${prevEntry.title}` : "← Previous";
+      nextBtn.textContent = nextEntry ? `Day ${nextEntry.day} · ${nextEntry.title} →` : "Next →";
       if (!hasPrev) prevBtn.setAttribute("aria-disabled", "true");
       if (!hasNext) nextBtn.setAttribute("aria-disabled", "true");
     }
@@ -290,6 +305,11 @@
     document.getElementById("learnBtn").addEventListener("click", () => {
       HL.toggleLearnedDay(currentDay);
       renderLearnButton();
+    });
+
+    document.getElementById("favBtn").addEventListener("click", () => {
+      HL.toggleFavoriteDay(currentDay);
+      renderFavButton();
     });
 
     document.addEventListener("hanlingo:ready", () => {
@@ -300,6 +320,7 @@
     document.addEventListener("hanlingo:regionchange", renderDay);
     document.addEventListener("hanlingo:progresschange", () => {
       renderLearnButton();
+      renderFavButton();
       HL.updateStreakUI();
     });
   </script>

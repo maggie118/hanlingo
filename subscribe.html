@@ -32,8 +32,8 @@
       </div>
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="./index.html">Home</a>
-        <a class="nav-link" href="./today.html">Today's Pattern</a>
-        <a class="nav-link" href="./library.html">Pattern Library</a>
+        <a class="nav-link" href="./today.html">Today</a>
+        <a class="nav-link" href="./library.html">100 Days</a>
         <a class="nav-link" href="./scenarios.html">Scenarios</a>
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
@@ -49,8 +49,8 @@
   <main class="container">
     <section class="page-head">
       <span class="eyebrow">Subscribe</span>
-      <h1 class="page-title">One pattern a day, one recap a week</h1>
-      <p class="page-sub">The daily email gives you today's pattern plus one example. The weekly recap bundles seven patterns with a short quiz. Pick a region and local word swaps for that region come first.</p>
+      <h1 class="page-title">One sentence a day, one recap a week</h1>
+      <p class="page-sub">The daily email gives you today's lesson plus one example. The weekly recap bundles seven days with a short quiz. Pick a region and local word swaps for that region come first.</p>
     </section>
 
     <section class="section" id="region">
@@ -59,7 +59,7 @@
         <span class="section-note" id="regionNote">Not set</span>
       </div>
       <div class="panel">
-        <p>Once a region is picked, the Local examples section on pattern pages and Today's Pattern puts your region first.</p>
+        <p>Once a region is picked, the Local examples section on day pages and the Today page puts your region first.</p>
         <div class="chip-row" id="regionChips" style="margin-bottom: 0">
           <button class="chip" type="button" data-region="sg">Singapore</button>
           <button class="chip" type="button" data-region="us">US / Europe</button>
@@ -96,7 +96,7 @@
         <span class="section-note" id="weeklyNote"></span>
       </div>
       <div class="panel">
-        <p>Seven patterns from this week, with three word-bank questions. Read it on Sunday evening or Monday morning.</p>
+        <p>Seven days from this week, with three word-bank questions. Read it on Sunday evening or Monday morning.</p>
         <div class="btn-row" style="margin-bottom: 14px">
           <button class="btn-ghost" type="button" id="copyWeeklyBtn">Copy this week's recap</button>
         </div>
@@ -141,15 +141,15 @@
   <footer class="site-footer">
     <div class="footer-links">
       <a href="./index.html">Home</a>
-      <a href="./today.html">Today's Pattern</a>
-      <a href="./library.html">Pattern Library</a>
+      <a href="./today.html">Today</a>
+      <a href="./library.html">100 Days</a>
       <a href="./scenarios.html">Scenarios</a>
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Subscribe</a>
     </div>
-    <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+    <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
       <span>Download to Desktop</span>
@@ -186,7 +186,7 @@
       const example = (pattern.examples || [])[0] || {};
       const local = HL.sortLocalReplacements(pattern.localReplacements || [])[0];
       return [
-        `Subject: HanLingo today's pattern · Day ${pattern.courseDay || "-"}`,
+        `Subject: HanLingo today's lesson · Day ${pattern.courseDay || "-"}`,
         "",
         `${pattern.patternZh}`,
         `${pattern.patternPy}`,
@@ -199,7 +199,7 @@
         "",
         local ? `Local example (${HL.regionLabel(local.region)}): ${local.phrase}　${local.pinyin}　${local.english}` : "",
         "",
-        "One pattern a day, from HanLingo: https://hanlingo.app/today.html"
+        "One sentence a day, from HanLingo: https://hanlingo.app/today.html"
       ].filter(Boolean).join("\n");
     }
 

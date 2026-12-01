@@ -57,8 +57,8 @@
       </div>
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="./index.html">Home</a>
-        <a class="nav-link" href="./today.html">Today's Pattern</a>
-        <a class="nav-link" href="./library.html">Pattern Library</a>
+        <a class="nav-link" href="./today.html">Today</a>
+        <a class="nav-link" href="./library.html">100 Days</a>
         <a class="nav-link" href="./scenarios.html">Scenarios</a>
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
@@ -73,12 +73,12 @@
 
   <main class="container">
     <section class="page-head hero-head">
-      <span class="eyebrow">HanLingo · 100-pattern library</span>
-      <h1 class="page-title">One pattern a day, ready to say.</h1>
-      <p class="page-sub">100 swappable Mandarin patterns with pinyin, English and scene examples — plus the mistakes foreigners actually make.</p>
+      <span class="eyebrow">HanLingo · 100 days, Day 1–100</span>
+      <h1 class="page-title">One sentence a day, ready to say.</h1>
+      <p class="page-sub">100 days of Mandarin you can actually use: pinyin, English and scene examples, plus the mistakes foreigners actually make.</p>
       <div class="btn-row">
         <a class="btn-primary" href="./library.html#starter">Start Day 1</a>
-        <a class="btn-ghost" href="./today.html">See today's pattern</a>
+        <a class="btn-ghost" href="./today.html">See today's lesson</a>
       </div>
     </section>
 
@@ -92,18 +92,6 @@
         <span class="section-note">Three stages, Day 1–100</span>
       </div>
       <div class="path-grid" id="pathGrid"></div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="section-head">
-        <h2 class="section-title">What's inside</h2>
-      </div>
-      <div class="facts-grid">
-        <div class="fact"><strong>Swappable frame</strong><span>Change the words, make a new sentence</span></div>
-        <div class="fact"><strong>Chinese + pinyin + English</strong><span>Read it, then say it</span></div>
-        <div class="fact"><strong>Avoid this mistake</strong><span>The error learners actually make</span></div>
-        <div class="fact"><strong>Local examples</strong><span>Singapore and US / Europe swaps</span></div>
-      </div>
     </section>
 
     <section class="section" id="progress">
@@ -121,15 +109,15 @@
   <footer class="site-footer">
     <div class="footer-links">
       <a href="./index.html">Home</a>
-      <a href="./today.html">Today's Pattern</a>
-      <a href="./library.html">Pattern Library</a>
+      <a href="./today.html">Today</a>
+      <a href="./library.html">100 Days</a>
       <a href="./scenarios.html">Scenarios</a>
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Subscribe</a>
     </div>
-    <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+    <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
       <span>Download to Desktop</span>
@@ -148,7 +136,7 @@
       const today = HL.todayPattern();
       const root = document.getElementById("todayCard");
       if (!today) {
-        root.innerHTML = `<div class="panel"><p>Today's pattern is loading. Refresh in a moment.</p></div>`;
+        root.innerHTML = `<div class="panel"><p>Today's lesson is loading. Refresh in a moment.</p></div>`;
         return;
       }
       const stage = HL.stageFor(today);
@@ -181,7 +169,7 @@
               <button class="speak-btn" type="button" onclick="speakText('${exampleZh.replace(/'/g, "\\'")}')">▶ Listen</button>
             </div>
           </div>
-          <a class="btn-primary" href="./today.html">Learn this pattern</a>
+          <a class="btn-primary" href="./today.html">Open today's lesson</a>
         </article>
       `;
     }
@@ -189,13 +177,11 @@
     function renderPath() {
       document.getElementById("pathGrid").innerHTML = HL.STAGES.map((stage) => {
         const note = STAGE_ENTRY_NOTES[stage.key] || { days: "" };
-        const count = HL.coursePlan.filter((entry) => entry.stage === stage.zh).length;
         return `
           <a class="stage-card" href="./library.html#${stage.key}">
             <span class="stage-day">${note.days}</span>
             <span class="stage-name">${stage.en}</span>
-            <span class="stage-goal">${stage.goalEn}</span>
-            <span class="stage-count">${count} days · ${HL.patternsInStage(stage.key).length} patterns</span>
+            <span class="stage-goal"><span class="stage-goal-label">Goal</span>${stage.goalEn}</span>
           </a>
         `;
       }).join("");

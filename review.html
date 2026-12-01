@@ -32,8 +32,8 @@
       </div>
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="./index.html">Home</a>
-        <a class="nav-link" href="./today.html">Today's Pattern</a>
-        <a class="nav-link" href="./library.html">Pattern Library</a>
+        <a class="nav-link" href="./today.html">Today</a>
+        <a class="nav-link" href="./library.html">100 Days</a>
         <a class="nav-link" href="./scenarios.html">Scenarios</a>
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
@@ -50,7 +50,7 @@
     <section class="page-head">
       <span class="eyebrow">Review &amp; Quiz</span>
       <h1 class="page-title">Review every 10 days, and keep the mistakes you made</h1>
-      <p class="page-sub">Scene dialogues get you speaking; word-bank questions check the details. Any question you miss saves that pattern, with its Avoid this mistake note, to your mistake list.</p>
+      <p class="page-sub">Scene dialogues get you speaking; word-bank questions check the details. Any question you miss saves that day, with its Avoid this mistake note, to your mistake list.</p>
     </section>
 
     <section class="section" id="progress">
@@ -96,15 +96,15 @@
   <footer class="site-footer">
     <div class="footer-links">
       <a href="./index.html">Home</a>
-      <a href="./today.html">Today's Pattern</a>
-      <a href="./library.html">Pattern Library</a>
+      <a href="./today.html">Today</a>
+      <a href="./library.html">100 Days</a>
       <a href="./scenarios.html">Scenarios</a>
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Subscribe</a>
     </div>
-    <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+    <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
       <span>Download to Desktop</span>
@@ -164,11 +164,11 @@
       const root = document.getElementById("randomRoot");
 
       if (!learnedPatterns.length) {
-        note.textContent = "No learned patterns yet";
+        note.textContent = "No learned days yet";
         root.innerHTML = `
           <div class="panel">
             <p>Open a day page and tap Mark as learned. This section then pulls 5 questions from what you have learned.</p>
-            <a class="btn-ghost" href="./library.html">Open the pattern library</a>
+            <a class="btn-ghost" href="./library.html">Open the 100-day library</a>
           </div>
         `;
         return;
@@ -181,10 +181,10 @@
         if (question) questions.push(question);
       }
 
-      note.textContent = `${questions.length || 5} questions picked from ${learnedPatterns.length} learned patterns`;
+      note.textContent = `${questions.length || 5} questions picked from ${learnedPatterns.length} learned days`;
       root.innerHTML = questions.length
         ? questions.map((question, index) => HL.quizHtml(question, `random-${index}`)).join("")
-        : `<div class="panel"><p>Your learned patterns do not have examples that can be turned into questions yet. Learn a few more days and come back.</p></div>`;
+        : `<div class="panel"><p>Your learned days do not have examples that can be turned into questions yet. Learn a few more days and come back.</p></div>`;
     }
 
     function renderCheckpoints() {
@@ -208,7 +208,7 @@
           return `
           <div class="review-question">
             <strong>Scene dialogue ${index + 1} · Day ${entry.day}</strong>
-            <p>Scene: ${HL.sceneLabel(entry)}. Say one sentence with the Day ${entry.day} pattern.</p>
+            <p>Scene: ${HL.sceneLabel(entry)}. Say one sentence from Day ${entry.day}.</p>
             <button class="review-answer-btn" type="button" onclick="showReviewAnswer('cp-${entry.day}')">Show answer</button>
             <span class="review-answer" id="review-answer-cp-${entry.day}" hidden><strong class="zh-font">${answerZh}</strong>${answerPy ? `<br><small>${answerPy}</small>` : ""}</span>
           </div>
@@ -244,7 +244,7 @@
       const root = document.getElementById("mistakeRoot");
       const ids = readMistakes();
       if (!ids.length) {
-        root.innerHTML = `<div class="panel"><p>No mistakes yet. When you miss a word-bank question, that pattern's Avoid this mistake note is saved here.</p></div>`;
+        root.innerHTML = `<div class="panel"><p>No mistakes yet. When you miss a word-bank question, that day's Avoid this mistake note is saved here.</p></div>`;
         return;
       }
       root.innerHTML = `<div class="mistake-list">${ids.map((id) => {

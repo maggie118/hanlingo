@@ -25,8 +25,8 @@
       </div>
       <nav class="nav-links" aria-label="Main navigation">
         <a class="nav-link" href="./index.html">Home</a>
-        <a class="nav-link" href="./today.html">Today's Pattern</a>
-        <a class="nav-link" href="./library.html">Pattern Library</a>
+        <a class="nav-link" href="./today.html">Today</a>
+        <a class="nav-link" href="./library.html">100 Days</a>
         <a class="nav-link" href="./scenarios.html">Scenarios</a>
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
@@ -95,15 +95,15 @@
   <footer class="site-footer">
     <div class="footer-links">
       <a href="./index.html">Home</a>
-      <a href="./today.html">Today's Pattern</a>
-      <a href="./library.html">Pattern Library</a>
+      <a href="./today.html">Today</a>
+      <a href="./library.html">100 Days</a>
       <a href="./scenarios.html">Scenarios</a>
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Subscribe</a>
     </div>
-    <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+    <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
       <span>Download to Desktop</span>
@@ -136,7 +136,7 @@
       document.title = `Day ${start}–${end} · 10-day review | HanLingo`;
       document.getElementById("blockEyebrow").textContent = `Block ${currentBlock} of 10 · Day ${start}–${end}`;
       document.getElementById("blockTitle").textContent = `Day ${start}–${end} review`;
-      document.getElementById("blockSub").textContent = `This block has ${days.length} patterns, ${learned.length} learned. Finish this page and the block is done.`;
+      document.getElementById("blockSub").textContent = `This block has ${days.length} days, ${learned.length} learned. Finish this page and the block is done.`;
       document.getElementById("blockOfTen").textContent = `${currentBlock} / 10`;
       document.getElementById("statLearned").textContent = `${learned.length} / ${days.length}`;
       document.getElementById("statReady").textContent = `${withCard.length} / ${days.length}`;
@@ -145,7 +145,7 @@
         document.getElementById("blockSub").textContent = "Unlock the full library to open this block's dialogues and questions.";
         document.getElementById("dialogueRoot").innerHTML = "";
         document.getElementById("quizNote").textContent = "Locked";
-        document.getElementById("quizRoot").innerHTML = `<div class="panel"><p>This block is part of the paid library. Days 1–10 — including the Day 1–10 review — are free.</p><div class="btn-row"><a class="btn-primary" href="./library.html#unlock">Unlock all 100 patterns · $39.99</a><a class="btn-ghost" href="./review-block.html?block=1">Open the free Day 1–10 review</a></div></div>`;
+        document.getElementById("quizRoot").innerHTML = `<div class="panel"><p>This block is part of the paid library. Days 1–10 — including the Day 1–10 review — are free.</p><div class="btn-row"><a class="btn-primary" href="./library.html#unlock">Unlock all 100 days · $39.99</a><a class="btn-ghost" href="./review-block.html?block=1">Open the free Day 1–10 review</a></div></div>`;
         document.getElementById("finishRow").hidden = true;
         if (currentBlock > 1) document.getElementById("prevBlock").href = `./review-block.html?block=${currentBlock - 1}`;
         if (currentBlock < 10) document.getElementById("nextBlock").href = `./review-block.html?block=${currentBlock + 1}`;
@@ -160,7 +160,7 @@
         return `
         <div class="review-question">
           <strong>Scene dialogue ${index + 1} · Day ${entry.day}</strong>
-          <p>Scene: ${HL.sceneLabel(entry)}. Say one sentence with the Day ${entry.day} pattern.</p>
+          <p>Scene: ${HL.sceneLabel(entry)}. Say one sentence from Day ${entry.day}.</p>
           <button class="review-answer-btn" type="button" onclick="showReviewAnswer('block-${currentBlock}-${entry.day}')">Show answer</button>
           <span class="review-answer" id="review-answer-block-${currentBlock}-${entry.day}" hidden><strong class="zh-font">${answerZh}</strong>${answerPy ? `<br><small>${answerPy}</small>` : ""}</span>
         </div>
@@ -176,7 +176,7 @@
       document.getElementById("quizNote").textContent = questions.length ? `${questions.length} questions` : "No questions available in this block yet";
       document.getElementById("quizRoot").innerHTML = questions.length
         ? questions.map((question, index) => HL.quizHtml(question, `block-${currentBlock}-${index}`)).join("")
-        : `<div class="panel"><p>Some lessons in this block are still in progress. Do the scene dialogues above, or keep going in the pattern library.</p><a class="btn-ghost" href="./library.html">Open the pattern library</a></div>`;
+        : `<div class="panel"><p>Some lessons in this block are still in progress. Do the scene dialogues above, or keep going in the day library.</p><a class="btn-ghost" href="./library.html">Open the 100-day library</a></div>`;
 
       const completed = HL.getCompletedBlocks().has(currentBlock);
       renderDone(completed, learned.length);
@@ -203,19 +203,19 @@
       document.getElementById("doneTitle").textContent = `Day ${blockStart}–${blockEnd} review complete`;
 
       if (currentBlock === 1 && !HL.isFullUnlocked()) {
-        document.getElementById("doneText").innerHTML = `You have learned ${learnedCount} patterns in this block${answered ? ` and answered ${answered} questions this session` : ""}. That is the entire free track — ten lessons plus this review, all features included.<br><strong>Day 11 starts everyday Mandarin:</strong> texting, meeting friends, the doctor, renting a flat — plus nine more 10-day reviews and the mistake log for every lesson. One payment, no subscription.`;
+        document.getElementById("doneText").innerHTML = `You have learned ${learnedCount} days in this block${answered ? ` and answered ${answered} questions this session` : ""}. That is the entire free track — ten lessons plus this review, all features included.<br><strong>Day 11 starts everyday Mandarin:</strong> texting, meeting friends, the doctor, renting a flat — plus nine more 10-day reviews and the mistake log for every lesson. One payment, no subscription.`;
         document.getElementById("doneActions").innerHTML = `
-          <a class="btn-primary" href="./library.html#unlock">Unlock all 100 patterns · $39.99</a>
+          <a class="btn-primary" href="./library.html#unlock">Unlock all 100 days · $39.99</a>
           <a class="btn-ghost" href="./day.html?day=11">Preview Day 11 →</a>
           <a class="btn-ghost" href="./review.html">Review overview</a>
         `;
         return;
       }
 
-      document.getElementById("doneText").textContent = `You have learned ${learnedCount} patterns in this block${answered ? ` and answered ${answered} questions this session` : ""}.`;
+      document.getElementById("doneText").textContent = `You have learned ${learnedCount} days in this block${answered ? ` and answered ${answered} questions this session` : ""}.`;
       document.getElementById("doneActions").innerHTML = currentBlock < 10
         ? `<a class="btn-primary" href="./review-block.html?block=${nextBlock}">Next block →</a><a class="btn-ghost" href="./review.html">Review overview</a>`
-        : `<a class="btn-primary" href="./review.html">Back to review overview</a><a class="btn-ghost" href="./day.html?day=100">See the last pattern</a>`;
+        : `<a class="btn-primary" href="./review.html">Back to review overview</a><a class="btn-ghost" href="./day.html?day=100">See the last day</a>`;
     }
 
     document.getElementById("finishBtn").addEventListener("click", () => {

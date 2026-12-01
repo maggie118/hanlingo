@@ -2,8 +2,6 @@
   {
     "id": "pat_08",
     "isFree": true,
-    "category": "starter",
-    "tag": "Starter · Ordering",
     "patternZh": "我要 + 一个 + 名词",
     "patternZhTw": "我要 + 一個 + 名詞",
     "patternPy": "Wǒ yào + yí gè + míngcí",
@@ -81,8 +79,6 @@
   {
     "id": "pat_31",
     "isFree": true,
-    "category": "starter",
-    "tag": "Starter · Asking For Something",
     "patternZh": "请给我 + 名词",
     "patternZhTw": "請給我 + 名詞",
     "patternPy": "Qǐng gěi wǒ + míngcí",
@@ -160,8 +156,6 @@
   {
     "id": "pat_14",
     "isFree": true,
-    "category": "starter",
-    "tag": "Starter · Saying No",
     "patternZh": "这个，不要 + 名词/形容词",
     "patternZhTw": "這個，不要 + 名詞/形容詞",
     "patternPy": "Zhège, bú yào + míngcí/xíngróngcí",
@@ -244,8 +238,6 @@
   {
     "id": "pat_04",
     "isFree": true,
-    "category": "starter",
-    "tag": "Starter · Getting Around",
     "patternZh": "地点/东西 + 在哪儿？",
     "patternZhTw": "地點/東西 + 在哪裡？",
     "patternPy": "… + zài nǎr?",
@@ -320,8 +312,6 @@
   {
     "id": "pat_12",
     "isFree": true,
-    "category": "starter",
-    "tag": "Starter · Permission",
     "patternZh": "可以 + 动词 + 吗？",
     "patternZhTw": "可以 + 動詞 + 嗎？",
     "patternPy": "Kěyǐ + dòngcí + ma?",
@@ -397,8 +387,6 @@
   {
     "id": "pat_11",
     "isFree": true,
-    "category": "starter",
-    "tag": "Starter · Asking For Options",
     "patternZh": "有没有 + 形容词 + 的？",
     "patternZhTw": "有沒有 + 形容詞 + 的？",
     "patternPy": "Yǒu méiyǒu + xíngróngcí + de?",
@@ -473,8 +461,6 @@
   {
     "id": "pat_05",
     "isFree": true,
-    "category": "starter",
-    "tag": "Starter · Prices",
     "patternZh": "名词 + 多少钱？",
     "patternZhTw": "名詞 + 多少錢？",
     "patternPy": "… + duōshao qián?",
@@ -549,8 +535,6 @@
   {
     "id": "pat_84",
     "isFree": true,
-    "category": "starter",
-    "tag": "Starter · Saying I Do Not Understand",
     "patternZh": "对不起，我听不懂。",
     "patternZhTw": "對不起，我聽不懂。",
     "patternPy": "Duìbuqǐ, wǒ tīngbudǒng.",
@@ -559,7 +543,7 @@
     "usageEn": "Say it directly when you don't understand — much better than nodding along. This is the first survival sentence you should learn.",
     "difficulty": 1,
     "examplesHeading": "Try it with different words",
-    "examplesNote": "One pattern. Three useful sentences.",
+    "examplesNote": "One sentence frame. Three useful sentences.",
     "examples": [
       {
         "zh": "对不起，我听不懂，请说慢一点儿。",
@@ -622,8 +606,6 @@
   {
     "id": "pat_83",
     "isFree": true,
-    "category": "starter",
-    "tag": "Starter · Speaking More Slowly",
     "patternZh": "请说慢一点儿。",
     "patternZhTw": "請說慢一點兒。",
     "patternPy": "Qǐng shuō màn yìdiǎnr.",
@@ -632,7 +614,7 @@
     "usageEn": "Use it when you can't follow. More proactive than just “I don't understand” — it tells them exactly how to help.",
     "difficulty": 1,
     "examplesHeading": "Try it with different words",
-    "examplesNote": "One pattern. Three useful sentences.",
+    "examplesNote": "One sentence frame. Three useful sentences.",
     "examples": [
       {
         "zh": "对不起，请说慢一点儿。",
@@ -700,8 +682,6 @@
   {
     "id": "pat_85",
     "isFree": true,
-    "category": "starter",
-    "tag": "Starter · Asking Someone to Repeat",
     "patternZh": "请再说一遍。",
     "patternZhTw": "請再說一遍。",
     "patternPy": "Qǐng zài shuō yí biàn.",
@@ -710,7 +690,7 @@
     "usageEn": "Use it when you didn't catch or understand something. Much more polite than “what?” — works in any setting.",
     "difficulty": 1,
     "examplesHeading": "Try it with different words",
-    "examplesNote": "One pattern. Three useful sentences.",
+    "examplesNote": "One sentence frame. Three useful sentences.",
     "examples": [
       {
         "zh": "对不起，请再说一遍。",
@@ -778,8 +758,6 @@
   {
     "id": "pat_41",
     "isFree": false,
-    "category": "social",
-    "tag": "Social · Names",
     "patternZh": "你叫什么名字？",
     "patternZhTw": "你叫什麼名字？",
     "patternPy": "Nǐ jiào shénme míngzi?",
@@ -849,8 +827,6 @@
   {
     "id": "pat_day_12",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 寒暄",
     "patternZh": "你从哪来？",
     "patternPy": "Nǐ cóng nǎr lái?",
     "patternEn": "Where are you from?",
@@ -919,8 +895,6 @@
   {
     "id": "pat_day_13",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 自我介绍",
     "patternZh": "我学 + 语言/科目。",
     "patternPy": "Wǒ xué + yǔyán/kēmù.",
     "patternEn": "I study + language/subject.",
@@ -994,8 +968,6 @@
   {
     "id": "pat_day_14",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 社交",
     "patternZh": "很高兴认识你。",
     "patternPy": "Hěn gāoxìng rènshi nǐ.",
     "patternEn": "Nice to meet you.",
@@ -1064,8 +1036,6 @@
   {
     "id": "pat_day_15",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 礼貌",
     "patternZh": "谢谢。→ 不客气。",
     "patternPy": "Xièxie. → Bú kèqi.",
     "patternEn": "Thank you. → You're welcome.",
@@ -1144,8 +1114,6 @@
   {
     "id": "pat_day_16",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 礼貌",
     "patternZh": "对不起。→ 没关系。",
     "patternPy": "Duìbuqǐ. → Méi guānxi.",
     "patternEn": "Sorry. → It's okay.",
@@ -1224,8 +1192,6 @@
   {
     "id": "pat_day_17",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 交通",
     "patternZh": "我要打车去 + 地点。",
     "patternPy": "Wǒ yào dǎchē qù + dìdiǎn.",
     "patternEn": "I want to take a taxi to + place.",
@@ -1299,8 +1265,6 @@
   {
     "id": "pat_day_18",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 交通",
     "patternZh": "到 + 地点 + 多少钱？",
     "patternPy": "Dào + dìdiǎn + duōshao qián?",
     "patternEn": "How much to go to + place?",
@@ -1374,8 +1338,6 @@
   {
     "id": "pat_day_19",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 找司机",
     "patternZh": "我到了，你在哪儿？",
     "patternPy": "Wǒ dào le, nǐ zài nǎr?",
     "patternEn": "I've arrived — where are you?",
@@ -1444,8 +1406,6 @@
   {
     "id": "pat_day_20",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 付款",
     "patternZh": "可以 + 付款方式 + 吗？",
     "patternPy": "Kěyǐ + fǔkuǎn fāngshì + ma?",
     "patternEn": "Can I pay by + payment method?",
@@ -1524,8 +1484,6 @@
   {
     "id": "pat_day_21",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 付款",
     "patternZh": "可以 + 付款方式 + 吗？",
     "patternPy": "Kěyǐ + fǔkuǎn fāngshì + ma?",
     "patternEn": "Can I pay by + payment method?",
@@ -1599,8 +1557,6 @@
   {
     "id": "pat_day_22",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 购物",
     "patternZh": "有没有 + 形容词 + 一点儿的？",
     "patternPy": "Yǒu méiyǒu + xíngróngcí + yìdiǎnr de?",
     "patternEn": "Do you have a slightly more + adjective + one?",
@@ -1674,8 +1630,6 @@
   {
     "id": "pat_day_23",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 提要求",
     "patternZh": "我想要 + 名词，但是 + 条件。",
     "patternPy": "Wǒ xiǎng yào + míngcí, dànshì + tiáojiàn.",
     "patternEn": "I'd like + noun, but + condition.",
@@ -1759,8 +1713,6 @@
   {
     "id": "pat_day_24",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 时间",
     "patternZh": "几点 + 开门/关门/开始？",
     "patternPy": "Jǐ diǎn + kāimén/guānmén/kāishǐ?",
     "patternEn": "What time do you open/close/start?",
@@ -1834,8 +1786,6 @@
   {
     "id": "pat_day_25",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 时间",
     "patternZh": "几点 + 关门/结束？",
     "patternPy": "Jǐ diǎn + guānmén/jiéshù?",
     "patternEn": "What time do you close/end?",
@@ -1909,8 +1859,6 @@
   {
     "id": "pat_day_26",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 学词",
     "patternZh": "这个 + 怎么说？",
     "patternPy": "Zhège + zěnme shuō?",
     "patternEn": "How do you say this?",
@@ -1984,8 +1932,6 @@
   {
     "id": "pat_day_27",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 学词",
     "patternZh": "名词/词 + 什么意思？",
     "patternPy": "… + shénme yìsi?",
     "patternEn": "What does + word + mean?",
@@ -2059,8 +2005,6 @@
   {
     "id": "pat_day_28",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 求助",
     "patternZh": "请写下来。",
     "patternPy": "Qǐng xiě xiàlái.",
     "patternEn": "Please write it down.",
@@ -2134,8 +2078,6 @@
   {
     "id": "pat_day_29",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 求助",
     "patternZh": "你会说 + 语言 + 吗？",
     "patternPy": "Nǐ huì shuō + yǔyán + ma?",
     "patternEn": "Do you speak + language?",
@@ -2209,8 +2151,6 @@
   {
     "id": "pat_day_30",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 求助",
     "patternZh": "我 + 语言 + 不太好。",
     "patternPy": "Wǒ + yǔyán + bú tài hǎo.",
     "patternEn": "My + language + isn't very good.",
@@ -2289,8 +2229,6 @@
   {
     "id": "pat_day_31",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 线上聊天",
     "patternZh": "在吗？",
     "patternPy": "Zài ma?",
     "patternEn": "Are you there? / You around?",
@@ -2364,8 +2302,6 @@
   {
     "id": "pat_day_32",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 线上聊天",
     "patternZh": "等一下 / 稍等。",
     "patternPy": "Děng yíxià / Shāo děng.",
     "patternEn": "Wait a moment. / One moment, please.",
@@ -2439,8 +2375,6 @@
   {
     "id": "pat_day_33",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 线上聊天",
     "patternZh": "发 + 消息/语音/视频 + 给我。",
     "patternPy": "Fā + xiāoxi/yǔyīn/shipín + gěi wǒ.",
     "patternEn": "Send me a + message/voice message/video call.",
@@ -2519,8 +2453,6 @@
   {
     "id": "pat_day_34",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 线上聊天",
     "patternZh": "改天 + 聊/见/约。",
     "patternPy": "Gǎitiān + liáo/jiàn/yuē.",
     "patternEn": "Let's chat/meet/plan another day.",
@@ -2594,8 +2526,6 @@
   {
     "id": "pat_day_35",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 约见面",
     "patternZh": "我到了。",
     "patternPy": "Wǒ dào le.",
     "patternEn": "I've arrived.",
@@ -2669,8 +2599,6 @@
   {
     "id": "pat_day_36",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 约见面",
     "patternZh": "你在哪儿？",
     "patternPy": "Nǐ zài nǎr?",
     "patternEn": "Where are you?",
@@ -2744,8 +2672,6 @@
   {
     "id": "pat_day_37",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 约见面",
     "patternZh": "马上 + 到/好/来。",
     "patternPy": "Mǎshàng + dào/hǎo/lái.",
     "patternEn": "Be right there / done / coming.",
@@ -2819,8 +2745,6 @@
   {
     "id": "pat_day_38",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 约时间",
     "patternZh": "今天/明天 + 几点 + 动词？",
     "patternPy": "Jīntiān/míngtiān + jǐ diǎn + dòngcí?",
     "patternEn": "What time + today/tomorrow + verb?",
@@ -2894,8 +2818,6 @@
   {
     "id": "pat_day_39",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 时间",
     "patternZh": "今天/明天 + 星期几？",
     "patternPy": "Jīntiān/míngtiān + xīngqī jǐ?",
     "patternEn": "What day of the week is + today/tomorrow?",
@@ -2969,8 +2891,6 @@
   {
     "id": "pat_day_40",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 约人",
     "patternZh": "有空吗？",
     "patternPy": "Yǒu kòng ma?",
     "patternEn": "Are you free? / Do you have time?",
@@ -3044,8 +2964,6 @@
   {
     "id": "pat_day_41",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 约人",
     "patternZh": "一起 + 动词 + 吧。",
     "patternPy": "Yìqǐ + dòngcí + ba.",
     "patternEn": "Let's + verb + together.",
@@ -3119,8 +3037,6 @@
   {
     "id": "pat_day_42",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 社交",
     "patternZh": "我请客。",
     "patternPy": "Wǒ qǐngkè.",
     "patternEn": "It's on me. / My treat.",
@@ -3194,8 +3110,6 @@
   {
     "id": "pat_day_43",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 社交",
     "patternZh": "AA 吧。",
     "patternPy": "AA ba.",
     "patternEn": "Let's split the bill.",
@@ -3269,8 +3183,6 @@
   {
     "id": "pat_day_44",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 吃饭",
     "patternZh": "好吃！",
     "patternPy": "Hǎochī!",
     "patternEn": "Delicious!",
@@ -3344,8 +3256,6 @@
   {
     "id": "pat_day_45",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 吃饭",
     "patternZh": "太 + 形容词 + 了。",
     "patternPy": "Tài + xíngróngcí + le.",
     "patternEn": "Too + adjective.",
@@ -3424,8 +3334,6 @@
   {
     "id": "pat_day_46",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 点饮料",
     "patternZh": "少 + 名词。",
     "patternPy": "Shǎo + míngcí.",
     "patternEn": "Less + noun.",
@@ -3499,8 +3407,6 @@
   {
     "id": "pat_day_47",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 点餐",
     "patternZh": "打包。",
     "patternPy": "Dǎbāo.",
     "patternEn": "Takeaway, please. / To go.",
@@ -3574,8 +3480,6 @@
   {
     "id": "pat_day_48",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 点餐",
     "patternZh": "买单。",
     "patternPy": "Mǎidān.",
     "patternEn": "Check, please. / Bill, please.",
@@ -3649,8 +3553,6 @@
   {
     "id": "pat_day_49",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 看病",
     "patternZh": "我 + 身体部位 + 不舒服。",
     "patternPy": "Wǒ + shēntǐ bùwèi + bù shūfu.",
     "patternEn": "My + body part + doesn't feel well.",
@@ -3724,8 +3626,6 @@
   {
     "id": "pat_day_50",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 看病",
     "patternZh": "我 + 症状。",
     "patternPy": "Wǒ + zhèngzhuàng.",
     "patternEn": "I have + symptom.",
@@ -3799,8 +3699,6 @@
   {
     "id": "pat_day_51",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 看病",
     "patternZh": "附近有 + 地点 + 吗？",
     "patternPy": "Fùjìn yǒu + dìdiǎn + ma?",
     "patternEn": "Is there a + place + nearby?",
@@ -3874,8 +3772,6 @@
   {
     "id": "pat_day_52",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 看病",
     "patternZh": "怎么 + 动词？",
     "patternPy": "Zěnme + dòngcí?",
     "patternEn": "How do I + verb?",
@@ -3949,8 +3845,6 @@
   {
     "id": "pat_day_53",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 问路",
     "patternZh": "地点 + 怎么走？",
     "patternPy": "Dìdiǎn + zěnme zǒu?",
     "patternEn": "How do I get to + place?",
@@ -4024,8 +3918,6 @@
   {
     "id": "pat_day_54",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 问路",
     "patternZh": "地点 + 远吗？",
     "patternPy": "Dìdiǎn + yuǎn ma?",
     "patternEn": "Is + place + far?",
@@ -4099,8 +3991,6 @@
   {
     "id": "pat_day_55",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 交通",
     "patternZh": "坐 + 交通工具 + 怎么走？",
     "patternPy": "Zuò + jiāotōng gōngjù + zěnme zǒu?",
     "patternEn": "How do I get there by + transport?",
@@ -4174,8 +4064,6 @@
   {
     "id": "pat_day_56",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 交通",
     "patternZh": "交通工具 + 几号？",
     "patternPy": "Jiāotōng gōngjù + jǐ hào?",
     "patternEn": "Which number + transport?",
@@ -4249,8 +4137,6 @@
   {
     "id": "pat_day_57",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 购物",
     "patternZh": "可以 + 退货/换货 + 吗？",
     "patternPy": "Kěyǐ + tuìhuò/huànhuò + ma?",
     "patternEn": "Can I + return/exchange + it?",
@@ -4324,8 +4210,6 @@
   {
     "id": "pat_day_58",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 购物",
     "patternZh": "可以换 + 名词/形容词 + 吗？",
     "patternPy": "Kěyǐ huàn + míngcí/xíngróngcí + ma?",
     "patternEn": "Can I exchange it for + noun/adjective?",
@@ -4399,8 +4283,6 @@
   {
     "id": "pat_day_59",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 购物",
     "patternZh": "有没有 + 尺寸/款式 + 的？",
     "patternPy": "Yǒu méiyǒu + chǐcùn/kuǎnshì + de?",
     "patternEn": "Do you have + size/style + one?",
@@ -4474,8 +4356,6 @@
   {
     "id": "pat_day_60",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 购物",
     "patternZh": "名词 + 多少钱 + 单位？",
     "patternPy": "Míngcí + duōshao qián + dānwèi?",
     "patternEn": "How much is + noun + per unit?",
@@ -4549,8 +4429,6 @@
   {
     "id": "pat_day_61",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 砍价",
     "patternZh": "可以 + 形容词 + 一点儿 + 吗？",
     "patternPy": "Kěyǐ + xíngróngcí + yìdiǎnr + ma?",
     "patternEn": "Can you make it a little more + adjective?",
@@ -4624,8 +4502,6 @@
   {
     "id": "pat_day_62",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 付款",
     "patternZh": "找零 / 不用找了。",
     "patternPy": "Zhǎolíng / Búyòng zhǎo le.",
     "patternEn": "Change, please. / Keep the change.",
@@ -4699,8 +4575,6 @@
   {
     "id": "pat_day_63",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 付款",
     "patternZh": "请给我 + 收据/发票。",
     "patternPy": "Qǐng gěi wǒ + shōujù/fāpiào.",
     "patternEn": "Please give me a + receipt/invoice.",
@@ -4774,8 +4648,6 @@
   {
     "id": "pat_day_64",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 生活服务",
     "patternZh": "名词 + 到了吗？",
     "patternPy": "Míngcí + dào le ma?",
     "patternEn": "Has the + noun + arrived?",
@@ -4849,8 +4721,6 @@
   {
     "id": "pat_day_65",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 生活服务",
     "patternZh": "怎么 + 寄/取/交 + 名词？",
     "patternPy": "Zěnme + jì/qǔ/jiāo + míngcí?",
     "patternEn": "How do I + send/collect/pay + noun?",
@@ -4924,8 +4794,6 @@
   {
     "id": "pat_day_66",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 生活服务",
     "patternZh": "费用 + 怎么交？",
     "patternPy": "Fèiyòng + zěnme jiāo?",
     "patternEn": "How do I pay the + fee?",
@@ -4999,8 +4867,6 @@
   {
     "id": "pat_day_67",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 生活服务",
     "patternZh": "可以 + 修/换/看 + 吗？",
     "patternPy": "Kěyǐ + xiū/huàn/kàn + ma?",
     "patternEn": "Can you + repair/replace/check + it?",
@@ -5074,8 +4940,6 @@
   {
     "id": "pat_day_68",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 生活服务",
     "patternZh": "什么时候 + 来/到/开始？",
     "patternPy": "Shénme shíhou + lái/dào/kāishǐ?",
     "patternEn": "When will you + come/arrive/start?",
@@ -5149,8 +5013,6 @@
   {
     "id": "pat_day_69",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 租房",
     "patternZh": "我 + 租房/买房/看房。",
     "patternPy": "Wǒ + zūfáng/mǎifáng/kànfáng.",
     "patternEn": "I'm + renting/buying/viewing a place.",
@@ -5224,8 +5086,6 @@
   {
     "id": "pat_day_70",
     "isFree": false,
-    "category": "starter",
-    "tag": "Starter · 租房",
     "patternZh": "费用 + 多少？",
     "patternPy": "Fèiyòng + duōshao?",
     "patternEn": "How much is the + fee?",
@@ -5299,8 +5159,6 @@
   {
     "id": "pat_day_71",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 职场",
     "patternZh": "我来自我介绍一下。",
     "patternPy": "Wǒ lái zìwǒ jièshào yíxià.",
     "patternEn": "Let me introduce myself.",
@@ -5374,8 +5232,6 @@
   {
     "id": "pat_day_72",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 职场",
     "patternZh": "这是 + 人/物。",
     "patternPy": "Zhè shì + rén/wù.",
     "patternEn": "This is + person/thing.",
@@ -5449,8 +5305,6 @@
   {
     "id": "pat_day_73",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 职场",
     "patternZh": "你负责 + 什么/哪部分？",
     "patternPy": "Nǐ fùzé + shénme/nǎ bùfen?",
     "patternEn": "What are you in charge of?",
@@ -5524,8 +5378,6 @@
   {
     "id": "pat_day_74",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 职场",
     "patternZh": "加个 + 联系方式 + 吧。",
     "patternPy": "Jiā gè + liánxì fāngshì + ba.",
     "patternEn": "Let's add each other on + contact.",
@@ -5599,8 +5451,6 @@
   {
     "id": "pat_day_75",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 会议",
     "patternZh": "我们 + 开始/继续 + 吧。",
     "patternPy": "Wǒmen + kāishǐ/jìxù + ba.",
     "patternEn": "Let's + start/continue.",
@@ -5674,8 +5524,6 @@
   {
     "id": "pat_day_76",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 会议",
     "patternZh": "请再说一遍。",
     "patternPy": "Qǐng zài shuō yí biàn.",
     "patternEn": "Please say that again.",
@@ -5749,8 +5597,6 @@
   {
     "id": "pat_day_77",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 会议",
     "patternZh": "我 + 确认/核对 + 一下。",
     "patternPy": "Wǒ + quèrèn/héduì + yíxià.",
     "patternEn": "Let me + confirm/check.",
@@ -5824,8 +5670,6 @@
   {
     "id": "pat_day_78",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 会议",
     "patternZh": "我有个 + 问题/想法/建议。",
     "patternPy": "Wǒ yǒu gè + wèntí/xiǎngfǎ/jiànyì.",
     "patternEn": "I have a + question/idea/suggestion.",
@@ -5899,8 +5743,6 @@
   {
     "id": "pat_day_79",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 会议",
     "patternZh": "我 + 同意/不同意 + 观点。",
     "patternPy": "Wǒ + tóngyì/bù tóngyì + guāndiǎn.",
     "patternEn": "I agree / disagree.",
@@ -5974,8 +5816,6 @@
   {
     "id": "pat_day_80",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 会议",
     "patternZh": "可以 + 改期/推迟/提前 + 吗？",
     "patternPy": "Kěyǐ + gǎiqī/tuīchí/tíqián + ma?",
     "patternEn": "Can we + reschedule/postpone/move earlier?",
@@ -6049,8 +5889,6 @@
   {
     "id": "pat_day_81",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 邮件",
     "patternZh": "名词 + 收到了吗？",
     "patternPy": "Míngcí + shōudào le ma?",
     "patternEn": "Have you received + noun?",
@@ -6124,8 +5962,6 @@
   {
     "id": "pat_day_82",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 邮件",
     "patternZh": "附件 + 在这里/在下面。",
     "patternPy": "Fùjiàn + zài zhèlǐ/zài xiàmiàn.",
     "patternEn": "The attachment is + here/below.",
@@ -6199,8 +6035,6 @@
   {
     "id": "pat_day_83",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 邮件",
     "patternZh": "请 + 回复/确认/查看。",
     "patternPy": "Qǐng + huífù/quèrèn/chákàn.",
     "patternEn": "Please + reply/confirm/check.",
@@ -6274,8 +6108,6 @@
   {
     "id": "pat_day_84",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 邮件",
     "patternZh": "谢谢你的 + 邮件/帮助/时间。",
     "patternPy": "Xièxie nǐ de + yóujiàn/bāngzhù/shíjiān.",
     "patternEn": "Thanks for your + email/help/time.",
@@ -6349,8 +6181,6 @@
   {
     "id": "pat_day_85",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 邮件",
     "patternZh": "有问题随时 + 联系/问我。",
     "patternPy": "Yǒu wèntí suíshí + liánxì/wèn wǒ.",
     "patternEn": "If you have any questions, feel free to + contact/ask me.",
@@ -6424,8 +6254,6 @@
   {
     "id": "pat_day_86",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 职场礼貌",
     "patternZh": "辛苦了。",
     "patternPy": "Xīnkǔ le.",
     "patternEn": "Thanks for your hard work. / You've worked hard.",
@@ -6499,8 +6327,6 @@
   {
     "id": "pat_day_87",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 职场礼貌",
     "patternZh": "麻烦你了。",
     "patternPy": "Máfan nǐ le.",
     "patternEn": "Sorry to trouble you. / Thanks for going out of your way.",
@@ -6574,8 +6400,6 @@
   {
     "id": "pat_day_88",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 会议",
     "patternZh": "不好意思，打断一下。",
     "patternPy": "Bù hǎoyìsi, dǎduàn yíxià.",
     "patternEn": "Sorry to interrupt.",
@@ -6649,8 +6473,6 @@
   {
     "id": "pat_day_89",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 会议",
     "patternZh": "我补充 + 一点/一句。",
     "patternPy": "Wǒ bǔchōng + yìdiǎn/yí jù.",
     "patternEn": "Let me add + one point/one thing.",
@@ -6724,8 +6546,6 @@
   {
     "id": "pat_day_90",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 会议",
     "patternZh": "我总结 + 一下/两点。",
     "patternPy": "Wǒ zǒngjié + yíxià/liǎng diǎn.",
     "patternEn": "Let me summarize + briefly/two points.",
@@ -6799,8 +6619,6 @@
   {
     "id": "pat_day_91",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 应酬",
     "patternZh": "我敬你一杯。",
     "patternPy": "Wǒ jìng nǐ yì bēi.",
     "patternEn": "Let me toast to you. / Here's to you.",
@@ -6874,8 +6692,6 @@
   {
     "id": "pat_day_92",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 应酬",
     "patternZh": "我不能 + 喝酒/吃辣/熬夜。",
     "patternPy": "Wǒ bù néng + hējiǔ/chī là/áoyè.",
     "patternEn": "I can't + drink/eat spicy/stay up late.",
@@ -6949,8 +6765,6 @@
   {
     "id": "pat_day_93",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 应酬",
     "patternZh": "以茶代酒。",
     "patternPy": "Yǐ chá dài jiǔ.",
     "patternEn": "Substitute tea for wine.",
@@ -7024,8 +6838,6 @@
   {
     "id": "pat_day_94",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 礼貌",
     "patternZh": "感谢你的 + 帮助/支持/时间。",
     "patternPy": "Gǎnxiè nǐ de + bāngzhù/zhīchí/shíjiān.",
     "patternEn": "Thank you for your + help/support/time.",
@@ -7099,8 +6911,6 @@
   {
     "id": "pat_day_95",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 礼貌",
     "patternZh": "给你 + 添麻烦了/添乱了。",
     "patternPy": "Gěi nǐ + tiān máfan le/tiān luàn le.",
     "patternEn": "Sorry for the trouble. / Sorry to have caused you trouble.",
@@ -7174,8 +6984,6 @@
   {
     "id": "pat_day_96",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 送客",
     "patternZh": "慢走。",
     "patternPy": "Màn zǒu.",
     "patternEn": "Take care. / Mind how you go.",
@@ -7249,8 +7057,6 @@
   {
     "id": "pat_day_97",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 送客",
     "patternZh": "下次再 + 约/聊/见。",
     "patternPy": "Xià cì zài + yuē/liáo/jiàn.",
     "patternEn": "Let's + meet/chat/see each other + again next time.",
@@ -7324,8 +7130,6 @@
   {
     "id": "pat_day_98",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 社交",
     "patternZh": "保持联系。",
     "patternPy": "Bǎochí liánxì.",
     "patternEn": "Keep in touch.",
@@ -7399,8 +7203,6 @@
   {
     "id": "pat_day_99",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 送别",
     "patternZh": "一路顺风。",
     "patternPy": "Yílù shùnfēng.",
     "patternEn": "Have a safe and smooth trip.",
@@ -7474,8 +7276,6 @@
   {
     "id": "pat_day_100",
     "isFree": false,
-    "category": "workplace",
-    "tag": "Advanced · 鼓励",
     "patternZh": "加油！",
     "patternPy": "Jiāyóu!",
     "patternEn": "Go for it! / You can do it!",
