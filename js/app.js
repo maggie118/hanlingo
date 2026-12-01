@@ -20,7 +20,7 @@
   const REGIONS = { sg: "新加坡", us: "欧美" };
   const REGION_LABELS = { "新加坡": "Singapore", "欧美": "US / Europe" };
   /* 数据地址带版本号：旧版 Service Worker 用 cache-first 缓存 JSON，换地址可强制拿到新数据 */
-  const DATA_VERSION = "69";
+  const DATA_VERSION = "70";
 
   const SCENE_TAG_EN = {
     "点餐、购物": "Ordering & shopping",
@@ -68,7 +68,11 @@
     "应酬": "Business dinner",
     "送客": "Seeing guests off",
     "送别": "Farewells",
-    "鼓励": "Encouragement"
+    "鼓励": "Encouragement",
+    "酒店前台": "Hotel front desk",
+    "客房服务": "Housekeeping",
+    "餐厅接待": "Restaurant service",
+    "客服沟通": "Guest support"
   };
 
   function sceneLabel(entry) {
