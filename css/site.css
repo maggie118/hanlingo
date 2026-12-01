@@ -228,6 +228,199 @@ a { color: inherit; }
 /* ---------- Sections ---------- */
 .section { padding: 10px 0 30px; }
 
+/* ---------- Prose pages (About / Refund) ---------- */
+.prose { max-width: 70ch; }
+.prose h2 { margin: 30px 0 10px; font-size: 1.15rem; letter-spacing: -0.01em; }
+.prose h3 { margin: 20px 0 6px; font-size: 1rem; }
+.prose p { margin: 10px 0; }
+.prose ul, .prose ol { margin: 10px 0; padding-left: 22px; }
+.prose li { margin: 6px 0; }
+.prose a { color: var(--accent); }
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.fact {
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.fact strong { display: block; font-size: 1rem; }
+.fact span { display: block; margin-top: 4px; color: var(--text-muted); font-size: 0.82rem; line-height: 1.45; }
+
+/* ---------- 静态课程页（days/day-N.html） ---------- */
+.example-list { display: grid; gap: 10px; margin: 12px 0 4px; }
+.example-row {
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.locked-block {
+  margin-top: 18px;
+  padding: 18px 16px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+}
+.locked-block .btn-primary { display: inline-block; margin: 12px 0 8px; }
+.example-audio { width: 100%; max-width: 260px; height: 34px; margin-top: 8px; }
+.day-index { padding-left: 20px; }
+.day-index li { margin: 5px 0; }
+.chip-small {
+  font-size: 0.68rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #FDE8ED;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- 顶部导航：Learn 折叠菜单 ---------- */
+.nav-menu { position: relative; }
+.nav-menu > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-menu > summary::-webkit-details-marker { display: none; }
+.nav-menu > summary::after {
+  content: "▾";
+  font-size: 0.7em;
+  opacity: 0.6;
+}
+.nav-menu-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  min-width: 190px;
+  padding: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  display: grid;
+  gap: 2px;
+}
+.nav-menu-panel a {
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.nav-menu-panel a:hover { background: rgba(225, 29, 72, 0.07); color: var(--accent); }
+
+/* ---------- 首页唯一主行动 ---------- */
+.hero-meta { color: var(--text-muted); font-size: 0.86rem; margin: 6px 0 0; }
+.cta-block {
+  display: block;
+  margin-top: 16px;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cta-block:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(225, 29, 72, 0.24); }
+.cta-block strong { display: block; font-size: 1.06rem; }
+.cta-block span { display: block; margin-top: 4px; font-size: 0.82rem; opacity: 0.92; }
+.hero-closing { text-align: center; color: var(--text-muted); font-size: 0.86rem; margin: 14px 0 0; }
+.reminder-hint { color: var(--text-muted); font-size: 0.86rem; margin: 8px 0 0; }
+.reminder-hint a { color: var(--accent); }
+.swap-hint { color: var(--text-muted); font-size: 0.82rem; margin: 8px 0 0; }
+
+/* ---------- 学完一句的成果卡 ---------- */
+.win-wrap { margin: 14px 0 0; }
+.win-card {
+  padding: 20px 18px;
+  border-radius: 16px;
+  background: #FFF5F7;
+  border: 1px solid #FAD4DC;
+}
+.win-eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.win-zh { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.35; }
+.win-py { margin: 4px 0 0; color: var(--accent); font-size: 0.9rem; }
+.win-en { margin: 4px 0 0; color: var(--text-muted); }
+.win-actions { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+.win-note { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+
+/* ---------- 复习三分法 ---------- */
+.next-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.next-card { padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-card); }
+.next-card h3 { margin: 0 0 6px; font-size: 0.95rem; }
+.next-lead { margin: 0 0 10px; color: var(--text-muted); font-size: 0.85rem; }
+
+/* ---------- 已购买的凭据 ---------- */
+.license-lost { margin: 10px 0 0; font-size: 0.82rem; color: var(--text-muted); }
+.license-lost a { color: var(--accent); }
+.license-panel {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid #C6E7D2;
+  background: #F3FBF6;
+  border-radius: 14px;
+}
+.license-badge {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #16803C;
+}
+.license-line { margin: 0 0 10px; font-size: 0.86rem; color: var(--text-muted); }
+.license-line code {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #D3EBDC;
+  color: var(--text-main);
+  font-weight: 700;
+}
+.license-note { margin: 10px 0 0; font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+.license-note a { color: var(--accent); }
+
+/* ---------- 成果对照（About 页） ---------- */
+.ba-block { display: grid; gap: 12px; margin: 18px 0 6px; }
+.ba-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.ba-before { border-style: dashed; background: #FAFAFA; }
+.ba-after { border-color: #C6E7D2; background: #F3FBF6; }
+.ba-label {
+  margin: 0 0 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.ba-after .ba-label { color: #16803C; }
+.ba-text { margin: 0; font-size: 0.95rem; line-height: 1.6; }
+.ba-before .ba-text { color: var(--text-muted); }
+
 .section-head {
   display: flex;
   align-items: baseline;
