@@ -16,11 +16,16 @@
 
   const SCENE_TAG_EN = {
     "点餐、购物": "Ordering & shopping",
+    "点餐、买东西": "Ordering & shopping",
     "要东西": "Asking for things",
+    "要水、要菜单、要纸巾": "Water, menu, napkins",
     "忌口": "Dietary requests",
+    "忌口、挑款式": "Dietary requests & options",
     "问路": "Directions",
+    "问路、找东西": "Directions & finding things",
     "请求许可": "Asking permission",
     "找款式": "Finding options",
+    "找款式、口味、尺寸": "Style, flavour, size",
     "问价": "Prices",
     "求助": "Asking for help",
     "寒暄": "Small talk",
@@ -28,12 +33,15 @@
     "社交": "Social",
     "礼貌": "Politeness",
     "交通": "Transport",
+    "交通（新加坡）": "Transport (Singapore)",
     "找司机": "Finding your driver",
     "付款": "Payment",
     "购物": "Shopping",
     "提要求": "Making requests",
     "时间": "Time",
     "学词": "Learning words",
+    "自嘲、求助": "Self-deprecating & asking for help",
+    "砍价（巴刹/市场）": "Bargaining (wet market)",
     "线上聊天": "Texting",
     "约见面": "Meeting up",
     "约时间": "Scheduling",
@@ -54,6 +62,12 @@
     "送别": "Farewells",
     "鼓励": "Encouragement"
   };
+
+  function sceneLabel(entry) {
+    const detailed = entry && entry.scene ? SCENE_TAG_EN[entry.scene] : "";
+    if (detailed) return detailed;
+    return sceneTagEn(entry && (entry.sceneTag || entry.scene || ""));
+  }
 
   function topicLabelFor(item) {
     const zh = String(item.tag || "").split(" · ").pop().trim();
@@ -80,8 +94,8 @@
       en: "Starter",
       from: 1,
       to: 30,
-      goalZh: "敢开口，能完成最基本的日常交流。",
-      goalEn: "Speak up and handle the most basic everyday exchanges."
+      goalZh: "敢开口，能完成最基本的交流。",
+      goalEn: "Speak up and handle the most basic exchanges."
     },
     {
       key: "daily",
@@ -90,7 +104,7 @@
       from: 31,
       to: 70,
       goalZh: "日常聊天、线上沟通、处理生活小事。",
-      goalEn: "Daily chats, messages, and small life tasks."
+      goalEn: "Chat with Chinese speakers, message online and handle small life tasks."
     },
     {
       key: "advanced",
@@ -98,8 +112,8 @@
       en: "Advanced",
       from: 71,
       to: 100,
-      goalZh: "职场沟通、正式场合、更复杂的表达。",
-      goalEn: "Workplace talk, formal settings, and more complex ideas."
+      goalZh: "职场沟通、正式场合、复杂表达。",
+      goalEn: "Handle workplace communication, formal settings and more complex ideas."
     }
   ];
 
@@ -120,6 +134,7 @@
     CATEGORY_LABELS,
     topicLabelFor,
     sceneTagEn,
+    sceneLabel,
     wordPinyin
   };
 
@@ -315,7 +330,7 @@
     }).join("");
 
     const patternIndex = HL.patterns.findIndex((pattern) => pattern.id === item.id);
-    const patternNumber = String(patternIndex + 1).padStart(2, "0");
+    const patternNumber = item.courseDay ? `Day ${item.courseDay}` : `Pattern ${String(patternIndex + 1).padStart(2, "0")}`;
     const categoryLabel = (CATEGORY_LABELS[item.category] || { en: item.category || "PATTERN" }).en.toUpperCase();
     const topicLabel = topicLabelFor(item);
     const isUnlockedCard = String(item.tag || "").indexOf("Unlocked ✓ · ") === 0;
@@ -358,7 +373,7 @@
         <div class="card-meta">
           <div class="card-labels">
             ${isHero && opts.label ? `<span class="date-pill">${opts.label}</span>` : ""}
-            <span class="card-tag">PATTERN ${patternNumber} · ${categoryLabel}</span>
+            <span class="card-tag">${patternNumber} · ${categoryLabel}</span>
             <span class="card-topic">${topicLabel}</span>
             ${isUnlockedCard ? `<span class="unlocked-status">Unlocked ✓</span>` : ""}
           </div>
@@ -447,7 +462,7 @@
       const pattern = patternForDay(entry.day);
       const title = pattern && HL.useTraditional && pattern.patternZhTw ? pattern.patternZhTw : entry.title;
       const titlePy = pattern ? pattern.patternPy : "";
-      const scene = sceneTagEn(entry.sceneTag || entry.scene || "");
+      const scene = sceneLabel(entry);
       let status = `<span class="day-status">Coming soon</span>`;
       if (pattern) {
         if (unlocked) status = `<span class="day-status free">Unlocked ✓</span>`;
@@ -488,14 +503,10 @@
     return items.sort((a, b) => (b.region === region ? 1 : 0) - (a.region === region ? 1 : 0));
   }
 
-  /* 开关打开时只显示所选地区的加餐；该句型没有对应地区则回退显示全部 */
+  /* 本地替换词同时显示两个地区；若在订阅页选过地区，该地区排在前面 */
   function localReplacementsFor(pattern) {
     const list = Array.isArray(pattern.localReplacements) ? pattern.localReplacements.slice() : [];
-    const region = REGIONS[getRegion()];
-    if (!region) return { items: list, region: "", matched: false };
-    const matched = list.filter((item) => item.region === region);
-    if (matched.length) return { items: matched, region, matched: true };
-    return { items: list, region, matched: false };
+    return { items: sortLocalReplacements(list), region: REGIONS[getRegion()] || "", matched: false };
   }
 
   /* ---------- review blocks ---------- */
@@ -513,38 +524,6 @@
     blocks.add(Number(block));
     safeSet(BLOCKS_KEY, JSON.stringify([...blocks].sort((a, b) => a - b)));
     document.dispatchEvent(new CustomEvent("hanlingo:progresschange"));
-  }
-
-  function mountRegionToggle() {
-    const actions = document.querySelector(".nav-actions");
-    if (!actions || document.getElementById("regionToggle")) return;
-    const button = document.createElement("button");
-    button.id = "regionToggle";
-    button.type = "button";
-    button.className = "script-toggle region-toggle";
-    button.title = "Local examples region";
-
-    const label = () => {
-      const region = getRegion();
-      button.textContent = region === "sg" ? "Singapore ▾" : region === "us" ? "US / Europe ▾" : "All regions ▾";
-      button.classList.toggle("on", Boolean(region));
-    };
-
-    button.addEventListener("click", () => {
-      const order = ["", "sg", "us"];
-      const next = order[(order.indexOf(getRegion()) + 1) % order.length];
-      if (next) {
-        setRegion(next);
-      } else {
-        safeSet(REGION_KEY, "");
-        document.dispatchEvent(new CustomEvent("hanlingo:regionchange"));
-      }
-      label();
-    });
-
-    document.addEventListener("hanlingo:regionchange", label);
-    label();
-    actions.insertBefore(button, actions.firstChild);
   }
 
   /* ---------- quiz helpers ---------- */
@@ -733,7 +712,6 @@
     }
 
     markActiveNav();
-    mountRegionToggle();
     bindScriptToggle();
     bindInstall();
     bindQuiz(document);
