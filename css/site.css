@@ -727,6 +727,30 @@ a { color: inherit; }
 .unlock-action button:disabled { opacity: 0.68; cursor: not-allowed; width: 100%; }
 .offer-secure { color: var(--text-muted); font-size: 0.74rem; text-align: center; }
 
+/* ---------- Day 10 graduation card ---------- */
+.grad-card {
+  padding: 24px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.grad-card h2 { margin: 10px 0 6px; font-size: 1.22rem; letter-spacing: -0.01em; }
+.grad-card .offer-lead { margin: 0; }
+.grad-list { display: grid; gap: 7px; margin: 16px 0 0; padding: 0; list-style: none; }
+.grad-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--bg-row); }
+.grad-item.done { background: #F0FDF4; }
+.grad-day { flex: 0 0 52px; padding-top: 2px; color: var(--text-muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.grad-text { flex: 1 1 auto; }
+.grad-en { font-size: 0.94rem; font-weight: 600; }
+.grad-zh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-top: 2px; }
+.grad-py { color: var(--text-muted); font-size: 0.82rem; }
+.grad-check { color: #16803C; font-size: 0.9rem; font-weight: 700; }
+.grad-progress { margin: 10px 0 0; color: var(--text-muted); font-size: 0.82rem; }
+.grad-next { margin: 20px 0 14px; padding-top: 16px; border-top: 1px solid var(--border); }
+.grad-next h3 { margin: 0 0 8px; font-size: 0.98rem; }
+.grad-next .offer-features { margin: 0; }
+
 @media (max-width: 480px) {
   .offer-cta-row { flex-direction: column; gap: 4px; }
   .offer-cta-row .btn-primary { width: 100%; }
