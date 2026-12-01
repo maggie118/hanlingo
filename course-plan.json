@@ -142,9 +142,10 @@
   {
     "day": 21,
     "stage": "入门档",
-    "title": "可以用现金吗？",
-    "scene": "付款",
-    "sceneTag": "付款"
+    "title": "请问您有预订吗？",
+    "scene": "酒店前台",
+    "sceneTag": "酒店前台",
+    "label": "预订与入住"
   },
   {
     "day": 22,
@@ -170,9 +171,10 @@
   {
     "day": 25,
     "stage": "入门档",
-    "title": "几点关门？",
-    "scene": "时间",
-    "sceneTag": "时间"
+    "title": "我帮您 + 动词",
+    "scene": "酒店前台",
+    "sceneTag": "酒店前台",
+    "label": "行李服务"
   },
   {
     "day": 26,
@@ -241,15 +243,17 @@
     "day": 35,
     "stage": "日常档",
     "title": "我到了。",
-    "scene": "约见面",
-    "sceneTag": "约见面"
+    "scene": "交通",
+    "sceneTag": "交通",
+    "label": "退房与寄存"
   },
   {
     "day": 36,
     "stage": "日常档",
-    "title": "你在哪儿？",
-    "scene": "约见面",
-    "sceneTag": "约见面"
+    "title": "您的房间 + 状态",
+    "scene": "客房服务",
+    "sceneTag": "客房服务",
+    "label": "房间状态"
   },
   {
     "day": 37,
@@ -408,9 +412,10 @@
   {
     "day": 59,
     "stage": "日常档",
-    "title": "有没有大一号的？",
-    "scene": "购物",
-    "sceneTag": "购物"
+    "title": "请问 + 数量 + 位？",
+    "scene": "餐厅接待",
+    "sceneTag": "餐厅接待",
+    "label": "带位"
   },
   {
     "day": 60,
@@ -527,9 +532,10 @@
   {
     "day": 76,
     "stage": "进阶档",
-    "title": "请再说一遍。",
-    "scene": "会议",
-    "sceneTag": "会议"
+    "title": "这是您的 + 名词",
+    "scene": "酒店前台",
+    "sceneTag": "酒店前台",
+    "label": "交付物品"
   },
   {
     "day": 77,
@@ -604,9 +610,10 @@
   {
     "day": 87,
     "stage": "进阶档",
-    "title": "麻烦你了。",
-    "scene": "职场礼貌",
-    "sceneTag": "职场礼貌"
+    "title": "您稍等，我 + 动词",
+    "scene": "客服沟通",
+    "sceneTag": "客服沟通",
+    "label": "请客人稍等"
   },
   {
     "day": 88,
@@ -646,9 +653,10 @@
   {
     "day": 93,
     "stage": "进阶档",
-    "title": "以茶代酒。",
-    "scene": "应酬",
-    "sceneTag": "应酬"
+    "title": "不好意思，让您久等了。",
+    "scene": "客服沟通",
+    "sceneTag": "客服沟通",
+    "label": "等待后致歉"
   },
   {
     "day": 94,
@@ -660,9 +668,10 @@
   {
     "day": 95,
     "stage": "进阶档",
-    "title": "给你添麻烦了。",
-    "scene": "礼貌",
-    "sceneTag": "礼貌"
+    "title": "需要我 + 动词 + 吗？",
+    "scene": "客服沟通",
+    "sceneTag": "客服沟通",
+    "label": "主动提供帮助"
   },
   {
     "day": 96,
@@ -674,9 +683,10 @@
   {
     "day": 97,
     "stage": "进阶档",
-    "title": "下次再约。",
-    "scene": "送客",
-    "sceneTag": "送客"
+    "title": "祝您 + 祝福语",
+    "scene": "餐厅接待",
+    "sceneTag": "餐厅接待",
+    "label": "离店送别"
   },
   {
     "day": 98,

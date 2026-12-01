@@ -860,10 +860,10 @@
     "isFree": false,
     "courseDay": 21,
     "courseStage": "入门档",
-    "difficulty": 1,
-    "patternZh": "可以 + 付款方式 + 吗？",
-    "patternPy": "Kěyǐ + fǔkuǎn fāngshì + ma?",
-    "patternEn": "Can I pay by + payment method?"
+    "difficulty": 2,
+    "patternZh": "请问您有预订吗？",
+    "patternPy": "Qǐngwèn nín yǒu yùdìng ma?",
+    "patternEn": "Do you have a reservation?"
   },
   {
     "id": "pat_day_22",
@@ -901,9 +901,9 @@
     "courseDay": 25,
     "courseStage": "入门档",
     "difficulty": 2,
-    "patternZh": "几点 + 关门/结束？",
-    "patternPy": "Jǐ diǎn + guānmén/jiéshù?",
-    "patternEn": "What time do you close/end?"
+    "patternZh": "我帮您 + 动词",
+    "patternPy": "Wǒ bāng nín + dòngcí",
+    "patternEn": "Let me + verb + for you"
   },
   {
     "id": "pat_day_26",
@@ -1010,10 +1010,10 @@
     "isFree": false,
     "courseDay": 36,
     "courseStage": "日常档",
-    "difficulty": 1,
-    "patternZh": "你在哪儿？",
-    "patternPy": "Nǐ zài nǎr?",
-    "patternEn": "Where are you?"
+    "difficulty": 2,
+    "patternZh": "您的房间 + 状态",
+    "patternPy": "Nín de fángjiān + zhuàngtài",
+    "patternEn": "Your room + status"
   },
   {
     "id": "pat_day_37",
@@ -1241,9 +1241,9 @@
     "courseDay": 59,
     "courseStage": "日常档",
     "difficulty": 2,
-    "patternZh": "有没有 + 尺寸/款式 + 的？",
-    "patternPy": "Yǒu méiyǒu + chǐcùn/kuǎnshì + de?",
-    "patternEn": "Do you have + size/style + one?"
+    "patternZh": "请问 + 数量 + 位？",
+    "patternPy": "Qǐngwèn + shùliàng + wèi?",
+    "patternEn": "How many people, please?"
   },
   {
     "id": "pat_day_60",
@@ -1410,10 +1410,10 @@
     "isFree": false,
     "courseDay": 76,
     "courseStage": "进阶档",
-    "difficulty": 2,
-    "patternZh": "请再说一遍。",
-    "patternPy": "Qǐng zài shuō yí biàn.",
-    "patternEn": "Please say that again."
+    "difficulty": 1,
+    "patternZh": "这是您的 + 名词",
+    "patternPy": "Zhè shì nín de + míngcí",
+    "patternEn": "This is your + noun"
   },
   {
     "id": "pat_day_77",
@@ -1521,9 +1521,9 @@
     "courseDay": 87,
     "courseStage": "进阶档",
     "difficulty": 2,
-    "patternZh": "麻烦你了。",
-    "patternPy": "Máfan nǐ le.",
-    "patternEn": "Sorry to trouble you. / Thanks for going out of your way."
+    "patternZh": "您稍等，我 + 动词",
+    "patternPy": "Nín shāo děng, wǒ + dòngcí",
+    "patternEn": "One moment, please — I'll + verb"
   },
   {
     "id": "pat_day_88",
@@ -1580,10 +1580,10 @@
     "isFree": false,
     "courseDay": 93,
     "courseStage": "进阶档",
-    "difficulty": 3,
-    "patternZh": "以茶代酒。",
-    "patternPy": "Yǐ chá dài jiǔ.",
-    "patternEn": "Substitute tea for wine."
+    "difficulty": 2,
+    "patternZh": "不好意思，让您久等了。",
+    "patternPy": "Bù hǎoyìsi, ràng nín jiǔ děng le.",
+    "patternEn": "Sorry to keep you waiting."
   },
   {
     "id": "pat_day_94",
@@ -1601,9 +1601,9 @@
     "courseDay": 95,
     "courseStage": "进阶档",
     "difficulty": 2,
-    "patternZh": "给你 + 添麻烦了/添乱了。",
-    "patternPy": "Gěi nǐ + tiān máfan le/tiān luàn le.",
-    "patternEn": "Sorry for the trouble. / Sorry to have caused you trouble."
+    "patternZh": "需要我 + 动词 + 吗？",
+    "patternPy": "Xūyào wǒ + dòngcí + ma?",
+    "patternEn": "Would you like me to + verb?"
   },
   {
     "id": "pat_day_96",
@@ -1621,9 +1621,9 @@
     "courseDay": 97,
     "courseStage": "进阶档",
     "difficulty": 2,
-    "patternZh": "下次再 + 约/聊/见。",
-    "patternPy": "Xià cì zài + yuē/liáo/jiàn.",
-    "patternEn": "Let's + meet/chat/see each other + again next time."
+    "patternZh": "祝您 + 祝福语",
+    "patternPy": "Zhù nín + zhùfúyǔ",
+    "patternEn": "Wish you + blessing"
   },
   {
     "id": "pat_day_98",
