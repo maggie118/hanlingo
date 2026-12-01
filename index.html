@@ -80,7 +80,7 @@
     </section>
 
     <section class="section" id="today">
-      <p class="eyebrow" style="margin-bottom:8px">Today's pattern</p>
+      <p class="eyebrow" style="margin-bottom:8px">Day 1 · Free lesson, in full</p>
       <div id="todayCard"></div>
       <a class="cta-block" id="startCta" href="./day.html?day=1">
         <strong id="startCtaLabel">Start learning free</strong>
@@ -111,13 +111,6 @@
 
   <footer class="site-footer">
     <div class="footer-links">
-      <a href="./index.html">Home</a>
-      <a href="./today.html">Today</a>
-      <a href="./library.html">100 Days</a>
-      <a href="./scenarios.html">Scenarios</a>
-      <a href="./pricing.html">Pricing</a>
-      <a href="./review.html">Review &amp; Quiz</a>
-      <a href="./about.html">About</a>
       <a href="./subscribe.html">Daily Reminder</a>
       <a href="./refund.html">Refund policy</a>
     </div>
@@ -136,44 +129,81 @@
       advanced: { days: "Day 71–100" }
     };
 
+    /* 首页固定展示 Day 1 的完整一课：新访客不用点进去，就能看到一课到底有什么 */
+    function escQuote(text) {
+      return String(text || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function showPracticeAnswer(id) {
+      const box = document.getElementById(`answer-${id}`);
+      if (box) box.hidden = false;
+    }
+
     function renderTodayCard() {
-      const today = HL.todayPattern();
+      const pattern = HL.patternForDay(1);
       const root = document.getElementById("todayCard");
-      if (!today) {
-        root.innerHTML = `<div class="panel"><p>Today's lesson is loading. Refresh in a moment.</p></div>`;
+      if (!pattern) {
+        root.innerHTML = `<div class="panel"><p>The first lesson is loading. Refresh in a moment.</p></div>`;
         return;
       }
-      const stage = HL.stageFor(today);
-      const example = (today.examples || [])[0];
-      const zh = today.patternZh;
-      const exampleZh = example.zh;
-      const difficulty = Math.max(1, Math.min(5, Number(today.difficulty) || 1));
-      const stars = "★".repeat(difficulty) + "☆".repeat(5 - difficulty);
-
-      root.innerHTML = `
-        <article class="pattern-card hero-card today-preview" id="card-${today.id}">
-          <div class="card-meta">
-            <div class="card-labels">
-              <span class="date-pill">${stage.en} · ${HL.dayLabel(today)}</span>
-              <span class="card-topic">${HL.topicLabelFor(today)}</span>
-            </div>
-            <div class="pattern-difficulty"><strong>Difficulty</strong> <span>${stars}</span></div>
-            <button class="pinyin-btn on" type="button" onclick="toggleCardPinyin('${today.id}', this)">Pinyin: ON</button>
-          </div>
-          <div class="pattern-main zh-font">${zh.replace(/\[([^\]]+)\]/g, '<span class="slot-hl">[$1]</span>')}</div>
-          <div class="pattern-pinyin">${today.patternPy}</div>
-          <div class="pattern-en">${today.patternEn}</div>
+      const stage = HL.stageFor(pattern);
+      const zhPattern = pattern.patternZh.replace(/\[([^\]]+)\]/g, '<span class="slot-hl">[$1]</span>');
+      const swap = (pattern.replaceWords || []).map((word) =>
+        `<span class="word-chip"><strong class="zh-font">${word.zh}</strong><small><span class="py-text">${word.py}</span> · ${word.en}</small></span>`
+      ).join("");
+      const examples = (pattern.examples || []).map((example, index) => `
           <div class="example-item">
             <div>
-              <span class="example-number">Example</span>
-              <div class="example-zh zh-font">${exampleZh}</div>
+              <span class="example-number">Example ${index + 1}</span>
+              <div class="example-zh zh-font">${example.zh}</div>
               <div class="example-py">${example.py}</div>
               <div class="example-en">${example.en}</div>
             </div>
             <div class="audio-actions">
-              <button class="speak-btn" type="button" onclick="speakText('${exampleZh.replace(/'/g, "\\'")}')">▶ Listen</button>
+              <button class="speak-btn" type="button" onclick="speakText('${escQuote(example.zh)}')">▶ Listen</button>
+              <button class="speak-btn slow" type="button" onclick="speakText('${escQuote(example.zh)}', 0.45)" title="Play slowly" aria-label="Play slowly">🐢</button>
             </div>
           </div>
+        `).join("");
+
+      root.innerHTML = `
+        <article class="pattern-card hero-card" id="card-${pattern.id}">
+          <div class="card-meta">
+            <div class="card-labels">
+              <span class="date-pill">${stage.en} · Day 1</span>
+              <span class="card-topic">${HL.topicLabelFor(pattern)}</span>
+            </div>
+            <button class="pinyin-btn on" type="button" onclick="toggleCardPinyin('${pattern.id}', this)">Pinyin: ON</button>
+          </div>
+          <div class="pattern-main zh-font">${zhPattern}</div>
+          <div class="pattern-pinyin">${pattern.patternPy}</div>
+          <div class="pattern-en">${pattern.patternEn}</div>
+          <section class="daily-section">
+            <h3>Usage</h3>
+            <p>${pattern.usageEn || ""}</p>
+            <p class="muted">${pattern.usageZh || ""}</p>
+          </section>
+          <section class="daily-section">
+            <h3>Swap-in words</h3>
+            <div class="word-chips">${swap}</div>
+          </section>
+          <div class="examples">
+            <div class="examples-heading">Examples</div>
+            ${examples}
+            <div class="examples-note">One frame, three different scenes.</div>
+          </div>
+          ${HL.mistakeHtml(pattern, "Avoid this mistake")}
+          <section class="daily-section practice-box">
+            <h3>Daily practice</h3>
+            <p>${pattern.practiceScenarioEn || pattern.practiceScenario || ""}</p>
+            <textarea id="practice-${pattern.id}" rows="2" placeholder="Write your sentence here"></textarea>
+            <button class="practice-answer-btn" type="button" onclick="showPracticeAnswer('${pattern.id}')">Show answer</button>
+            <div class="practice-answer" id="answer-${pattern.id}" hidden>
+              <strong class="zh-font">${pattern.practiceAnswer || ""}</strong><br>
+              <span class="py-text">${pattern.practiceAnswerPy || ""}</span><br>
+              <span>${pattern.practiceAnswerEn || ""}</span>
+            </div>
+          </section>
         </article>
       `;
     }
