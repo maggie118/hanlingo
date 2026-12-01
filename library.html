@@ -12,6 +12,7 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hanlingo.app/library.html" />
   <link rel="stylesheet" href="css/site.css" />
+  
   <meta property="og:site_name" content="HanLingo" />
   <meta property="og:title" content="Pattern Library | HanLingo" />
   <meta property="og:description" content="100 days, one swappable pattern a day, split into three stages." />
@@ -163,12 +164,12 @@
 
       root.innerHTML = HL.STAGES.map((stage) => {
         const days = HL.coursePlan.filter((entry) => entry.stage === stage.zh);
-        const ready = days.filter((entry) => HL.patternForDay(entry.day)).length;
+        const readableDays = days.filter((entry) => HL.isPatternReadable(HL.patternForDay(entry.day))).length;
         return `
           <section class="section" id="${stage.key}">
             <div class="section-head">
               <h2 class="section-title">${stage.en} <span class="section-note">Day ${stage.from}–${stage.to}</span></h2>
-              <span class="section-note">${days.length} days · ${ready} with full lessons</span>
+              <span class="section-note">${days.length} days · ${readableDays} readable now</span>
             </div>
             <p class="stage-intro"><strong>Goal:</strong> ${stage.goalEn}</p>
             <div class="day-table">${HL.dayRowsHtml(days)}</div>
@@ -179,9 +180,9 @@
       const unlocked = HL.isFullUnlocked();
       document.getElementById("unlockBanner").hidden = unlocked;
       document.getElementById("unlockBridge").hidden = unlocked;
-      const readyDays = HL.coursePlan.filter((entry) => HL.patternForDay(entry.day)).length;
+      const readyDays = HL.coursePlan.filter((entry) => HL.isPatternReadable(HL.patternForDay(entry.day))).length;
       document.getElementById("libraryCountNote").textContent =
-        `100 days · ${readyDays} with full lessons · ${HL.patterns.filter((p) => p.isFree).length} free${unlocked ? " · fully unlocked" : ""}`;
+        `100 days · ${readyDays} readable now · ${HL.patterns.filter((p) => p.isFree).length} free${unlocked ? " · fully unlocked" : ""}`;
 
       const exportBtn = document.getElementById("exportBtn");
       exportBtn.textContent = unlocked ? "Export my learned & saved days" : "Export my learned & saved days · paid";
@@ -244,6 +245,7 @@
         return;
       }
       const blob = new Blob([buildExportText(days)], { type: "text/markdown;charset=utf-8" });
+      HL.track("export_download", { days: days.length });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -258,5 +260,8 @@
     document.addEventListener("hanlingo:regionchange", renderLibrary);
     document.addEventListener("hanlingo:progresschange", renderLibrary);
   </script>
+<!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f3007e8254ad47b0822d361487ec5e4d"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
