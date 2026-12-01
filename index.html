@@ -6,15 +6,15 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <title>HanLingo · Learn 100 Mandarin Sentence Patterns, One a Day</title>
-  <meta name="description" content="Learn Mandarin with 100 swappable sentence patterns for Singapore and everyday life: pinyin, English, three examples, the mistakes foreigners actually make, and a 10-day review." />
+  <title>Speak Chinese in Real Life · 100 Practical Patterns | HanLingo</title>
+  <meta name="description" content="Learn 100 practical Mandarin sentence patterns in 100 days: from your first introduction to everyday conversations at work, in restaurants and around Singapore. Start with 10 free days." />
   <meta name="theme-color" content="#E11D48" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hanlingo.app/" />
   <link rel="stylesheet" href="css/site.css" />
   <meta property="og:site_name" content="HanLingo" />
-  <meta property="og:title" content="Learn One Chinese Sentence Pattern a Day | HanLingo" />
-  <meta property="og:description" content="100 days of practical Mandarin patterns in three stages: Starter, Everyday, Advanced. Clear formulas, real-life examples, native audio." />
+  <meta property="og:title" content="Speak Chinese in Real Life | HanLingo" />
+  <meta property="og:description" content="Learn 100 practical Mandarin sentence patterns in 100 days. Learn the pattern. Change the words. Speak with confidence. Start with 10 free days." />
   <meta property="og:url" content="https://hanlingo.app/" />
   <meta property="og:image" content="https://hanlingo.app/hanlingo-og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -24,8 +24,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Learn One Chinese Sentence Pattern a Day | HanLingo" />
-  <meta name="twitter:description" content="100 days of practical Mandarin patterns in three stages. One formula, three real-life examples, native audio." />
+  <meta name="twitter:title" content="Speak Chinese in Real Life | HanLingo" />
+  <meta name="twitter:description" content="100 practical Mandarin patterns in 100 days, from your first introduction to everyday conversations. Start with 10 free days." />
   <meta name="twitter:image" content="https://hanlingo.app/hanlingo-og-image.png" />
   <script type="application/ld+json">
     {
@@ -63,21 +63,20 @@
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
-        <a class="nav-link" href="./subscribe.html">Subscribe</a>
+        <a class="nav-link" href="./subscribe.html">Daily Reminder</a>
       </nav>
-      <div class="nav-actions">
-        <button id="scriptToggle" class="script-toggle" type="button">Simplified</button>
-      </div>
     </div>
   </header>
 
   <main class="container">
     <section class="page-head hero-head">
-      <span class="eyebrow">HanLingo · 100 days, Day 1–100</span>
-      <h1 class="page-title">One sentence a day, ready to say.</h1>
-      <p class="page-sub">100 days of Mandarin you can actually use: pinyin, English and scene examples, plus the mistakes foreigners actually make.</p>
+      <span class="eyebrow">HanLingo · 100 practical patterns</span>
+      <h1 class="page-title">Speak Chinese in Real Life.</h1>
+      <p class="page-sub">Learn 100 practical Mandarin sentence patterns in 100 days.<br>
+      From your first introduction to everyday conversations at work, in restaurants and around Singapore.</p>
+      <p class="page-sub">Learn the pattern. Change the words. Speak with confidence.</p>
       <div class="btn-row">
-        <a class="btn-primary" href="./library.html#starter">Start Day 1</a>
+        <a class="btn-primary" href="./library.html#starter">Start with 10 free days</a>
         <a class="btn-ghost" href="./today.html">See today's lesson</a>
       </div>
     </section>
@@ -115,7 +114,7 @@
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
-      <a href="./subscribe.html">Subscribe</a>
+      <a href="./subscribe.html">Daily Reminder</a>
     </div>
     <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
@@ -141,19 +140,20 @@
       }
       const stage = HL.stageFor(today);
       const example = (today.examples || [])[0];
-      const zh = HL.useTraditional ? today.patternZhTw : today.patternZh;
-      const exampleZh = HL.useTraditional ? example.zhTw : example.zh;
+      const zh = today.patternZh;
+      const exampleZh = example.zh;
       const difficulty = Math.max(1, Math.min(5, Number(today.difficulty) || 1));
       const stars = "★".repeat(difficulty) + "☆".repeat(5 - difficulty);
 
       root.innerHTML = `
-        <article class="pattern-card hero-card today-preview">
+        <article class="pattern-card hero-card today-preview" id="card-${today.id}">
           <div class="card-meta">
             <div class="card-labels">
               <span class="date-pill">${stage.en} · ${HL.dayLabel(today)}</span>
               <span class="card-topic">${HL.topicLabelFor(today)}</span>
             </div>
             <div class="pattern-difficulty"><strong>Difficulty</strong> <span>${stars}</span></div>
+            <button class="pinyin-btn on" type="button" onclick="toggleCardPinyin('${today.id}', this)">Pinyin: ON</button>
           </div>
           <div class="pattern-main zh-font">${zh.replace(/\[([^\]]+)\]/g, '<span class="slot-hl">[$1]</span>')}</div>
           <div class="pattern-pinyin">${today.patternPy}</div>
@@ -204,7 +204,6 @@
     }
 
     document.addEventListener("hanlingo:ready", renderHome);
-    document.addEventListener("hanlingo:scriptchange", renderHome);
     document.addEventListener("hanlingo:regionchange", renderHome);
     document.addEventListener("hanlingo:progresschange", renderHome);
   </script>

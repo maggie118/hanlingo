@@ -45,11 +45,8 @@
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
-        <a class="nav-link" href="./subscribe.html">Subscribe</a>
+        <a class="nav-link" href="./subscribe.html">Daily Reminder</a>
       </nav>
-      <div class="nav-actions">
-        <button id="scriptToggle" class="script-toggle" type="button">Simplified</button>
-      </div>
     </div>
   </header>
 
@@ -85,7 +82,7 @@
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
-      <a href="./subscribe.html">Subscribe</a>
+      <a href="./subscribe.html">Daily Reminder</a>
     </div>
     <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
@@ -104,7 +101,7 @@
 
     function renderBody(entry, pattern, readable) {
       const body = document.getElementById("dayBody");
-      const title = pattern ? (HL.useTraditional ? (pattern.patternZhTw || pattern.patternZh) : pattern.patternZh) : entry.title;
+      const title = pattern ? pattern.patternZh : entry.title;
 
       if (!pattern) {
         body.innerHTML = `
@@ -124,22 +121,22 @@
           <div class="pattern-pinyin"><strong>Pinyin:</strong> ${pattern.patternPy}</div>
           <div class="pattern-en"><strong>English:</strong> ${pattern.patternEn}</div>
           <div class="notice">The full lesson for this day (usage, swap-in words, three examples, the mistake to avoid, the practice prompt and local examples) is part of the paid library.</div>
-          <a class="btn-primary" href="./library.html#unlock">Unlock all 100 days · $39.99</a>
+          <a class="btn-primary" href="./library.html#unlock">Get lifetime access · US$39.99</a>
         `;
         return;
       }
 
       const difficulty = Math.max(1, Math.min(5, Number(pattern.difficulty) || 1));
       const stars = "★".repeat(difficulty) + "☆".repeat(5 - difficulty);
-      const zhPattern = (pattern.patternZhTw && HL.useTraditional ? pattern.patternZhTw : pattern.patternZh)
+      const zhPattern = pattern.patternZh
         .replace(/\[([^\]]+)\]/g, '<span class="slot-hl">[$1]</span>');
 
       const swap = (pattern.replaceWords || []).map((word) =>
-        `<span class="word-chip"><strong class="zh-font">${word.zh}</strong><small>${word.py} · ${word.en}</small></span>`
+        `<span class="word-chip"><strong class="zh-font">${word.zh}</strong><small><span class="py-text">${word.py}</span> · ${word.en}</small></span>`
       ).join("");
 
       const examples = (pattern.examples || []).map((example, index) => {
-        const zh = HL.useTraditional && example.zhTw ? example.zhTw : example.zh;
+        const zh = example.zh;
         return `
           <div class="example-item">
             <div>
@@ -158,7 +155,7 @@
 
       const localInfo = HL.localReplacementsFor(pattern);
       const local = localInfo.items.map((item) =>
-        `<p><strong>${HL.regionLabel(item.region)}:</strong> <span class="zh-font">${item.phrase}</span><br><small>${item.pinyin} · ${item.english}</small></p>`
+        `<p><strong>${HL.regionLabel(item.region)}:</strong> <span class="zh-font">${item.phrase}</span><br><small><span class="py-text">${item.pinyin}</span> · ${item.english}</small></p>`
       ).join("");
 
       body.innerHTML = `
@@ -167,7 +164,7 @@
             <span class="card-tag">Day ${entry.day}</span>
             <span class="card-topic">${HL.sceneLabel(entry)}</span>
           </div>
-          <button class="pinyin-btn" type="button" id="dayPinyinBtn">Pinyin: OFF</button>
+          <button class="pinyin-btn on" type="button" id="dayPinyinBtn">Pinyin: ON</button>
         </div>
         <div class="pattern-difficulty"><strong>Difficulty</strong> <span>${stars}</span> · ${HL.stageFor(pattern).en} · Day ${entry.day}</div>
         <div class="pattern-main zh-font">${zhPattern}</div>
@@ -191,7 +188,7 @@
           <button class="practice-answer-btn" type="button" onclick="showPracticeAnswer('${pattern.id}')">Show answer</button>
           <div class="practice-answer" id="answer-${pattern.id}" hidden>
             <strong class="zh-font">${pattern.practiceAnswer || ""}</strong><br>
-            <span>${pattern.practiceAnswerPy || ""}</span><br>
+            <span class="py-text">${pattern.practiceAnswerPy || ""}</span><br>
             <span>${pattern.practiceAnswerEn || ""}</span>
           </div>
         </section>
@@ -318,7 +315,7 @@
     document.getElementById("dayBody").addEventListener("click", (event) => {
       const button = event.target.closest("#dayPinyinBtn");
       if (!button) return;
-      const on = document.getElementById("dayBody").classList.toggle("show-pinyin");
+      const on = !document.getElementById("dayBody").classList.toggle("pinyin-off");
       button.classList.toggle("on", on);
       button.textContent = on ? "Pinyin: ON" : "Pinyin: OFF";
     });
@@ -332,7 +329,6 @@
       renderDay();
       HL.updateStreakUI();
     });
-    document.addEventListener("hanlingo:scriptchange", renderDay);
     document.addEventListener("hanlingo:regionchange", renderDay);
     document.addEventListener("hanlingo:progresschange", () => {
       renderLearnButton();

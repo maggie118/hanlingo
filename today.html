@@ -38,11 +38,8 @@
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
-        <a class="nav-link" href="./subscribe.html">Subscribe</a>
+        <a class="nav-link" href="./subscribe.html">Daily Reminder</a>
       </nav>
-      <div class="nav-actions">
-        <button id="scriptToggle" class="script-toggle" type="button">Simplified</button>
-      </div>
     </div>
   </header>
 
@@ -95,7 +92,7 @@
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
-      <a href="./subscribe.html">Subscribe</a>
+      <a href="./subscribe.html">Daily Reminder</a>
     </div>
     <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
@@ -128,7 +125,6 @@
     }
 
     document.addEventListener("hanlingo:ready", renderToday);
-    document.addEventListener("hanlingo:scriptchange", renderToday);
     document.addEventListener("hanlingo:regionchange", renderToday);
     document.addEventListener("hanlingo:progresschange", renderToday);
   </script>

@@ -38,11 +38,8 @@
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
-        <a class="nav-link" href="./subscribe.html">Subscribe</a>
+        <a class="nav-link" href="./subscribe.html">Daily Reminder</a>
       </nav>
-      <div class="nav-actions">
-        <button id="scriptToggle" class="script-toggle" type="button">Simplified</button>
-      </div>
     </div>
   </header>
 
@@ -102,7 +99,7 @@
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
-      <a href="./subscribe.html">Subscribe</a>
+      <a href="./subscribe.html">Daily Reminder</a>
     </div>
     <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
@@ -254,7 +251,7 @@
         return `
           <div class="mistake-item">
             <div class="mistake-head">
-              <strong class="zh-font">${HL.useTraditional ? (pattern.patternZhTw || pattern.patternZh) : pattern.patternZh}</strong>
+              <strong class="zh-font">${pattern.patternZh}</strong>
               ${pattern.patternPy ? `<small class="mistake-py">${pattern.patternPy}</small>` : ""}
               <span class="muted">${day}${day ? " · " : ""}${pattern.patternEn}</span>
             </div>
@@ -299,7 +296,6 @@
     });
 
     document.addEventListener("hanlingo:ready", renderAll);
-    document.addEventListener("hanlingo:scriptchange", renderAll);
     document.addEventListener("hanlingo:progresschange", renderStats);
   </script>
 </body>

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "HanLingo — Practical Mandarin Patterns",
   "short_name": "HanLingo",
-  "description": "Learn one practical Mandarin sentence pattern a day with pinyin, examples, and audio.",
+  "description": "Learn one essential Chinese sentence pattern each day with a clear formula, real-life examples, and native audio.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
@@ -47,10 +47,22 @@
   "prefer_related_applications": false,
   "shortcuts": [
     {
-      "description": "Open the HanLingo sentence pattern archive",
-      "name": "Pattern Archive",
-      "url": "./#archive",
-      "short_name": "Archive",
+      "description": "Open today's Chinese sentence",
+      "name": "Today",
+      "url": "./today.html",
+      "short_name": "Today",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icons/icon-192.png"
+        }
+      ]
+    },
+    {
+      "description": "Browse the HanLingo 100 days by stage",
+      "name": "100 Days",
+      "url": "./library.html",
+      "short_name": "100 Days",
       "icons": [
         {
           "sizes": "192x192",

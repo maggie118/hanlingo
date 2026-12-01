@@ -31,11 +31,8 @@
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
-        <a class="nav-link" href="./subscribe.html">Subscribe</a>
+        <a class="nav-link" href="./subscribe.html">Daily Reminder</a>
       </nav>
-      <div class="nav-actions">
-        <button id="scriptToggle" class="script-toggle" type="button">Simplified</button>
-      </div>
     </div>
   </header>
 
@@ -101,7 +98,7 @@
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
-      <a href="./subscribe.html">Subscribe</a>
+      <a href="./subscribe.html">Daily Reminder</a>
     </div>
     <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
@@ -145,7 +142,7 @@
         document.getElementById("blockSub").textContent = "Unlock the full library to open this block's dialogues and questions.";
         document.getElementById("dialogueRoot").innerHTML = "";
         document.getElementById("quizNote").textContent = "Locked";
-        document.getElementById("quizRoot").innerHTML = `<div class="panel"><p>This block is part of the paid library. Days 1–10 — including the Day 1–10 review — are free.</p><div class="btn-row"><a class="btn-primary" href="./library.html#unlock">Unlock all 100 days · $39.99</a><a class="btn-ghost" href="./review-block.html?block=1">Open the free Day 1–10 review</a></div></div>`;
+        document.getElementById("quizRoot").innerHTML = `<div class="panel"><p>This block is part of the paid library. Days 1–10 — including the Day 1–10 review — are free.</p><div class="btn-row"><a class="btn-primary" href="./library.html#unlock">Get lifetime access · US$39.99</a><a class="btn-ghost" href="./review-block.html?block=1">Open the free Day 1–10 review</a></div></div>`;
         document.getElementById("finishRow").hidden = true;
         if (currentBlock > 1) document.getElementById("prevBlock").href = `./review-block.html?block=${currentBlock - 1}`;
         if (currentBlock < 10) document.getElementById("nextBlock").href = `./review-block.html?block=${currentBlock + 1}`;
@@ -205,7 +202,7 @@
       if (currentBlock === 1 && !HL.isFullUnlocked()) {
         document.getElementById("doneText").innerHTML = `You have learned ${learnedCount} days in this block${answered ? ` and answered ${answered} questions this session` : ""}. That is the entire free track — ten lessons plus this review, all features included.<br><strong>Day 11 starts everyday Mandarin:</strong> texting, meeting friends, the doctor, renting a flat — plus nine more 10-day reviews and the mistake log for every lesson. One payment, no subscription.`;
         document.getElementById("doneActions").innerHTML = `
-          <a class="btn-primary" href="./library.html#unlock">Unlock all 100 days · $39.99</a>
+          <a class="btn-primary" href="./library.html#unlock">Get lifetime access · US$39.99</a>
           <a class="btn-ghost" href="./day.html?day=11">Preview Day 11 →</a>
           <a class="btn-ghost" href="./review.html">Review overview</a>
         `;
@@ -233,7 +230,6 @@
       renderBlock();
       HL.updateStreakUI();
     });
-    document.addEventListener("hanlingo:scriptchange", renderBlock);
     document.addEventListener("hanlingo:regionchange", renderBlock);
   </script>
 </body>

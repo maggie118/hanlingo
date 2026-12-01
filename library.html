@@ -62,11 +62,8 @@
         <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
-        <a class="nav-link" href="./subscribe.html">Subscribe</a>
+        <a class="nav-link" href="./subscribe.html">Daily Reminder</a>
       </nav>
-      <div class="nav-actions">
-        <button id="scriptToggle" class="script-toggle" type="button">Simplified</button>
-      </div>
     </div>
   </header>
 
@@ -95,15 +92,14 @@
         <div class="unlock-copy">
           <div class="offer-topline">
             <span class="offer-eyebrow">HANLINGO · LIFETIME ACCESS</span>
-            <span class="early-access-badge">Early Access</span>
+            <span class="early-access-badge">Founding Learner</span>
           </div>
           <h2>Learn Chinese. One Day at a Time.</h2>
-          <p class="offer-lead">Get lifetime access to the full HanLingo library.</p>
+          <p class="offer-lead">One payment, lifetime access to the full HanLingo library.</p>
           <div class="offer-pricing">
-            <span class="offer-price">$39.99</span>
-            <span class="offer-regular">Regular price: <s>$59.99</s> USD</span>
+            <span class="offer-price">US$39.99</span>
+            <span class="offer-regular">Founding Learner Price · one-time payment</span>
           </div>
-          <span class="offer-deal">Save $20</span>
           <hr>
           <h3>Your Lifetime Access Includes</h3>
           <ul class="offer-features">
@@ -116,15 +112,15 @@
             <li>Future content updates included at no extra cost</li>
           </ul>
           <div class="offer-founder">
-            <strong>Founding Member Offer</strong>
-            <p>Be among the first learners to experience HanLingo. Unlock the full library with lifetime access for a one-time payment.</p>
-            <p class="offer-deadline"><strong>Introductory pricing. Regular price $59.99 from June 1, 2027.</strong></p>
+            <strong>Founding Learner Price</strong>
+            <p>Be among the first learners to use HanLingo: one payment, lifetime access, every future update included.</p>
+            <p class="offer-deadline"><strong>US$39.99 until June 1, 2027. Regular price US$59.99 after that.</strong></p>
           </div>
         </div>
         <div class="unlock-action">
           <div class="offer-cta-row">
             <a id="unlockPayBtn" class="btn-primary" href="https://buy.stripe.com/fZu8wRev4cdr5Jq10sb7y0e" target="_blank" rel="noopener noreferrer">
-              Unlock all 100 days · $39.99
+              Get lifetime access · US$39.99
             </a>
             <button class="unlock-code-link" type="button" onclick="promptUnlockCode()">Already purchased? Enter your unlock code</button>
           </div>
@@ -147,7 +143,7 @@
       <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
-      <a href="./subscribe.html">Subscribe</a>
+      <a href="./subscribe.html">Daily Reminder</a>
     </div>
     <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
@@ -259,7 +255,6 @@
     });
 
     document.addEventListener("hanlingo:ready", renderLibrary);
-    document.addEventListener("hanlingo:scriptchange", renderLibrary);
     document.addEventListener("hanlingo:regionchange", renderLibrary);
     document.addEventListener("hanlingo:progresschange", renderLibrary);
   </script>
