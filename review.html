@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Review &amp; Quiz | HanLingo</title>
+  <meta name="description" content="A 10-day review with scene dialogues and word-bank questions, 5 random questions from what you learned, a day streak and an automatic mistake list." />
+  <meta name="theme-color" content="#E11D48" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hanlingo.app/review.html" />
+  <link rel="stylesheet" href="css/site.css" />
+  <meta property="og:site_name" content="HanLingo" />
+  <meta property="og:title" content="Review &amp; Quiz | HanLingo" />
+  <meta property="og:description" content="10-day reviews, random questions from learned patterns, and a mistake list." />
+  <meta property="og:url" content="https://hanlingo.app/review.html" />
+  <meta property="og:image" content="https://hanlingo.app/hanlingo-og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand">
+          <img src="logo.svg" alt="" class="brand-logo" />
+          <span>HanLingo</span>
+        </a>
+        <span class="streak-badge" data-streak>0-day streak</span>
+      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="./index.html">Home</a>
+        <a class="nav-link" href="./today.html">Today's Pattern</a>
+        <a class="nav-link" href="./library.html">Pattern Library</a>
+        <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
+        <a class="nav-link" href="./about.html">About</a>
+        <a class="nav-link" href="./subscribe.html">Subscribe</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="scriptToggle" class="script-toggle" type="button">Simplified</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <span class="eyebrow">Review &amp; Quiz</span>
+      <h1 class="page-title">Review every 10 days, and keep the mistakes you made</h1>
+      <p class="page-sub">Scene dialogues get you speaking; word-bank questions check the details. Any question you miss saves that pattern, with its Avoid this mistake note, to your mistake list.</p>
+    </section>
+
+    <section class="section" id="progress">
+      <div class="section-head">
+        <h2 class="section-title">Progress</h2>
+        <span class="section-note" id="progressNote">Learned 0 / 100</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><strong id="statLearned">0 / 100</strong><span>Learned</span></div>
+        <div class="stat-card"><strong id="statStreak">0 days</strong><span>Day streak</span></div>
+        <div class="stat-card"><strong id="statMonth">0</strong><span>This month</span></div>
+        <div class="stat-card"><strong id="statMistakes">0</strong><span>Mistakes</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressBar" style="width: 0%"></div></div>
+    </section>
+
+    <section class="section" id="random">
+      <div class="section-head">
+        <h2 class="section-title">Random drill</h2>
+        <button class="chip" type="button" id="reshuffleBtn">Shuffle</button>
+      </div>
+      <p class="section-note" id="randomNote" style="margin-bottom: 12px"></p>
+      <div id="randomRoot"></div>
+    </section>
+
+    <section class="section" id="checkpoints">
+      <div class="section-head">
+        <h2 class="section-title">10-day reviews</h2>
+        <span class="section-note">Day 1–10 … 91–100</span>
+      </div>
+      <div id="checkpointRoot"></div>
+    </section>
+
+    <section class="section" id="mistakes">
+      <div class="section-head">
+        <h2 class="section-title">Mistakes</h2>
+        <button class="chip" type="button" id="clearMistakes">Clear</button>
+      </div>
+      <div id="mistakeRoot"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="./index.html">Home</a>
+      <a href="./today.html">Today's Pattern</a>
+      <a href="./library.html">Pattern Library</a>
+      <a href="./scenarios.html">Scenarios</a>
+      <a href="./review.html">Review &amp; Quiz</a>
+      <a href="./about.html">About</a>
+      <a href="./subscribe.html">Subscribe</a>
+    </div>
+    <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+    <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+      <span>Download to Desktop</span>
+    </button>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const MISTAKES_KEY = "hanlingo_mistakes_v1";
+
+    function readMistakes() {
+      try {
+        const ids = JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]");
+        return Array.isArray(ids) ? ids.filter((id) => typeof id === "string") : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function writeMistakes(ids) {
+      localStorage.setItem(MISTAKES_KEY, JSON.stringify([...new Set(ids)]));
+    }
+
+    function addMistake(id) {
+      const ids = readMistakes();
+      if (ids.includes(id)) return;
+      ids.push(id);
+      writeMistakes(ids);
+      renderMistakes();
+      renderStats();
+    }
+
+    function removeMistake(id) {
+      writeMistakes(readMistakes().filter((item) => item !== id));
+      renderMistakes();
+      renderStats();
+    }
+
+    function shuffle(list) {
+      const copy = list.slice();
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    document.addEventListener("hanlingo:quiz-answered", (event) => {
+      const detail = event.detail || {};
+      if (!detail.correct && detail.patternId) addMistake(detail.patternId);
+    });
+
+    function renderRandom() {
+      const learnedDays = [...HL.getLearnedDays()].sort((a, b) => a - b);
+      const learnedPatterns = learnedDays.map((day) => HL.patternForDay(day)).filter(Boolean);
+      const note = document.getElementById("randomNote");
+      const root = document.getElementById("randomRoot");
+
+      if (!learnedPatterns.length) {
+        note.textContent = "No learned patterns yet";
+        root.innerHTML = `
+          <div class="panel">
+            <p>Open a day page and tap Mark as learned. This section then pulls 5 questions from what you have learned.</p>
+            <a class="btn-ghost" href="./library.html">Open the pattern library</a>
+          </div>
+        `;
+        return;
+      }
+
+      const pool = shuffle(learnedPatterns);
+      const questions = [];
+      while (questions.length < 5 && pool.length) {
+        const question = HL.blankQuestion(pool.pop());
+        if (question) questions.push(question);
+      }
+
+      note.textContent = `${questions.length || 5} questions picked from ${learnedPatterns.length} learned patterns`;
+      root.innerHTML = questions.length
+        ? questions.map((question, index) => HL.quizHtml(question, `random-${index}`)).join("")
+        : `<div class="panel"><p>Your learned patterns do not have examples that can be turned into questions yet. Learn a few more days and come back.</p></div>`;
+    }
+
+    function renderCheckpoints() {
+      const root = document.getElementById("checkpointRoot");
+      if (!HL.coursePlan.length) {
+        root.innerHTML = `<div class="panel"><p>The course plan is loading. Refresh in a moment.</p></div>`;
+        return;
+      }
+
+      const blocks = [];
+      for (let start = 1; start <= 100; start += 10) blocks.push({ start, end: start + 9 });
+
+      root.innerHTML = blocks.map(({ start, end }) => {
+        const days = HL.coursePlan.filter((entry) => entry.day >= start && entry.day <= end);
+        const ready = days.filter((entry) => HL.patternForDay(entry.day)).length;
+
+        const dialogue = [days[1], days[4], days[8]].filter(Boolean).map((entry, index) => {
+          const pattern = HL.patternForDay(entry.day);
+          const answerZh = pattern ? pattern.patternZh : entry.title;
+          const answerPy = pattern ? pattern.patternPy : "";
+          return `
+          <div class="review-question">
+            <strong>Scene dialogue ${index + 1} · Day ${entry.day}</strong>
+            <p>Scene: ${HL.sceneTagEn(entry.sceneTag || entry.scene)}. Say one sentence with the Day ${entry.day} pattern.</p>
+            <button class="review-answer-btn" type="button" onclick="showReviewAnswer('cp-${entry.day}')">Show answer</button>
+            <span class="review-answer" id="review-answer-cp-${entry.day}" hidden><strong class="zh-font">${answerZh}</strong>${answerPy ? `<br><small>${answerPy}</small>` : ""}</span>
+          </div>
+        `;
+        }).join("");
+
+        const bankQuestions = days
+          .map((entry) => HL.patternForDay(entry.day))
+          .filter(Boolean)
+          .map((pattern) => HL.blankQuestion(pattern))
+          .filter(Boolean)
+          .slice(0, 2);
+        const bank = bankQuestions
+          .map((question, index) => HL.quizHtml(question, `block-${start}-${index}`))
+          .join("");
+
+        const blockNo = Math.floor((start - 1) / 10) + 1;
+        const completed = HL.getCompletedBlocks().has(blockNo);
+
+        return `
+          <details class="review-checkpoint">
+            <summary>Day ${start}–${end} · 10-day review${completed ? " · ✓ Reviewed" : ""}</summary>
+            <p class="course-goal">3 scene dialogues · ${bankQuestions.length} word-bank questions${ready ? "" : " · some lessons in this block are still in progress"}</p>
+            <p style="margin: 0 0 8px"><a class="chip" href="./review-block.html?block=${blockNo}">Open this review block →</a></p>
+            ${dialogue}
+            ${bank}
+          </details>
+        `;
+      }).join("");
+    }
+
+    function renderMistakes() {
+      const root = document.getElementById("mistakeRoot");
+      const ids = readMistakes();
+      if (!ids.length) {
+        root.innerHTML = `<div class="panel"><p>No mistakes yet. When you miss a word-bank question, that pattern's Avoid this mistake note is saved here.</p></div>`;
+        return;
+      }
+      root.innerHTML = `<div class="mistake-list">${ids.map((id) => {
+        const pattern = HL.patterns.find((item) => item.id === id);
+        if (!pattern) return "";
+        const day = pattern.courseDay ? `Day ${pattern.courseDay}` : "";
+        return `
+          <div class="mistake-item">
+            <div class="mistake-head">
+              <strong class="zh-font">${HL.useTraditional ? (pattern.patternZhTw || pattern.patternZh) : pattern.patternZh}</strong>
+              ${pattern.patternPy ? `<small class="mistake-py">${pattern.patternPy}</small>` : ""}
+              <span class="muted">${day}${day ? " · " : ""}${pattern.patternEn}</span>
+            </div>
+            <p>${pattern.mistakeAlert || ""}</p>
+            ${pattern.mistakeWrongPy || pattern.mistakeRightPy ? `<p class="mistake-py">${pattern.mistakeWrongPy ? `✗ ${pattern.mistakeWrongPy}` : ""}${pattern.mistakeWrongPy && pattern.mistakeRightPy ? " · " : ""}${pattern.mistakeRightPy ? `✓ ${pattern.mistakeRightPy}` : ""}</p>` : ""}
+            <div class="mistake-actions">
+              ${pattern.courseDay ? `<a href="./day.html?day=${pattern.courseDay}">Open Day ${pattern.courseDay}</a>` : ""}
+              <button type="button" onclick="removeMistake('${pattern.id}')">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join("")}</div>`;
+    }
+
+    function renderStats() {
+      const learnedDays = HL.getLearnedDays();
+      const dates = HL.getLearnedDates();
+      const month = HL.localDateKey().slice(0, 7);
+      document.getElementById("statLearned").textContent = `${learnedDays.size} / 100`;
+      document.getElementById("statStreak").textContent = `${HL.getCurrentStreak(dates)} days`;
+      document.getElementById("statMonth").textContent = [...dates].filter((date) => date.startsWith(month)).length;
+      document.getElementById("statMistakes").textContent = readMistakes().length;
+      document.getElementById("progressNote").textContent = `Learned ${learnedDays.size} / 100`;
+      document.getElementById("progressBar").style.width = `${learnedDays.size}%`;
+      HL.updateStreakUI();
+    }
+
+    function renderAll() {
+      renderStats();
+      renderRandom();
+      renderCheckpoints();
+      renderMistakes();
+    }
+
+    document.getElementById("reshuffleBtn").addEventListener("click", renderRandom);
+    document.getElementById("clearMistakes").addEventListener("click", () => {
+      if (!readMistakes().length) return;
+      if (!window.confirm("Clear all mistakes?")) return;
+      writeMistakes([]);
+      renderMistakes();
+      renderStats();
+    });
+
+    document.addEventListener("hanlingo:ready", renderAll);
+    document.addEventListener("hanlingo:scriptchange", renderAll);
+    document.addEventListener("hanlingo:progresschange", renderStats);
+  </script>
+</body>
+</html>

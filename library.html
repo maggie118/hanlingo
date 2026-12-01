@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Pattern Library (Day 1–100) | HanLingo</title>
+  <meta name="description" content="100 patterns, one a day: pinyin, English, scene examples and the mistake to avoid. Starter Day 1–30, Everyday Day 31–70, Advanced Day 71–100." />
+  <meta name="theme-color" content="#E11D48" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hanlingo.app/library.html" />
+  <link rel="stylesheet" href="css/site.css" />
+  <meta property="og:site_name" content="HanLingo" />
+  <meta property="og:title" content="Pattern Library | HanLingo" />
+  <meta property="og:description" content="100 days, one swappable pattern a day, split into three stages." />
+  <meta property="og:url" content="https://hanlingo.app/library.html" />
+  <meta property="og:image" content="https://hanlingo.app/hanlingo-og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand">
+          <img src="logo.svg" alt="" class="brand-logo" />
+          <span>HanLingo</span>
+        </a>
+        <span class="streak-badge" data-streak>0-day streak</span>
+      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="./index.html">Home</a>
+        <a class="nav-link" href="./today.html">Today's Pattern</a>
+        <a class="nav-link" href="./library.html">Pattern Library</a>
+        <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
+        <a class="nav-link" href="./about.html">About</a>
+        <a class="nav-link" href="./subscribe.html">Subscribe</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="scriptToggle" class="script-toggle" type="button">Simplified</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <span class="eyebrow">Pattern Library</span>
+      <h1 class="page-title">100 patterns, one a day</h1>
+      <p class="page-sub">Sorted by day, each with one pattern and one scene tag. Open a day for the frame, pinyin, three examples, the mistake to avoid and local word swaps.</p>
+      <p class="section-note" id="libraryCountNote"></p>
+    </section>
+
+    <nav class="chip-row" aria-label="Stage navigation">
+      <a class="chip" href="#starter">Starter (Day 1–30)</a>
+      <a class="chip" href="#daily">Everyday (Day 31–70)</a>
+      <a class="chip" href="#advanced">Advanced (Day 71–100)</a>
+    </nav>
+
+    <div id="stageRoot"></div>
+
+    <section class="section" id="unlock">
+      <div class="unlock-banner" id="unlockBanner" hidden>
+        <div class="unlock-copy">
+          <div class="offer-topline">
+            <span class="offer-eyebrow">HANLINGO · LIFETIME ACCESS</span>
+            <span class="early-access-badge">Early Access</span>
+          </div>
+          <h2>Learn Chinese. One Pattern at a Time.</h2>
+          <p class="offer-lead">Get lifetime access to the full HanLingo pattern library.</p>
+          <div class="offer-pricing">
+            <span class="offer-price">$39.99</span>
+            <span class="offer-regular">Regular price: <s>$59.99</s> USD</span>
+          </div>
+          <span class="offer-deal">Save $20</span>
+          <hr>
+          <h3>Your Lifetime Access Includes</h3>
+          <ul class="offer-features">
+            <li>Every pattern in the library</li>
+            <li>Everyday and workplace Chinese</li>
+            <li>Chinese, Pinyin and English explanations</li>
+            <li>Audio pronunciation</li>
+            <li>Unlimited learning and review</li>
+            <li>Future content updates included at no extra cost</li>
+          </ul>
+          <div class="offer-founder">
+            <strong>Founding Member Offer</strong>
+            <p>Be among the first learners to experience HanLingo. Unlock the full library with lifetime access for a one-time payment.</p>
+            <p class="offer-deadline"><strong>Introductory pricing. Regular price $59.99 from June 1, 2027.</strong></p>
+          </div>
+        </div>
+        <div class="unlock-action">
+          <div class="offer-cta-row">
+            <a id="unlockPayBtn" class="btn-primary" href="https://buy.stripe.com/fZu8wRev4cdr5Jq10sb7y0e" target="_blank" rel="noopener noreferrer">
+              Unlock all 100 patterns · $39.99
+            </a>
+            <button class="unlock-code-link" type="button" onclick="promptUnlockCode()">Already purchased? Enter your unlock code</button>
+          </div>
+          <span class="offer-secure">One-time payment · No recurring subscription</span>
+        </div>
+      </div>
+      <div class="free-archive-bridge" id="unlockBridge">
+        <p>Days marked Free open right away. For the rest, unlock the library to read the full lesson.</p>
+        <a href="./today.html">See today's free pattern →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="./index.html">Home</a>
+      <a href="./today.html">Today's Pattern</a>
+      <a href="./library.html">Pattern Library</a>
+      <a href="./scenarios.html">Scenarios</a>
+      <a href="./review.html">Review &amp; Quiz</a>
+      <a href="./about.html">About</a>
+      <a href="./subscribe.html">Subscribe</a>
+    </div>
+    <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+    <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+      <span>Download to Desktop</span>
+    </button>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    function renderLibrary() {
+      const root = document.getElementById("stageRoot");
+      if (!HL.coursePlan.length) {
+        root.innerHTML = `<div class="panel"><p>The library is loading. Refresh in a moment.</p></div>`;
+        return;
+      }
+
+      root.innerHTML = HL.STAGES.map((stage) => {
+        const days = HL.coursePlan.filter((entry) => entry.stage === stage.zh);
+        const ready = days.filter((entry) => HL.patternForDay(entry.day)).length;
+        return `
+          <section class="section" id="${stage.key}">
+            <div class="section-head">
+              <h2 class="section-title">${stage.en} <span class="section-note">Day ${stage.from}–${stage.to}</span></h2>
+              <span class="section-note">${days.length} days · ${ready} with full lessons</span>
+            </div>
+            <div class="day-table">${HL.dayRowsHtml(days)}</div>
+          </section>
+        `;
+      }).join("");
+
+      const unlocked = HL.isFullUnlocked();
+      document.getElementById("unlockBanner").hidden = unlocked;
+      document.getElementById("unlockBridge").hidden = unlocked;
+      const readyDays = HL.coursePlan.filter((entry) => HL.patternForDay(entry.day)).length;
+      document.getElementById("libraryCountNote").textContent =
+        `100 days · ${readyDays} with full lessons · ${HL.patterns.filter((p) => p.isFree).length} free${unlocked ? " · fully unlocked" : ""}`;
+    }
+
+    document.addEventListener("hanlingo:ready", renderLibrary);
+    document.addEventListener("hanlingo:scriptchange", renderLibrary);
+    document.addEventListener("hanlingo:regionchange", renderLibrary);
+  </script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Daily email and weekly recap | HanLingo</title>
+  <meta name="description" content="Preview of the daily pattern email, a weekly recap of 7 patterns with a short quiz, Localization for Singapore or US/Europe word swaps, and a browser reminder." />
+  <meta name="theme-color" content="#E11D48" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hanlingo.app/subscribe.html" />
+  <link rel="stylesheet" href="css/site.css" />
+  <meta property="og:site_name" content="HanLingo" />
+  <meta property="og:title" content="Daily email and weekly recap | HanLingo" />
+  <meta property="og:description" content="One pattern a day in an email preview, a weekly recap, and local word swaps for Singapore or US/Europe." />
+  <meta property="og:url" content="https://hanlingo.app/subscribe.html" />
+  <meta property="og:image" content="https://hanlingo.app/hanlingo-og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand">
+          <img src="logo.svg" alt="" class="brand-logo" />
+          <span>HanLingo</span>
+        </a>
+        <span class="streak-badge" data-streak>0-day streak</span>
+      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="./index.html">Home</a>
+        <a class="nav-link" href="./today.html">Today's Pattern</a>
+        <a class="nav-link" href="./library.html">Pattern Library</a>
+        <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
+        <a class="nav-link" href="./about.html">About</a>
+        <a class="nav-link" href="./subscribe.html">Subscribe</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="scriptToggle" class="script-toggle" type="button">Simplified</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <span class="eyebrow">Subscribe</span>
+      <h1 class="page-title">One pattern a day, one recap a week</h1>
+      <p class="page-sub">The daily email gives you today's pattern plus one example. The weekly recap bundles seven patterns with a short quiz. Pick a region and local word swaps for that region come first.</p>
+    </section>
+
+    <section class="section" id="region">
+      <div class="section-head">
+        <h2 class="section-title">Localization</h2>
+        <span class="section-note" id="regionNote">Not set</span>
+      </div>
+      <div class="panel">
+        <p>Once a region is picked, the Local examples section on pattern pages and Today's Pattern puts your region first.</p>
+        <div class="chip-row" id="regionChips" style="margin-bottom: 0">
+          <button class="chip" type="button" data-region="sg">Singapore</button>
+          <button class="chip" type="button" data-region="us">US / Europe</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="daily">
+      <div class="section-head">
+        <h2 class="section-title">Daily email</h2>
+        <span class="section-note" id="dailyNote"></span>
+      </div>
+      <div class="panel">
+        <div class="field">
+          <label for="emailInput">Email</label>
+          <input class="input" id="emailInput" type="email" placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" type="button" id="saveEmailBtn">Save email</button>
+          <button class="btn-ghost" type="button" id="copyDailyBtn">Copy today's email</button>
+        </div>
+        <div class="status-row">
+          <span class="status-pill" id="emailPill">Not saved</span>
+          <span class="status-pill" id="dailyPill">Delivery: not connected</span>
+        </div>
+        <div class="notice">This site is a static PWA with no mail server, so automatic delivery does not actually send yet. Use Copy today's email to paste the content into your own mail app or notes. Daily sending needs an email service connected first.</div>
+        <div id="dailyPreview" style="margin-top: 14px"></div>
+      </div>
+    </section>
+
+    <section class="section" id="weekly">
+      <div class="section-head">
+        <h2 class="section-title">Weekly recap</h2>
+        <span class="section-note" id="weeklyNote"></span>
+      </div>
+      <div class="panel">
+        <p>Seven patterns from this week, with three word-bank questions. Read it on Sunday evening or Monday morning.</p>
+        <div class="btn-row" style="margin-bottom: 14px">
+          <button class="btn-ghost" type="button" id="copyWeeklyBtn">Copy this week's recap</button>
+        </div>
+        <div id="weeklyList"></div>
+        <div id="weeklyQuiz"></div>
+      </div>
+    </section>
+
+    <section class="section" id="reminder">
+      <div class="section-head">
+        <h2 class="section-title">Browser reminder</h2>
+        <span class="section-note">No email needed, fires locally</span>
+      </div>
+      <div class="panel">
+        <p>The reminder is triggered locally by your browser: while HanLingo is open in a tab or as an installed app, a notification appears when the time arrives.</p>
+        <div class="field">
+          <label for="reminderTime">Reminder time</label>
+          <select class="select" id="reminderTime">
+            <option value="07:00">07:00 morning</option>
+            <option value="08:00">08:00 commute</option>
+            <option value="12:30">12:30 lunch break</option>
+            <option value="19:00" selected>19:00 after dinner</option>
+            <option value="21:30">21:30 before bed</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" type="button" id="enableBtn">Turn on reminder</button>
+          <button class="btn-ghost" type="button" id="testBtn">Send test reminder</button>
+          <button class="btn-ghost" type="button" id="disableBtn">Turn off reminder</button>
+          <button class="btn-ghost" type="button" data-install>Install to desktop</button>
+        </div>
+        <div class="status-row">
+          <span class="status-pill" id="permissionPill">Permission: not checked</span>
+          <span class="status-pill" id="reminderPill">Reminder: off</span>
+          <span class="status-pill" id="lastPill">Today: not reminded</span>
+        </div>
+        <div class="notice" id="browserNote" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="./index.html">Home</a>
+      <a href="./today.html">Today's Pattern</a>
+      <a href="./library.html">Pattern Library</a>
+      <a href="./scenarios.html">Scenarios</a>
+      <a href="./review.html">Review &amp; Quiz</a>
+      <a href="./about.html">About</a>
+      <a href="./subscribe.html">Subscribe</a>
+    </div>
+    <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+    <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+      <span>Download to Desktop</span>
+    </button>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const REMINDER_KEY = "hanlingo_reminder_v1";
+    const EMAIL_KEY = "hanlingo_email_v1";
+    const supported = "Notification" in window;
+
+    /* ---------- Localization ---------- */
+    function renderRegion() {
+      const region = HL.getRegion();
+      document.querySelectorAll("#regionChips .chip").forEach((chip) => {
+        chip.classList.toggle("on", chip.dataset.region === region);
+      });
+      document.getElementById("regionNote").textContent = region ? `Selected: ${HL.regionLabel(HL.REGIONS[region])}` : "Not set";
+      renderDailyPreview();
+    }
+
+    document.getElementById("regionChips").addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-region]");
+      if (!chip) return;
+      HL.setRegion(chip.dataset.region);
+      renderRegion();
+    });
+
+    /* ---------- Daily email ---------- */
+    function todayEmailText() {
+      const pattern = HL.todayPattern();
+      if (!pattern) return "";
+      const example = (pattern.examples || [])[0] || {};
+      const local = HL.sortLocalReplacements(pattern.localReplacements || [])[0];
+      return [
+        `Subject: HanLingo today's pattern · Day ${pattern.courseDay || "-"}`,
+        "",
+        `${pattern.patternZh}`,
+        `${pattern.patternPy}`,
+        `${pattern.patternEn}`,
+        "",
+        "Example:",
+        `${example.zh || ""}`,
+        `${example.py || ""}`,
+        `${example.en || ""}`,
+        "",
+        local ? `Local example (${HL.regionLabel(local.region)}): ${local.phrase}　${local.pinyin}　${local.english}` : "",
+        "",
+        "One pattern a day, from HanLingo: https://hanlingo.app/today.html"
+      ].filter(Boolean).join("\n");
+    }
+
+    function renderDailyPreview() {
+      const pattern = HL.todayPattern();
+      const root = document.getElementById("dailyPreview");
+      if (!pattern) {
+        root.innerHTML = `<p class="muted">Today's pattern is loading.</p>`;
+        return;
+      }
+      const example = (pattern.examples || [])[0] || {};
+      const local = HL.sortLocalReplacements(pattern.localReplacements || [])[0];
+      document.getElementById("dailyNote").textContent = `Day ${pattern.courseDay || "-"} · ${HL.stageFor(pattern).en}`;
+      root.innerHTML = `
+        <div class="quiz-card" style="margin: 0">
+          <div class="quiz-q">Today's email looks like this</div>
+          <div class="quiz-sentence zh-font" style="margin-bottom: 4px">${pattern.patternZh}</div>
+          <div class="pattern-pinyin" style="margin-bottom: 4px">${pattern.patternPy}</div>
+          <div class="muted" style="font-size: 0.86rem">${pattern.patternEn}</div>
+          <div class="example-item" style="margin: 12px 0 0">
+            <div>
+              <span class="example-number">Example</span>
+              <div class="example-zh zh-font">${example.zh || ""}</div>
+              <div class="example-py">${example.py || ""}</div>
+              <div class="example-en">${example.en || ""}</div>
+            </div>
+          </div>
+          ${local ? `<p class="muted" style="margin-top: 10px; font-size: 0.84rem">Local example (${HL.regionLabel(local.region)}): <span class="zh-font">${local.phrase}</span> · ${local.pinyin} · ${local.english}</p>` : ""}
+        </div>
+      `;
+    }
+
+    function renderEmailState() {
+      const email = localStorage.getItem(EMAIL_KEY) || "";
+      document.getElementById("emailInput").value = email;
+      const pill = document.getElementById("emailPill");
+      pill.textContent = email ? `Saved: ${email}` : "Not saved";
+      pill.className = `status-pill ${email ? "ok" : ""}`;
+    }
+
+    document.getElementById("saveEmailBtn").addEventListener("click", () => {
+      const input = document.getElementById("emailInput");
+      const email = input.value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        window.alert("Enter a valid email address first.");
+        return;
+      }
+      localStorage.setItem(EMAIL_KEY, email);
+      renderEmailState();
+      window.alert("Saved on this device. Automatic sending stays off until an email service is connected.");
+    });
+
+    async function copyText(text, button, doneText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = button.textContent;
+        button.textContent = doneText;
+        window.setTimeout(() => { button.textContent = original; }, 1800);
+      } catch (error) {
+        window.alert("Copy failed. Select the text and copy it manually.");
+      }
+    }
+
+    document.getElementById("copyDailyBtn").addEventListener("click", (event) => {
+      copyText(todayEmailText(), event.currentTarget, "Copied ✓");
+    });
+
+    /* ---------- Weekly recap ---------- */
+    function currentWeek() {
+      const plan = HL.todayPlanEntry();
+      const today = plan ? Number(plan.day) : 1;
+      const start = today - ((today - 1) % 7);
+      return { start, end: start + 6, days: HL.coursePlan.filter((entry) => entry.day >= start && entry.day <= start + 6) };
+    }
+
+    function renderWeekly() {
+      const week = currentWeek();
+      document.getElementById("weeklyNote").textContent = `Day ${week.start}–${week.end}`;
+
+      document.getElementById("weeklyList").innerHTML = week.days.map((entry) => {
+        const pattern = HL.patternForDay(entry.day);
+        const learned = HL.isDayLearned(entry.day) ? "✓ " : "";
+        return `
+          <a class="day-row" href="./day.html?day=${entry.day}">
+            <span class="day-num">Day ${entry.day}</span>
+            <span class="day-title zh-font">${learned}${entry.title}</span>
+            <span class="day-scene">${entry.sceneTag || entry.scene || ""}</span>
+            <span class="day-status-wrap"><span class="day-status ${pattern ? "free" : ""}">${pattern ? "Lesson ready" : "Coming soon"}</span></span>
+          </a>
+        `;
+      }).join("");
+
+      const questions = week.days
+        .map((entry) => HL.patternForDay(entry.day))
+        .filter(Boolean)
+        .map((pattern) => HL.blankQuestion(pattern))
+        .filter(Boolean)
+        .slice(0, 3);
+
+      document.getElementById("weeklyQuiz").innerHTML = questions.length
+        ? `<div class="section-head" style="margin: 18px 0 6px"><h2 class="section-title" style="font-size: 0.98rem">This week's quiz · ${questions.length} questions</h2></div>` +
+          questions.map((question, index) => HL.quizHtml(question, `week-${index}`)).join("")
+        : `<p class="muted" style="margin-top: 16px; font-size: 0.86rem">This week's lessons do not have examples that can be turned into questions yet. Work through the seven patterns above.</p>`;
+    }
+
+    function weeklyText() {
+      const week = currentWeek();
+      const lines = [`HanLingo weekly recap · Day ${week.start}–${week.end}`, ""];
+      week.days.forEach((entry) => {
+        const pattern = HL.patternForDay(entry.day);
+        lines.push(`Day ${entry.day}｜${entry.title}｜${entry.sceneTag || entry.scene || ""}`);
+        if (pattern) lines.push(`　${pattern.patternPy}｜${pattern.patternEn}`);
+      });
+      lines.push("", "Read it once, then take this week's quiz: https://hanlingo.app/review.html");
+      return lines.join("\n");
+    }
+
+    document.getElementById("copyWeeklyBtn").addEventListener("click", (event) => {
+      copyText(weeklyText(), event.currentTarget, "Copied ✓");
+    });
+
+    /* ---------- Browser reminder ---------- */
+    function readPrefs() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(REMINDER_KEY) || "{}");
+        return { enabled: Boolean(raw.enabled), time: raw.time || "19:00", lastShown: raw.lastShown || "" };
+      } catch (error) {
+        return { enabled: false, time: "19:00", lastShown: "" };
+      }
+    }
+
+    function writePrefs(prefs) {
+      localStorage.setItem(REMINDER_KEY, JSON.stringify(prefs));
+    }
+
+    function nowHHMM() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function renderStatus() {
+      const prefs = readPrefs();
+      const permissionPill = document.getElementById("permissionPill");
+      const reminderPill = document.getElementById("reminderPill");
+      const lastPill = document.getElementById("lastPill");
+      const note = document.getElementById("browserNote");
+
+      if (!supported) {
+        permissionPill.textContent = "Permission: notifications unsupported";
+        permissionPill.className = "status-pill warn";
+        note.hidden = false;
+        note.textContent = "This browser does not support the Notification API. Install HanLingo to your home screen and open it each day to keep the habit.";
+      } else {
+        const permission = Notification.permission;
+        permissionPill.textContent = permission === "granted" ? "Permission: granted" : permission === "denied" ? "Permission: denied" : "Permission: not granted";
+        permissionPill.className = `status-pill ${permission === "granted" ? "ok" : permission === "denied" ? "warn" : ""}`;
+        if (permission === "denied") {
+          note.hidden = false;
+          note.textContent = "Notification permission is denied. Allow it again in your browser's site settings, then turn the reminder back on.";
+        }
+      }
+
+      reminderPill.textContent = prefs.enabled ? `Reminder: daily ${prefs.time}` : "Reminder: off";
+      reminderPill.className = `status-pill ${prefs.enabled ? "ok" : ""}`;
+      lastPill.textContent = prefs.lastShown === HL.localDateKey() ? "Today: reminded" : "Today: not reminded";
+      document.getElementById("reminderTime").value = prefs.time;
+      renderEmailState();
+    }
+
+    async function showReminder(title, body) {
+      const options = {
+        body,
+        icon: "./icons/icon-192.png",
+        badge: "./icons/icon-192.png",
+        tag: "hanlingo-daily",
+        data: { url: "./today.html" }
+      };
+      try {
+        if ("serviceWorker" in navigator) {
+          const registration = await navigator.serviceWorker.getRegistration();
+          if (registration) {
+            await registration.showNotification(title, options);
+            return true;
+          }
+        }
+        new Notification(title, options);
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    document.getElementById("enableBtn").addEventListener("click", async () => {
+      if (!supported) {
+        window.alert("This browser does not support notifications. Install HanLingo to your home screen and open it each day.");
+        return;
+      }
+      const permission = await Notification.requestPermission();
+      if (permission !== "granted") {
+        renderStatus();
+        return;
+      }
+      const prefs = readPrefs();
+      prefs.enabled = true;
+      prefs.time = document.getElementById("reminderTime").value;
+      writePrefs(prefs);
+      renderStatus();
+      await showReminder("HanLingo reminders are on", `A reminder at ${prefs.time} each day to learn one Mandarin pattern.`);
+    });
+
+    document.getElementById("disableBtn").addEventListener("click", () => {
+      const prefs = readPrefs();
+      prefs.enabled = false;
+      writePrefs(prefs);
+      renderStatus();
+    });
+
+    document.getElementById("testBtn").addEventListener("click", async () => {
+      if (!supported) {
+        window.alert("This browser does not support notifications.");
+        return;
+      }
+      if (Notification.permission !== "granted") {
+        const permission = await Notification.requestPermission();
+        if (permission !== "granted") return;
+      }
+      const today = HL.todayPattern();
+      const sent = await showReminder(
+        "Today's pattern is ready",
+        today ? `${today.patternZh} · ${today.patternEn}` : "Open HanLingo to see today's sentence."
+      );
+      if (!sent) window.alert("Could not send the notification. Check your browser's notification settings.");
+    });
+
+    document.getElementById("reminderTime").addEventListener("change", (event) => {
+      const prefs = readPrefs();
+      prefs.time = event.target.value;
+      writePrefs(prefs);
+      renderStatus();
+    });
+
+    function checkSchedule() {
+      const prefs = readPrefs();
+      if (!prefs.enabled || !supported || Notification.permission !== "granted") return;
+      if (prefs.lastShown === HL.localDateKey()) return;
+      if (nowHHMM() < prefs.time) return;
+      const today = HL.todayPattern();
+      showReminder(
+        "Today's pattern is ready",
+        today ? `${today.patternZh} · ${today.patternEn}` : "Open HanLingo to see today's sentence."
+      );
+      prefs.lastShown = HL.localDateKey();
+      writePrefs(prefs);
+      renderStatus();
+    }
+
+    function renderAll() {
+      renderRegion();
+      renderStatus();
+      renderWeekly();
+    }
+
+    document.addEventListener("hanlingo:ready", renderAll);
+    document.addEventListener("hanlingo:scriptchange", renderAll);
+    document.addEventListener("hanlingo:regionchange", renderRegion);
+
+    window.setInterval(checkSchedule, 30000);
+  </script>
+</body>
+</html>

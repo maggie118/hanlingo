@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Daily Pattern | HanLingo</title>
+  <meta name="description" content="The HanLingo daily pattern page: frame, pinyin, English, three examples, swap-in words, the mistake to avoid and a short practice prompt." />
+  <meta name="theme-color" content="#E11D48" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand">
+          <img src="logo.svg" alt="" class="brand-logo" />
+          <span>HanLingo</span>
+        </a>
+        <span class="streak-badge" data-streak>0-day streak</span>
+      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="./index.html">Home</a>
+        <a class="nav-link" href="./today.html">Today's Pattern</a>
+        <a class="nav-link" href="./library.html">Pattern Library</a>
+        <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
+        <a class="nav-link" href="./about.html">About</a>
+        <a class="nav-link" href="./subscribe.html">Subscribe</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="scriptToggle" class="script-toggle" type="button">Simplified</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <span class="eyebrow" id="dayEyebrow">Day</span>
+      <h1 class="page-title" id="dayTitle">Loading pattern</h1>
+      <p class="section-note" id="dayNote"></p>
+    </section>
+
+    <section class="section">
+      <article class="pattern-card hero-card" id="dayBody"></article>
+    </section>
+
+    <nav class="day-nav">
+      <div class="day-nav-side">
+        <a class="btn-ghost" id="prevBtn" href="#">← Previous</a>
+        <a class="btn-ghost" id="nextBtn" href="#">Next →</a>
+      </div>
+      <button class="check-btn" type="button" id="learnBtn">Mark as learned</button>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="./index.html">Home</a>
+      <a href="./today.html">Today's Pattern</a>
+      <a href="./library.html">Pattern Library</a>
+      <a href="./scenarios.html">Scenarios</a>
+      <a href="./review.html">Review &amp; Quiz</a>
+      <a href="./about.html">About</a>
+      <a href="./subscribe.html">Subscribe</a>
+    </div>
+    <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+    <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+      <span>Download to Desktop</span>
+    </button>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    let currentDay = 1;
+
+    function esc(text) {
+      return String(text).replace(/'/g, "\\'");
+    }
+
+    function renderBody(entry, pattern, readable) {
+      const body = document.getElementById("dayBody");
+      const title = pattern ? (HL.useTraditional ? (pattern.patternZhTw || pattern.patternZh) : pattern.patternZh) : entry.title;
+
+      if (!pattern) {
+        body.innerHTML = `
+          <div class="pattern-main zh-font">${title}</div>
+          <div class="notice">This lesson is still in progress: pinyin, English, examples, swap-in words, the mistake to avoid and the practice prompt are not online yet.</div>
+          <div class="btn-row">
+            <a class="btn-ghost" href="./library.html">Back to the pattern library</a>
+            <a class="btn-ghost" href="./today.html">See today's free pattern</a>
+          </div>
+        `;
+        return;
+      }
+
+      if (!readable) {
+        body.innerHTML = `
+          <div class="pattern-main zh-font">${title}</div>
+          <div class="pattern-pinyin"><strong>Pinyin:</strong> ${pattern.patternPy}</div>
+          <div class="pattern-en"><strong>English:</strong> ${pattern.patternEn}</div>
+          <div class="notice">The full lesson for this day (usage, swap-in words, three examples, the mistake to avoid, the practice prompt and local examples) is part of the paid library.</div>
+          <a class="btn-primary" href="./library.html#unlock">Unlock all 100 patterns · $39.99</a>
+        `;
+        return;
+      }
+
+      const difficulty = Math.max(1, Math.min(5, Number(pattern.difficulty) || 1));
+      const stars = "★".repeat(difficulty) + "☆".repeat(5 - difficulty);
+      const zhPattern = (pattern.patternZhTw && HL.useTraditional ? pattern.patternZhTw : pattern.patternZh)
+        .replace(/\[([^\]]+)\]/g, '<span class="slot-hl">[$1]</span>');
+
+      const swap = (pattern.replaceWords || []).map((word) =>
+        `<span class="word-chip"><strong class="zh-font">${word.zh}</strong><small>${word.py} · ${word.en}</small></span>`
+      ).join("");
+
+      const examples = (pattern.examples || []).map((example, index) => {
+        const zh = HL.useTraditional && example.zhTw ? example.zhTw : example.zh;
+        return `
+          <div class="example-item">
+            <div>
+              <span class="example-number">Example ${index + 1}</span>
+              <div class="example-zh zh-font">${zh}</div>
+              <div class="example-py">${example.py}</div>
+              <div class="example-en">${example.en}</div>
+            </div>
+            <div class="audio-actions">
+              <button class="speak-btn" type="button" onclick="speakText('${esc(zh)}')">▶ Listen</button>
+              <button class="speak-btn slow" type="button" onclick="speakText('${esc(zh)}', 0.68)" title="Play slowly" aria-label="Play slowly">🐢</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const localInfo = HL.localReplacementsFor(pattern);
+      const local = localInfo.items.map((item) =>
+        `<p><strong>${HL.regionLabel(item.region)}:</strong> <span class="zh-font">${item.phrase}</span><br><small>${item.pinyin} · ${item.english}</small></p>`
+      ).join("");
+
+      body.innerHTML = `
+        <div class="pattern-difficulty"><strong>Difficulty</strong> <span>${stars}</span> · ${HL.stageFor(pattern).en} · Day ${entry.day}</div>
+        <div class="pattern-main zh-font">${zhPattern}</div>
+        <div class="pattern-pinyin"><strong>Pinyin:</strong> ${pattern.patternPy}</div>
+        <div class="pattern-en"><strong>English:</strong> ${pattern.patternEn}</div>
+        <div class="pattern-usage">
+          <p><strong>Usage:</strong> ${pattern.usageEn || ""}</p>
+          <p><strong>Chinese explanation:</strong> ${pattern.usageZh || ""}</p>
+        </div>
+        <section class="daily-section"><h3>Swap-in words</h3><div class="word-chips">${swap}</div></section>
+        <div class="examples">
+          <div class="examples-heading">Examples</div>
+          ${examples}
+          <div class="examples-note">One frame, three different scenes.</div>
+        </div>
+        <div class="mistake-box"><span class="mistake-label">Avoid this mistake:</span>${pattern.mistakeAlert}${pattern.mistakeWrongPy || pattern.mistakeRightPy ? `<p class="mistake-py">${pattern.mistakeWrongPy ? `✗ ${pattern.mistakeWrongPy}` : ""}${pattern.mistakeWrongPy && pattern.mistakeRightPy ? " · " : ""}${pattern.mistakeRightPy ? `✓ ${pattern.mistakeRightPy}` : ""}</p>` : ""}</div>
+        <section class="daily-section practice-box">
+          <h3>Daily practice</h3>
+          <p>${pattern.practiceScenarioEn || pattern.practiceScenario || ""}</p>
+          <textarea id="practice-${pattern.id}" rows="2" placeholder="Write your sentence here"></textarea>
+          <button class="practice-answer-btn" type="button" onclick="showPracticeAnswer('${pattern.id}')">Show answer</button>
+          <div class="practice-answer" id="answer-${pattern.id}" hidden>
+            <strong class="zh-font">${pattern.practiceAnswer || ""}</strong><br>
+            <span>${pattern.practiceAnswerPy || ""}</span><br>
+            <span>${pattern.practiceAnswerEn || ""}</span>
+          </div>
+        </section>
+        <section class="daily-section"><h3>Local examples${localInfo.matched ? ` · ${HL.regionLabel(localInfo.region)}` : ""}</h3><div class="local-examples">${local || "<p>None for this pattern yet.</p>"}</div></section>
+      `;
+    }
+
+    function renderLearnButton() {
+      const button = document.getElementById("learnBtn");
+      const learned = HL.isDayLearned(currentDay);
+      button.classList.toggle("done", learned);
+      button.textContent = learned ? `✓ Learned · Day ${currentDay}` : "Mark as learned";
+    }
+
+    function renderDay() {
+      const params = new URLSearchParams(window.location.search);
+      const plan = HL.todayPlanEntry();
+      const requested = Number(params.get("day")) || (plan ? Number(plan.day) : 1);
+      const entry = HL.coursePlan.find((item) => Number(item.day) === requested);
+
+      if (!entry) {
+        document.getElementById("dayTitle").textContent = "Day not found";
+        document.getElementById("dayBody").innerHTML = `
+          <div class="notice">Open a day from the pattern library, Day 1 to Day 100.</div>
+          <a class="btn-primary" href="./library.html">Open the pattern library</a>
+        `;
+        document.getElementById("prevBtn").setAttribute("aria-disabled", "true");
+        document.getElementById("nextBtn").setAttribute("aria-disabled", "true");
+        document.getElementById("learnBtn").hidden = true;
+        return;
+      }
+
+      currentDay = Number(entry.day);
+      const pattern = HL.patternForDay(currentDay);
+      const unlocked = HL.isFullUnlocked();
+      const readable = Boolean(pattern) && (unlocked || pattern.isFree);
+
+      const headline = pattern ? pattern.patternEn : "Coming soon";
+      document.title = `Day ${entry.day} · ${headline} | HanLingo`;
+      const stageInfo = HL.STAGES.find((stage) => stage.zh === entry.stage);
+      document.getElementById("dayEyebrow").textContent = `${stageInfo ? stageInfo.en : entry.stage} · Day ${entry.day} · ${entry.sceneTag || entry.scene}`;
+      document.getElementById("dayTitle").textContent = `Day ${entry.day} · ${headline}`;
+      document.getElementById("dayNote").textContent = pattern
+        ? (readable ? "Read it three times, then make one sentence of your own. That counts as today's lesson." : "The full lesson for this day is part of the paid library.")
+        : "This lesson is still in progress. The pattern and its scene are ready to preview.";
+
+      renderBody(entry, pattern, readable);
+      renderLearnButton();
+
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const hasPrev = currentDay > 1;
+      const hasNext = currentDay < 100;
+      prevBtn.href = `./day.html?day=${currentDay - 1}`;
+      nextBtn.href = `./day.html?day=${currentDay + 1}`;
+      if (!hasPrev) prevBtn.setAttribute("aria-disabled", "true");
+      if (!hasNext) nextBtn.setAttribute("aria-disabled", "true");
+    }
+
+    document.getElementById("learnBtn").addEventListener("click", () => {
+      HL.toggleLearnedDay(currentDay);
+      renderLearnButton();
+    });
+
+    document.addEventListener("hanlingo:ready", () => {
+      renderDay();
+      HL.updateStreakUI();
+    });
+    document.addEventListener("hanlingo:scriptchange", renderDay);
+    document.addEventListener("hanlingo:regionchange", renderDay);
+    document.addEventListener("hanlingo:progresschange", () => {
+      renderLearnButton();
+      HL.updateStreakUI();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Today's Pattern | HanLingo</title>
+  <meta name="description" content="Today's Mandarin sentence pattern: one formula, pinyin, three real-life examples, audio, and a one-line practice prompt." />
+  <meta name="theme-color" content="#E11D48" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hanlingo.app/today.html" />
+  <link rel="stylesheet" href="css/site.css" />
+  <meta property="og:site_name" content="HanLingo" />
+  <meta property="og:title" content="Today's Pattern | HanLingo" />
+  <meta property="og:description" content="One Mandarin sentence pattern, three real-life examples, audio. One minute a day." />
+  <meta property="og:url" content="https://hanlingo.app/today.html" />
+  <meta property="og:image" content="https://hanlingo.app/hanlingo-og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-group">
+        <a href="./index.html" class="brand">
+          <img src="logo.svg" alt="" class="brand-logo" />
+          <span>HanLingo</span>
+        </a>
+        <span class="streak-badge" data-streak>0-day streak</span>
+      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="./index.html">Home</a>
+        <a class="nav-link" href="./today.html">Today's Pattern</a>
+        <a class="nav-link" href="./library.html">Pattern Library</a>
+        <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
+        <a class="nav-link" href="./about.html">About</a>
+        <a class="nav-link" href="./subscribe.html">Subscribe</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="scriptToggle" class="script-toggle" type="button">Simplified</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <span class="eyebrow" id="todayEyebrow">Today's Pattern</span>
+      <h1 class="page-title">One useful Mandarin sentence, today</h1>
+      <p class="page-sub">Read the frame first, then the three examples, then say it once in the practice scene. Tap Mark as learned and your streak goes up by one.</p>
+    </section>
+
+    <section class="section">
+      <div id="todayCardWrap"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Course position</h2>
+        <span class="section-note" id="planNote"></span>
+      </div>
+      <div class="panel">
+        <p class="zh-font" id="planScene"></p>
+        <div class="progress-track"><div class="progress-fill" id="planBar" style="width:0%"></div></div>
+        <div class="status-row">
+          <span class="status-pill" id="planDayPill">Day —</span>
+          <span class="status-pill" id="planStagePill">—</span>
+          <a class="section-note" href="./library.html">See patterns at this stage in the library →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="free">
+      <div class="section-head">
+        <h2 class="section-title">Free first 10 days</h2>
+        <span class="section-note" id="freeNote"></span>
+      </div>
+      <div class="card-list" id="freeList"></div>
+      <div class="free-archive-bridge">
+        <p>Want all 100 patterns at once? The library splits them into Starter (Day 1–30), Everyday (Day 31–70) and Advanced (Day 71–100).</p>
+        <a href="./library.html">Open the pattern library →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="./index.html">Home</a>
+      <a href="./today.html">Today's Pattern</a>
+      <a href="./library.html">Pattern Library</a>
+      <a href="./scenarios.html">Scenarios</a>
+      <a href="./review.html">Review &amp; Quiz</a>
+      <a href="./about.html">About</a>
+      <a href="./subscribe.html">Subscribe</a>
+    </div>
+    <div>hanlingo.app · One Actually Usable Mandarin Pattern a Day</div>
+    <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+      <span>Download to Desktop</span>
+    </button>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    function renderToday() {
+      const today = HL.todayPattern();
+      if (!today) return;
+      const wrap = document.getElementById("todayCardWrap");
+      wrap.innerHTML = HL.buildCardHtml(today, { hero: true, label: HL.todayLabel(today) });
+      document.getElementById("todayEyebrow").textContent = HL.todayLabel(today);
+
+      const plan = HL.todayPlanEntry();
+      if (plan) {
+        document.getElementById("planNote").textContent = `Day ${plan.day} / 100`;
+        document.getElementById("planScene").textContent = `Today's scene: ${plan.scene} · planned pattern "${plan.title}"`;
+        document.getElementById("planDayPill").textContent = `Day ${plan.day}`;
+        document.getElementById("planStagePill").textContent = (HL.STAGES.find((stage) => stage.zh === plan.stage) || { en: plan.stage }).en;
+        document.getElementById("planBar").style.width = `${Math.round((plan.day / 100) * 100)}%`;
+      }
+
+      const free = HL.patterns.filter((p) => p.isFree && p.id !== today.id);
+      document.getElementById("freeNote").textContent = `${HL.patterns.filter((p) => p.isFree).length} free lessons — Day 1–10, including the 10-day review`;
+      document.getElementById("freeList").innerHTML = free.map((p) => HL.buildCardHtml(p, {})).join("");
+    }
+
+    document.addEventListener("hanlingo:ready", renderToday);
+    document.addEventListener("hanlingo:scriptchange", renderToday);
+    document.addEventListener("hanlingo:regionchange", renderToday);
+    document.addEventListener("hanlingo:progresschange", renderToday);
+  </script>
+</body>
+</html>
