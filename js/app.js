@@ -7,15 +7,16 @@
   const LEARNED_MIGRATION_KEY = "hanlingo_learned_dates_migrated_v1";
   const LEGACY_LEARNED_KEY = "hanlingo_learned_today_v1";
   const UNLOCK_KEY = "hanlingo_full_unlocked";
+  const LICENSE_KEY = "hanlingo_license_v2";
+  const FREE_DAYS = 10;
+  const PBKDF2_ITERATIONS = 200000;
   const REGION_KEY = "hanlingo_region_v1";
   const BLOCKS_KEY = "hanlingo_review_blocks_v1";
   const FAVORITES_KEY = "hanlingo_favorite_days_v1";
   const REGIONS = { sg: "新加坡", us: "欧美" };
   const REGION_LABELS = { "新加坡": "Singapore", "欧美": "US / Europe" };
-  const LEGACY_UNLOCK_KEY = "hanlingo_full_unlocked_v1";
-  const VALID_CODES = ["HANLINGO19"];
   /* 数据地址带版本号：旧版 Service Worker 用 cache-first 缓存 JSON，换地址可强制拿到新数据 */
-  const DATA_VERSION = "57";
+  const DATA_VERSION = "66";
 
   const SCENE_TAG_EN = {
     "点餐、购物": "Ordering & shopping",
@@ -202,6 +203,7 @@
     }
     saveLearnedDays(days);
     saveLearnedDates(dates);
+    if (days.has(target)) track("day_learned");
     document.dispatchEvent(new CustomEvent("hanlingo:progresschange"));
     return days.has(target);
   }
@@ -226,6 +228,7 @@
     if (days.has(target)) days.delete(target);
     else days.add(target);
     safeSet(FAVORITES_KEY, JSON.stringify([...days].sort((a, b) => a - b)));
+    track("favorite_toggle");
     document.dispatchEvent(new CustomEvent("hanlingo:progresschange"));
     return days.has(target);
   }
@@ -248,29 +251,116 @@
     return streak;
   }
 
-  /* ---------- unlock ---------- */
+  /* ---------- analytics ----------
+   Cloudflare Web Analytics 只统计页面浏览量，不支持自定义事件，
+   因此这里保留统一入口（换成 Umami / Plausible 时只改这一个函数即可）。 */
+  function track() {}
+
+  /* ---------- unlock（一单一码：码解开付费正文，正文本身是密文） ---------- */
+  let paidDetails = null;
+
+  function b64ToBytes(text) {
+    const binary = atob(text);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
   function isFullUnlocked() {
-    if (safeGet(UNLOCK_KEY) === "true") return true;
-    if (safeGet(LEGACY_UNLOCK_KEY) === "true") {
-      safeSet(UNLOCK_KEY, "true");
-      return true;
-    }
-    return false;
+    return Boolean(paidDetails);
   }
 
-  function setFullUnlocked() {
-    safeSet(UNLOCK_KEY, "true");
+  function isPatternReadable(pattern) {
+    if (!pattern) return false;
+    if (pattern.isFree) return true;
+    return Boolean(paidDetails && paidDetails[pattern.id]);
   }
 
-  function checkRedirectUnlock() {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("unlocked") === "1") {
-      setFullUnlocked();
-      window.history.replaceState({}, document.title, window.location.pathname);
-      return true;
-    }
-    return false;
+  function applyPaidDetails(details) {
+    HL.patterns.forEach((pattern) => {
+      const extra = details[pattern.id];
+      if (!extra) return;
+      Object.assign(pattern, extra);
+    });
+    paidDetails = details;
   }
+
+  async function unlockWithCode(rawCode) {
+    const code = String(rawCode || "").trim().toUpperCase();
+    const match = code.match(/^HL-(\d{4})-[A-Z0-9]{6,}$/);
+    if (!match) return "format";
+
+    let keys = null;
+    let payload = null;
+    try {
+      const [keysRes, payloadRes] = await Promise.all([
+        fetch(`./paid-keys.json?v=${DATA_VERSION}`, { cache: "no-store" }),
+        fetch(`./paid-details.enc.json?v=${DATA_VERSION}`, { cache: "no-store" })
+      ]);
+      if (keysRes.ok) keys = await keysRes.json();
+      if (payloadRes.ok) payload = await payloadRes.json();
+    } catch (error) {
+      return "network";
+    }
+    if (!keys || !payload) return "network";
+
+    const entry = (keys.keys || []).find((item) => item.id === match[1]);
+    if (!entry) return "invalid";
+
+    try {
+      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+      const wrapKey = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: b64ToBytes(entry.salt), iterations: PBKDF2_ITERATIONS, hash: "SHA-256" },
+        base,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const masterRaw = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(entry.iv) },
+        wrapKey,
+        b64ToBytes(entry.wrapped)
+      );
+      const masterKey = await crypto.subtle.importKey("raw", masterRaw, "AES-GCM", false, ["decrypt"]);
+      const plain = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(payload.iv) },
+        masterKey,
+        b64ToBytes(payload.data)
+      );
+      const parsed = JSON.parse(new TextDecoder().decode(plain));
+      applyPaidDetails(parsed.details || {});
+      safeSet(LICENSE_KEY, code);
+      track("unlock_success");
+      document.dispatchEvent(new CustomEvent("hanlingo:progresschange"));
+      return "ok";
+    } catch (error) {
+      track("unlock_fail", { reason: "decrypt" });
+      return "invalid";
+    }
+  }
+
+  /* 静默恢复：本机存过码就自动解密，失败则清掉旧码 */
+  async function restoreLicense() {
+    const code = safeGet(LICENSE_KEY) || "";
+    if (!code) return;
+    const result = await unlockWithCode(code);
+    if (result !== "ok") safeSet(LICENSE_KEY, "");
+  }
+
+  window.promptUnlockCode = async function () {
+    const input = window.prompt("Enter your HanLingo unlock code (looks like HL-0001-XXXXXXXXXX):");
+    if (!input) return;
+    const result = await unlockWithCode(input);
+    if (result === "ok") {
+      document.dispatchEvent(new CustomEvent("hanlingo:paidunlock"));
+      window.alert("Unlocked. All 100 days are now readable on this device.");
+      window.location.reload();
+      return;
+    }
+    if (result === "format") window.alert("That code format looks wrong. It should look like HL-0001-XXXXXXXXXX.");
+    else if (result === "network") window.alert("Could not reach the server. Check your connection and try again.");
+    else window.alert("This code does not match any order. Check for typos, or email support with your Stripe receipt.");
+  };
 
   /* ---------- staging ---------- */
   function stageFor(pattern) {
@@ -330,6 +420,7 @@
     const isHero = Boolean(opts.hero);
     const patternText = zhOf(item);
     const isLearned = isHero && hasLearnedToday();
+    const locked = !isPatternReadable(item);
 
     const examplesHtml = (item.examples || []).map((example, index) => {
       const zhText = exampleZh(example);
@@ -371,7 +462,7 @@
       ? `<section class="daily-section practice-box"><h3>Daily practice</h3><p>${item.practiceScenarioEn || item.practiceScenario}</p><textarea id="practice-${item.id}" rows="2" placeholder="Write your sentence here"></textarea><button class="practice-answer-btn" type="button" onclick="showPracticeAnswer('${item.id}')">Show answer</button><div class="practice-answer" id="answer-${item.id}" hidden><strong class="zh-font">${item.practiceAnswer || ""}</strong><br><span class="py-text">${item.practiceAnswerPy || ""}</span><br><span>${item.practiceAnswerEn || ""}</span></div></section>`
       : "";
 
-    const footerHtml = isHero
+    const footerHtml = isHero && !locked
       ? `
         <div class="card-footer-action">
           <span class="footer-hint">Read all 3 lines out loud once.</span>
@@ -399,7 +490,13 @@
         <div class="pattern-difficulty"><strong>Difficulty:</strong> <span>${difficultyStars}</span></div>
         <div class="pattern-pinyin"><strong>Pinyin:</strong> ${item.patternPy}</div>
         <div class="pattern-en"><strong>English:</strong> ${item.patternEn}</div>
-        ${usageHtml}
+        ${locked
+          ? `<div class="notice">This day is part of the paid library. The full lesson has usage notes, three examples, swap-in words, the mistake to avoid, the practice prompt and local examples.</div>
+             <div class="btn-row">
+               <a class="btn-primary" href="./library.html#unlock">Get lifetime access · US$39.99</a>
+               <a class="btn-ghost" href="./today.html">See a free lesson</a>
+             </div>`
+          : `${usageHtml}
         ${replacementsHtml}
         <div class="examples">
           <div class="examples-heading">${item.examplesHeading || "Examples"}</div>
@@ -409,7 +506,7 @@
         ${localHtml}
         ${mistakeHtml(item, "Avoid this mistake")}
         ${practiceHtml}
-        ${footerHtml}
+        ${footerHtml}`}
       </article>
     `;
   }
@@ -492,17 +589,18 @@
   }
 
   function dayRowsHtml(days) {
-    const unlocked = isFullUnlocked();
     return days.map((entry) => {
       const pattern = patternForDay(entry.day);
       const title = pattern ? pattern.patternZh : entry.title;
       const titlePy = pattern ? pattern.patternPy : "";
       const scene = sceneLabel(entry);
       let status = `<span class="day-status">Coming soon</span>`;
-      if (pattern) {
-        if (unlocked) status = `<span class="day-status free">Unlocked ✓</span>`;
-        else if (pattern.isFree) status = `<span class="day-status free">Free</span>`;
-        else status = `<span class="day-status locked">🔒 Paid</span>`;
+      if (pattern && isPatternReadable(pattern)) {
+        status = pattern.isFree
+          ? `<span class="day-status free">Free</span>`
+          : `<span class="day-status free">Unlocked ✓</span>`;
+      } else if (pattern) {
+        status = `<span class="day-status locked">🔒 Paid</span>`;
       }
       const learned = isDayLearned(entry.day) ? ` <span class="day-status free">✓</span>` : "";
       const favorite = isDayFavorite(entry.day) ? ` <span class="day-status saved">★</span>` : "";
@@ -714,7 +812,7 @@
   /* ---------- bootstrap ---------- */
   async function init() {
     migrateLearnedDates();
-    const unlockedByRedirect = checkRedirectUnlock();
+    safeSet(UNLOCK_KEY, "");
 
     try {
       const res = await fetch(`./patterns.json?v=${DATA_VERSION}`, { cache: "no-store" });
@@ -750,6 +848,9 @@
       HL.scenarios = [];
     }
 
+    /* 本机存过兑换码就自动解密付费正文 */
+    await restoreLicense();
+
     markActiveNav();
     bindInstall();
     bindQuiz(document);
@@ -757,10 +858,6 @@
     updateStreakUI();
 
     document.dispatchEvent(new CustomEvent("hanlingo:ready"));
-
-    if (unlockedByRedirect) {
-      window.alert("Full archive unlocked!\n\nSingle-user license for personal study.");
-    }
   }
 
   /* ---------- public globals for inline handlers ---------- */
@@ -780,7 +877,10 @@
   HL.getCurrentStreak = getCurrentStreak;
   HL.updateStreakUI = updateStreakUI;
   HL.isFullUnlocked = isFullUnlocked;
-  HL.setFullUnlocked = setFullUnlocked;
+  HL.track = track;
+  HL.isPatternReadable = isPatternReadable;
+  HL.unlockWithCode = unlockWithCode;
+  HL.FREE_DAYS = FREE_DAYS;
   HL.stageFor = stageFor;
   HL.dayLabel = dayLabel;
   HL.patternsInStage = patternsInStage;
@@ -856,19 +956,6 @@
       window.setTimeout(() => { button.textContent = original; }, 1800);
     } catch (error) {
       window.alert("Copy is unavailable in this browser. Please select and copy the pattern manually.");
-    }
-  };
-
-  window.promptUnlockCode = function () {
-    const input = window.prompt("Enter your unlock code from the confirmation page:");
-    if (!input) return;
-    const cleaned = input.trim().toUpperCase();
-    if (VALID_CODES.includes(cleaned)) {
-      setFullUnlocked();
-      window.alert("Full archive unlocked!\n\nSingle-user license for personal study.");
-      window.location.reload();
-    } else {
-      window.alert("Invalid code. Please check your payment confirmation.");
     }
   };
 
