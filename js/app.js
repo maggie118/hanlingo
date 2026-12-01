@@ -344,7 +344,7 @@
           </div>
           <div class="audio-actions">
             <button class="speak-btn" type="button" onclick="speakText('${escapeAttr(zhText)}')">▶ Listen</button>
-            <button class="speak-btn slow" type="button" onclick="speakText('${escapeAttr(zhText)}', 0.68)" title="Play slowly" aria-label="Play slowly">🐢</button>
+            <button class="speak-btn slow" type="button" onclick="speakText('${escapeAttr(zhText)}', 0.45)" title="Play slowly" aria-label="Play slowly">🐢</button>
           </div>
         </div>
       `;
@@ -394,7 +394,7 @@
             <span class="card-tag">${dayTag}</span>
             <span class="card-topic">${topicLabel}</span>
           </div>
-          ${isHero ? "" : `<button class="pinyin-btn" type="button" onclick="toggleCardPinyin('${item.id}', this)">Example Pinyin: OFF</button>`}
+          <button class="pinyin-btn" type="button" onclick="toggleCardPinyin('${item.id}', this)">Pinyin: OFF</button>
         </div>
         <div class="pattern-main zh-font">${formatPatternSlots(patternText)}</div>
         <div class="pattern-difficulty"><strong>Difficulty:</strong> <span>${difficultyStars}</span></div>
@@ -844,7 +844,7 @@
     if (!card) return;
     const isNowOn = card.classList.toggle("show-pinyin");
     button.classList.toggle("on", isNowOn);
-    button.textContent = isNowOn ? "Example Pinyin: ON" : "Example Pinyin: OFF";
+    button.textContent = isNowOn ? "Pinyin: ON" : "Pinyin: OFF";
   };
 
   window.showPracticeAnswer = function (id) {
