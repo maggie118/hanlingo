@@ -558,6 +558,33 @@
       gap: 14px;
     }
 
+    .unlock-banner { align-items: stretch; }
+    .unlock-copy { flex: 1 1 100%; }
+    .offer-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .offer-eyebrow { color: var(--text-main); font-size: .78rem; font-weight: 700; letter-spacing: .035em; }
+    .early-access-badge { border-radius: 999px; background: #dcfce7; color: #16723a; font-size: .7rem; font-weight: 600; padding: 4px 9px; white-space: nowrap; }
+    .unlock-copy h2 { font-size: clamp(1.35rem, 4vw, 1.7rem); margin: 0 0 8px; }
+    .unlock-copy .offer-lead { color: var(--text-main); font-size: .92rem; margin-bottom: 14px; }
+    .offer-pricing { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 3px; }
+    .offer-price { color: #16803c; font-size: 1.45rem; font-weight: 700; }
+    .offer-regular { color: var(--text-muted); font-size: .82rem; }
+    .offer-regular s { margin-right: 4px; }
+    .offer-deal { display: inline-block; margin-top: 5px; padding: 3px 8px; border-radius: 999px; color: #16723a; background: #dcfce7; font-size: .72rem; }
+    .unlock-copy hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+    .unlock-copy h3 { font-size: 1rem; margin: 0 0 10px; }
+    .offer-features { margin: 0 0 14px; padding-left: 22px; }
+    .offer-features li { margin: 4px 0; font-size: .9rem; }
+    .offer-founder { margin: 14px 0 0 22px; }
+    .offer-founder strong { display: block; margin-bottom: 5px; font-size: .9rem; }
+    .offer-founder p { margin: 0; color: var(--text-main); font-size: .86rem; }
+    .offer-deadline { color: var(--text-muted); font-size: .8rem !important; margin: 7px 0 0 !important; }
+    .unlock-action { align-items: center; flex-direction: column; flex-wrap: wrap; gap: 9px; width: 100%; }
+    .offer-cta-row { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
+    .offer-cta-row .btn-primary { flex: 1 1 auto; text-align: center; }
+    .unlock-code-link { border: 0; padding: 8px 0; color: var(--text-muted); background: transparent; font: inherit; font-size: .82rem; text-decoration: underline; cursor: pointer; white-space: nowrap; }
+    @media (max-width: 480px) { .offer-cta-row { flex-direction: column; gap: 4px; } .offer-cta-row .btn-primary { width: 100%; } }
+    .unlock-action button:disabled { opacity: .68; cursor: not-allowed; width: 100%; }
+    .offer-secure { color: var(--text-muted); font-size: .74rem; text-align: center; }
     .price-text {
       font-size: 1.45rem;
       font-weight: 700;
@@ -614,28 +641,41 @@
       <div id="lockedGrid" class="archive-grid"></div>
       <div class="unlock-banner">
         <div class="unlock-copy">
-          <h3>Unlock the Complete 81-Pattern Library</h3>
-          <p>All 81 daily patterns organized by real situations, with audio & mistake alerts. One-time payment. New content will be added regularly at no extra cost.</p>
+          <div class="offer-topline">
+            <span class="offer-eyebrow">HANLINGO · LIFETIME ACCESS</span>
+            <span class="early-access-badge">Early Access</span>
+          </div>
+          <h2>Learn Chinese. One Pattern at a Time.</h2>
+          <p class="offer-lead">Get lifetime access to all 81 practical Chinese sentence patterns.</p>
+          <div class="offer-pricing">
+            <span class="offer-price">$39.99</span>
+            <span class="offer-regular">Regular price: <s>$59.99</s> USD</span>
+          </div>
+          <span class="offer-deal">Save $20</span>
+          <hr>
+          <h3>Your Lifetime Access Includes</h3>
+          <ul class="offer-features">
+            <li>All 81 Chinese sentence patterns</li>
+            <li>Everyday and workplace Chinese</li>
+            <li>Chinese, Pinyin and English explanations</li>
+            <li>Audio pronunciation</li>
+            <li>Unlimited learning and review</li>
+            <li>Future content updates included, if applicable</li>
+          </ul>
+          <div class="offer-founder">
+            <strong>Founding Member Offer</strong>
+            <p>Be among the first learners to experience HanLingo. Unlock all 81 practical Chinese sentence patterns with lifetime access for a one-time payment.</p>
+            <p class="offer-deadline"><strong>Introductory pricing. Regular price $59.99 from June 1, 2027.</strong></p>
+          </div>
         </div>
         <div class="unlock-action">
-          <span class="price-text">$19</span>
-          <a
-            id="unlockPayBtn"
-            class="btn-primary"
-            href="https://buy.stripe.com/4gM8wR5Yy7Xb3Bi4cEb7y0d"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Unlock All →
-          </a>
-          <button
-            id="openCodeBtn"
-            class="script-toggle"
-            type="button"
-            onclick="promptUnlockCode()"
-          >
-            Enter Code
-          </button>
+          <div class="offer-cta-row">
+            <a id="unlockPayBtn" class="btn-primary" href="https://buy.stripe.com/fZu8wRev4cdr5Jq10sb7y0e" target="_blank" rel="noopener noreferrer">
+              Get Lifetime Access
+            </a>
+            <button class="unlock-code-link" type="button" onclick="promptUnlockCode()">Have an unlock code?</button>
+          </div>
+          <span class="offer-secure">One-time payment · No recurring subscription</span>
         </div>
       </div>
     </section>
@@ -674,11 +714,21 @@
     const STORAGE_KEY = "hanlingo_learned_today_v1"; // legacy flag, migrated once
     const LEARNED_DATES_KEY = "hanlingo_learned_dates_v1";
     const LEARNED_MIGRATION_KEY = "hanlingo_learned_dates_migrated_v1";
-    const UNLOCK_KEY = "hanlingo_full_unlocked_v1";
+    const UNLOCK_KEY = "hanlingo_full_unlocked";
+    const LEGACY_UNLOCK_KEY = "hanlingo_full_unlocked_v1";
     const VALID_CODES = ["HANLINGO19"];
 
+    function setFullUnlocked() {
+      localStorage.setItem(UNLOCK_KEY, "true");
+    }
+
     function isFullUnlocked() {
-      return localStorage.getItem(UNLOCK_KEY) === "true";
+      if (localStorage.getItem(UNLOCK_KEY) === "true") return true;
+      if (localStorage.getItem(LEGACY_UNLOCK_KEY) === "true") {
+        setFullUnlocked();
+        return true;
+      }
+      return false;
     }
 
     function showUnlockNotice() {
@@ -688,7 +738,7 @@
     function checkRedirectUnlock() {
       const params = new URLSearchParams(window.location.search);
       if (params.get("unlocked") === "1") {
-        localStorage.setItem(UNLOCK_KEY, "true");
+        setFullUnlocked();
         window.history.replaceState({}, document.title, window.location.pathname);
         return true;
       }
@@ -700,7 +750,7 @@
       if (!input) return;
       const cleaned = input.trim().toUpperCase();
       if (VALID_CODES.includes(cleaned)) {
-        localStorage.setItem(UNLOCK_KEY, "true");
+        setFullUnlocked();
         renderAll();
         showUnlockNotice();
       } else {
@@ -896,8 +946,8 @@
     }
 
     async function init() {
-      migrateLearnedDates();
       const unlockedByRedirect = checkRedirectUnlock();
+      migrateLearnedDates();
       try {
         const res = await fetch("./patterns.json", { cache: "no-store" });
         if (!res.ok) throw new Error("Failed to load patterns.json");
