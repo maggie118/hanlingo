@@ -5,5 +5,8 @@ Allow: /
 Disallow: /review-block.html
 # Interactive lesson view; the static days/ pages are the indexable copies
 Disallow: /day.html
+# Encrypted paid content and key entries: no reason to be crawled or indexed
+Disallow: /paid-details.enc.json
+Disallow: /paid-keys.json
 
 Sitemap: https://hanlingo.app/sitemap.xml
