@@ -322,7 +322,7 @@
       font-size: 0.9rem;
       color: var(--accent);
       margin-bottom: 4px;
-      display: none;
+      display: block;
     }
 
     .pattern-en {
@@ -369,7 +369,6 @@
       margin-top: 2px;
     }
 
-    .show-pinyin .pattern-pinyin,
     .show-pinyin .example-py {
       display: block;
     }
@@ -558,6 +557,10 @@
       gap: 14px;
     }
 
+    .free-archive-bridge { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding: 16px 0 0; border-top: 1px solid var(--border); }
+    .free-archive-bridge p { margin: 0; color: var(--text-muted); font-size: .88rem; }
+    .free-archive-bridge a { color: var(--text-main); font-size: .84rem; font-weight: 600; white-space: nowrap; }
+    @media (max-width: 540px) { .free-archive-bridge { align-items: flex-start; flex-direction: column; gap: 6px; } }
     .unlock-banner { align-items: stretch; }
     .unlock-copy { flex: 1 1 100%; }
     .offer-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -620,7 +623,7 @@
     <section class="today-section">
       <div class="tagline-row">
         <h1>Learn One Chinese Sentence Pattern a Day</h1>
-        <span class="tagline-sub">1 minute · Real speech · Zero fluff</span>
+        <span class="tagline-sub">No sign-up required · 1 minute · Real speech</span>
       </div>
       <div id="todayCardWrap"></div>
     </section>
@@ -628,9 +631,13 @@
     <section class="free-section">
       <div class="section-head">
         <h2 class="section-title">Free Starter Patterns</h2>
-        <span class="section-note">6 free patterns · everyday &amp; workplace</span>
+        <span class="section-note">6 free patterns · each with pinyin &amp; 3 real-life examples</span>
       </div>
       <div id="freeList" class="card-list"></div>
+      <div class="free-archive-bridge" id="freeArchiveBridge">
+        <p>Finished the 6 free patterns? Explore 75 more practical patterns for everyday life, work, dining and conversation.</p>
+        <a href="#archiveOffer">See the full archive ↓</a>
+      </div>
     </section>
 
     <section id="archive" class="archive-section">
@@ -639,7 +646,7 @@
         <span class="section-note">Starter · Workplace · Dining · Spoken</span>
       </div>
       <div id="lockedGrid" class="archive-grid"></div>
-      <div class="unlock-banner">
+      <div class="unlock-banner" id="archiveOffer">
         <div class="unlock-copy">
           <div class="offer-topline">
             <span class="offer-eyebrow">HANLINGO · LIFETIME ACCESS</span>
@@ -660,7 +667,7 @@
             <li>Chinese, Pinyin and English explanations</li>
             <li>Audio pronunciation</li>
             <li>Unlimited learning and review</li>
-            <li>Future content updates included, if applicable</li>
+            <li>Future content updates included at no extra cost</li>
           </ul>
           <div class="offer-founder">
             <strong>Founding Member Offer</strong>
@@ -671,7 +678,7 @@
         <div class="unlock-action">
           <div class="offer-cta-row">
             <a id="unlockPayBtn" class="btn-primary" href="https://buy.stripe.com/fZu8wRev4cdr5Jq10sb7y0e" target="_blank" rel="noopener noreferrer">
-              Get Lifetime Access
+              Unlock All 81 Patterns · $39.99
             </a>
             <button class="unlock-code-link" type="button" onclick="promptUnlockCode()">Have an unlock code?</button>
           </div>
@@ -818,7 +825,7 @@
         <article class="pattern-card ${isHero ? "hero-card" : ""}" id="card-${item.id}">
           <div class="card-meta">
             ${badgeHtml}
-            <button class="pinyin-btn" type="button" onclick="toggleCardPinyin('${item.id}', this)">Pinyin: OFF</button>
+            <button class="pinyin-btn" type="button" onclick="toggleCardPinyin('${item.id}', this)">Example Pinyin: OFF</button>
           </div>
           <div class="pattern-main zh-font">${formatPatternSlots(patternText)}</div>
           <div class="pattern-pinyin">${item.patternPy}</div>
@@ -897,7 +904,7 @@
       const card = document.getElementById(`card-${id}`);
       const isNowOn = card.classList.toggle("show-pinyin");
       btn.classList.toggle("on", isNowOn);
-      btn.textContent = isNowOn ? "Pinyin: ON" : "Pinyin: OFF";
+      btn.textContent = isNowOn ? "Example Pinyin: ON" : "Example Pinyin: OFF";
     };
 
     function renderAll() {
@@ -924,6 +931,7 @@
 
       const lockedGrid = document.getElementById("lockedGrid");
       const unlockBanner = document.querySelector(".unlock-banner");
+      document.getElementById("freeArchiveBridge").hidden = isUnlocked;
       lockedGrid.classList.toggle("unlocked", isUnlocked);
       unlockBanner.hidden = isUnlocked;
       lockedGrid.innerHTML = isUnlocked
