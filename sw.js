@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "hanlingo-patterns-v73";
+const CACHE_NAME = "hanlingo-patterns-v76";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -66,8 +66,9 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  /* 数据文件走网络优先，避免旧缓存里的 courseDay 缺失导致整站显示 Coming soon */
-  if (url.pathname.endsWith(".json")) {
+  /* 数据文件与样式表走网络优先：改了 JSON / CSS 立刻生效，断网时回退缓存。
+     旧版 CSS 走缓存优先，导致改样式后老访客第一次打开是旧样式。 */
+  if (url.pathname.endsWith(".json") || url.pathname.endsWith(".css")) {
     event.respondWith((async () => {
       try {
         const response = await fetch(request, { cache: "no-store" });
