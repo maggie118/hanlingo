@@ -9,10 +9,13 @@
   const UNLOCK_KEY = "hanlingo_full_unlocked";
   const REGION_KEY = "hanlingo_region_v1";
   const BLOCKS_KEY = "hanlingo_review_blocks_v1";
+  const FAVORITES_KEY = "hanlingo_favorite_days_v1";
   const REGIONS = { sg: "新加坡", us: "欧美" };
   const REGION_LABELS = { "新加坡": "Singapore", "欧美": "US / Europe" };
   const LEGACY_UNLOCK_KEY = "hanlingo_full_unlocked_v1";
   const VALID_CODES = ["HANLINGO19"];
+  /* 数据地址带版本号：旧版 Service Worker 用 cache-first 缓存 JSON，换地址可强制拿到新数据 */
+  const DATA_VERSION = "57";
 
   const SCENE_TAG_EN = {
     "点餐、购物": "Ordering & shopping",
@@ -69,9 +72,9 @@
     return sceneTagEn(entry && (entry.sceneTag || entry.scene || ""));
   }
 
+  /* 场景标签统一取 100 天课程表（course-plan.json）里的 scene 字段 */
   function topicLabelFor(item) {
-    const zh = String(item.tag || "").split(" · ").pop().trim();
-    return SCENE_TAG_EN[zh] || zh;
+    return sceneLabel(item);
   }
 
   function sceneTagEn(tag) {
@@ -117,21 +120,11 @@
     }
   ];
 
-  const CATEGORY_LABELS = {
-    starter: { zh: "起步", en: "Starter", note: "第一次开口就能用的框架" },
-    social: { zh: "社交", en: "Social", note: "寒暄、认识人、约见面" },
-    requests: { zh: "请求", en: "Requests", note: "请人帮忙、提要求" },
-    everyday: { zh: "日常", en: "Everyday", note: "生活琐事、时间、比较" },
-    workplace: { zh: "职场", en: "Workplace", note: "会议、邮件、同事沟通" },
-    spoken: { zh: "口语", en: "Spoken", note: "地道口语、语气、转折" }
-  };
-
   const HL = {
     patterns: [],
     coursePlan: [],
     useTraditional: false,
     STAGES,
-    CATEGORY_LABELS,
     topicLabelFor,
     sceneTagEn,
     sceneLabel,
@@ -214,6 +207,36 @@
     return days.has(target);
   }
 
+  /* ---------- favourites ---------- */
+  function getFavoriteDays() {
+    try {
+      const days = JSON.parse(safeGet(FAVORITES_KEY) || "[]");
+      return new Set((Array.isArray(days) ? days : []).map(Number).filter((day) => day >= 1 && day <= 100));
+    } catch (error) {
+      return new Set();
+    }
+  }
+
+  function isDayFavorite(day) {
+    return getFavoriteDays().has(Number(day));
+  }
+
+  function toggleFavoriteDay(day) {
+    const days = getFavoriteDays();
+    const target = Number(day);
+    if (days.has(target)) days.delete(target);
+    else days.add(target);
+    safeSet(FAVORITES_KEY, JSON.stringify([...days].sort((a, b) => a - b)));
+    document.dispatchEvent(new CustomEvent("hanlingo:progresschange"));
+    return days.has(target);
+  }
+
+  /* 导出范围：已学过的 + 已收藏的，不含未学也未收藏的天 */
+  function exportDays() {
+    const days = new Set([...getLearnedDays(), ...getFavoriteDays()]);
+    return [...days].sort((a, b) => a - b);
+  }
+
   function getCurrentStreak(dates) {
     const today = new Date();
     today.setHours(12, 0, 0, 0);
@@ -254,10 +277,8 @@
   function stageFor(pattern) {
     const byLabel = STAGES.find((stage) => stage.zh === pattern.courseStage);
     if (byLabel) return byLabel;
-    const difficulty = Math.max(1, Math.min(5, Number(pattern.difficulty) || 1));
-    if (difficulty <= 2) return STAGES[0];
-    if (difficulty === 3) return STAGES[1];
-    return STAGES[2];
+    const day = Number(pattern.courseDay);
+    return STAGES.find((stage) => day >= stage.from && day <= stage.to) || STAGES[0];
   }
 
   function dayLabel(pattern) {
@@ -329,17 +350,14 @@
       `;
     }).join("");
 
-    const patternIndex = HL.patterns.findIndex((pattern) => pattern.id === item.id);
-    const patternNumber = item.courseDay ? `Day ${item.courseDay}` : `Pattern ${String(patternIndex + 1).padStart(2, "0")}`;
-    const categoryLabel = (CATEGORY_LABELS[item.category] || { en: item.category || "PATTERN" }).en.toUpperCase();
     const topicLabel = topicLabelFor(item);
-    const isUnlockedCard = String(item.tag || "").indexOf("Unlocked ✓ · ") === 0;
 
     const difficulty = Math.max(1, Math.min(5, Number(item.difficulty) || 1));
     const difficultyStars = "★".repeat(difficulty) + "☆".repeat(5 - difficulty);
     const stage = stageFor(item);
+    const dayTag = item.courseDay ? `Day ${item.courseDay} · ${stage.en}` : stage.en;
 
-    const usageHtml = `<div class="pattern-usage"><p><strong>Usage:</strong> ${item.usageEn || "Use the examples below to practice this pattern."}</p></div>`;
+    const usageHtml = `<div class="pattern-usage"><p><strong>Usage:</strong> ${item.usageEn || "Use the examples below to practise today's sentence."}</p></div>`;
 
     const replacementsHtml = (item.replaceWords || []).length
       ? `<section class="daily-section"><h3>Swap-in words</h3><div class="word-chips">${item.replaceWords.map((word) => `<span class="word-chip"><strong class="zh-font">${word.zh}</strong><small>${word.py} · ${word.en}</small></span>`).join("")}</div></section>`
@@ -359,7 +377,7 @@
         <div class="card-footer-action">
           <span class="footer-hint">Read all 3 lines out loud once.</span>
           <div class="btn-row">
-            <button class="share-today-btn" type="button" onclick="shareTodayPattern('${item.id}', this)">Copy this pattern</button>
+            <button class="share-today-btn" type="button" onclick="shareTodayPattern('${item.id}', this)">Copy this day</button>
             <button id="markLearnedBtn" class="check-btn ${isLearned ? "done" : ""}" type="button" onclick="toggleLearned()">
               ${isLearned ? `✓ Learned · Day ${item.courseDay || ""}` : "Mark as learned"}
             </button>
@@ -373,14 +391,13 @@
         <div class="card-meta">
           <div class="card-labels">
             ${isHero && opts.label ? `<span class="date-pill">${opts.label}</span>` : ""}
-            <span class="card-tag">${patternNumber} · ${categoryLabel}</span>
+            <span class="card-tag">${dayTag}</span>
             <span class="card-topic">${topicLabel}</span>
-            ${isUnlockedCard ? `<span class="unlocked-status">Unlocked ✓</span>` : ""}
           </div>
           ${isHero ? "" : `<button class="pinyin-btn" type="button" onclick="toggleCardPinyin('${item.id}', this)">Example Pinyin: OFF</button>`}
         </div>
         <div class="pattern-main zh-font">${formatPatternSlots(patternText)}</div>
-        <div class="pattern-difficulty"><strong>Difficulty:</strong> <span>${difficultyStars}</span> · ${stage.en} · ${dayLabel(item)}</div>
+        <div class="pattern-difficulty"><strong>Difficulty:</strong> <span>${difficultyStars}</span></div>
         <div class="pattern-pinyin"><strong>Pinyin:</strong> ${item.patternPy}</div>
         <div class="pattern-en"><strong>English:</strong> ${item.patternEn}</div>
         ${usageHtml}
@@ -388,13 +405,10 @@
         <div class="examples">
           <div class="examples-heading">${item.examplesHeading || "Examples"}</div>
           ${examplesHtml}
-          <div class="examples-note">${item.examplesNote || "One pattern. Three useful sentences."}</div>
+          <div class="examples-note">${item.examplesNote || "One sentence frame. Three useful sentences."}</div>
         </div>
         ${localHtml}
-        <div class="mistake-box">
-          <span class="mistake-label">Avoid this mistake:</span>${item.mistakeAlert}
-          ${item.mistakeWrongPy || item.mistakeRightPy ? `<p class="mistake-py">${item.mistakeWrongPy ? `✗ ${item.mistakeWrongPy}` : ""}${item.mistakeWrongPy && item.mistakeRightPy ? " · " : ""}${item.mistakeRightPy ? `✓ ${item.mistakeRightPy}` : ""}</p>` : ""}
-        </div>
+        ${mistakeHtml(item, "Avoid this mistake")}
         ${practiceHtml}
         ${footerHtml}
       </article>
@@ -431,10 +445,6 @@
   }
 
   /* ---------- day / pattern link ---------- */
-  function normalizeTitle(text) {
-    return String(text || "").replace(/\s+/g, "").replace(/[，,。.？?！!、/·]/g, "");
-  }
-
   function patternByDay() {
     if (HL._patternByDay) return HL._patternByDay;
     const map = new Map();
@@ -442,18 +452,44 @@
       const day = Number(pattern.courseDay);
       if (day >= 1 && day <= 100 && !map.has(day)) map.set(day, pattern);
     });
-    HL.coursePlan.forEach((entry) => {
-      if (map.has(entry.day)) return;
-      const target = normalizeTitle(entry.title);
-      const hit = HL.patterns.find((pattern) => normalizeTitle(pattern.patternZh) === target);
-      if (hit) map.set(entry.day, hit);
-    });
     HL._patternByDay = map;
     return map;
   }
 
   function patternForDay(day) {
     return patternByDay().get(Number(day)) || null;
+  }
+
+  /* 把 "❌ 错句。✅ 对句。说明…" 拆成 错句 / 对句 / 说明 三段 */
+  function mistakeParts(text) {
+    const source = String(text || "").trim();
+    if (!source) return { wrong: "", right: "", note: "" };
+    const wrongMatch = source.match(/❌\s*([^❌✅]*?[。！？.!?])/);
+    const rightMatch = source.match(/✅\s*([^❌✅]*?[。！？.!?])/);
+    let note = source;
+    if (rightMatch) note = source.slice(source.indexOf(rightMatch[0]) + rightMatch[0].length);
+    else if (wrongMatch) note = source.slice(source.indexOf(wrongMatch[0]) + wrongMatch[0].length);
+    return {
+      wrong: wrongMatch ? wrongMatch[1].trim() : "",
+      right: rightMatch ? rightMatch[1].trim() : "",
+      note: note.replace(/^[\s，,。]+/, "").trim()
+    };
+  }
+
+  function mistakeHtml(item, label) {
+    const parts = mistakeParts(item.mistakeAlert);
+    const heading = `<span class="mistake-label">${label || "Avoid this mistake"}</span>`;
+    if (!parts.wrong && !parts.right) {
+      return `<div class="mistake-box">${heading}${item.mistakeAlert || ""}</div>`;
+    }
+    return `
+      <div class="mistake-box">
+        ${heading}
+        ${parts.wrong ? `<p class="mistake-line wrong"><span class="mistake-mark">❌</span><span class="zh-font">${parts.wrong}</span>${item.mistakeWrongPy ? `<small>${item.mistakeWrongPy}</small>` : ""}</p>` : ""}
+        ${parts.right ? `<p class="mistake-line right"><span class="mistake-mark">✅</span><span class="zh-font">${parts.right}</span>${item.mistakeRightPy ? `<small>${item.mistakeRightPy}</small>` : ""}</p>` : ""}
+        ${parts.note ? `<p class="mistake-note">${parts.note}</p>` : ""}
+      </div>
+    `;
   }
 
   function dayRowsHtml(days) {
@@ -470,12 +506,13 @@
         else status = `<span class="day-status locked">🔒 Paid</span>`;
       }
       const learned = isDayLearned(entry.day) ? ` <span class="day-status free">✓</span>` : "";
+      const favorite = isDayFavorite(entry.day) ? ` <span class="day-status saved">★</span>` : "";
       return `
         <a class="day-row" href="./day.html?day=${entry.day}">
           <span class="day-num">Day ${entry.day}</span>
           <span class="day-title zh-font">${title}${titlePy ? `<small class="day-py">${titlePy}</small>` : ""}</span>
           <span class="day-scene">${scene}</span>
-          <span class="day-status-wrap">${learned}${status}</span>
+          <span class="day-status-wrap">${favorite}${learned}${status}</span>
         </a>
       `;
     }).join("");
@@ -673,9 +710,16 @@
   }
 
   function registerServiceWorker() {
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-      navigator.serviceWorker.register("./sw.js").catch((error) => console.error("Service worker registration failed:", error));
-    }
+    if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || location.hostname === "localhost")) return;
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloading = false;
+    /* 新版本 Service Worker 接管后自动刷新一次，避免旧缓存的页面一直停在旧内容 */
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || reloading) return;
+      reloading = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.register("./sw.js").catch((error) => console.error("Service worker registration failed:", error));
   }
 
   /* ---------- bootstrap ---------- */
@@ -684,7 +728,7 @@
     const unlockedByRedirect = checkRedirectUnlock();
 
     try {
-      const res = await fetch("./patterns.json", { cache: "no-store" });
+      const res = await fetch(`./patterns.json?v=${DATA_VERSION}`, { cache: "no-store" });
       if (!res.ok) throw new Error("Failed to load patterns.json");
       const data = await res.json();
       HL.patterns = Array.isArray(data) ? data : [];
@@ -693,14 +737,25 @@
     }
 
     try {
-      const res = await fetch("./course-plan.json", { cache: "no-store" });
+      const res = await fetch(`./course-plan.json?v=${DATA_VERSION}`, { cache: "no-store" });
       if (res.ok) HL.coursePlan = await res.json();
     } catch (error) {
       HL.coursePlan = [];
     }
 
+    /* 100 天课程表是唯一来源：把当天的阶段、场景、标题合并进句型对象 */
+    const planByDay = new Map(HL.coursePlan.map((entry) => [Number(entry.day), entry]));
+    HL.patterns.forEach((pattern) => {
+      const entry = planByDay.get(Number(pattern.courseDay));
+      if (!entry) return;
+      pattern.scene = entry.scene;
+      pattern.sceneTag = entry.sceneTag;
+      pattern.courseStage = pattern.courseStage || entry.stage;
+      pattern.courseTitle = entry.title;
+    });
+
     try {
-      const res = await fetch("./scenarios.json", { cache: "no-store" });
+      const res = await fetch(`./scenarios.json?v=${DATA_VERSION}`, { cache: "no-store" });
       if (res.ok) HL.scenarios = await res.json();
     } catch (error) {
       HL.scenarios = [];
@@ -735,6 +790,10 @@
   HL.getLearnedDays = getLearnedDays;
   HL.isDayLearned = isDayLearned;
   HL.toggleLearnedDay = toggleLearnedDay;
+  HL.getFavoriteDays = getFavoriteDays;
+  HL.isDayFavorite = isDayFavorite;
+  HL.toggleFavoriteDay = toggleFavoriteDay;
+  HL.exportDays = exportDays;
   HL.getCurrentStreak = getCurrentStreak;
   HL.updateStreakUI = updateStreakUI;
   HL.isFullUnlocked = isFullUnlocked;
@@ -744,6 +803,8 @@
   HL.patternsInStage = patternsInStage;
   HL.patternForDay = patternForDay;
   HL.dayRowsHtml = dayRowsHtml;
+  HL.mistakeParts = mistakeParts;
+  HL.mistakeHtml = mistakeHtml;
   HL.scenarios = [];
   HL.todayPattern = todayPattern;
   HL.todayPlanEntry = todayPlanEntry;
