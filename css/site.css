@@ -147,20 +147,6 @@ a { color: inherit; }
 
 .streak-badge.active { background: var(--accent-soft); color: var(--accent); }
 
-.script-toggle {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  color: var(--text-main);
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.script-toggle:hover { border-color: var(--text-main); }
-
 @media (max-width: 720px) {
   .site-header-inner { height: auto; padding: 10px 16px; flex-wrap: wrap; gap: 8px; }
   .nav-links { order: 3; width: 100%; gap: 0; }
@@ -287,6 +273,7 @@ a { color: inherit; }
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 12px;
 }
@@ -397,11 +384,14 @@ a { color: inherit; }
 }
 
 .example-zh { font-size: 1.06rem; font-weight: 600; color: var(--text-main); }
-.example-py { font-size: 0.84rem; color: var(--accent); margin-top: 2px; display: none; }
+.example-py { font-size: 0.84rem; color: var(--accent); margin-top: 2px; }
 .example-en { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
 
-.hero-card .example-py { display: block; }
-.show-pinyin .example-py { display: block; }
+/* Pinyin 开关：默认显示全部拼音，卡片加上 .pinyin-off 后隐藏所有拼音行 */
+.pinyin-off .pattern-pinyin,
+.pinyin-off .example-py,
+.pinyin-off .mistake-line small,
+.pinyin-off .py-text { display: none; }
 
 .audio-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
