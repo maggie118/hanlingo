@@ -19,12 +19,36 @@
   <meta property="og:image" content="https://hanlingo.app/hanlingo-og-image.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "HanLingo: 100 Mandarin Sentence Patterns",
+      "description": "A 100-day course of swappable Mandarin sentence patterns for everyday life in Singapore, the US and Europe, with pinyin, English, three examples per lesson and a 10-day review.",
+      "url": "https://hanlingo.app/library.html",
+      "inLanguage": "en",
+      "teaches": "Mandarin Chinese sentence patterns",
+      "provider": { "@type": "Organization", "name": "HanLingo", "url": "https://hanlingo.app/" },
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT5M"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "39.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://hanlingo.app/library.html#unlock"
+      }
+    }
+  </script>
 </head>
 <body>
   <header class="site-header">
     <div class="site-header-inner">
       <div class="brand-group">
-        <a href="./index.html" class="brand">
+        <a href="/" class="brand" aria-label="HanLingo home">
           <img src="logo.svg" alt="" class="brand-logo" />
           <span>HanLingo</span>
         </a>
@@ -35,6 +59,7 @@
         <a class="nav-link" href="./today.html">Today's Pattern</a>
         <a class="nav-link" href="./library.html">Pattern Library</a>
         <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
         <a class="nav-link" href="./subscribe.html">Subscribe</a>
@@ -114,6 +139,7 @@
       <a href="./today.html">Today's Pattern</a>
       <a href="./library.html">Pattern Library</a>
       <a href="./scenarios.html">Scenarios</a>
+      <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Subscribe</a>
@@ -143,6 +169,7 @@
               <h2 class="section-title">${stage.en} <span class="section-note">Day ${stage.from}–${stage.to}</span></h2>
               <span class="section-note">${days.length} days · ${ready} with full lessons</span>
             </div>
+            <p class="stage-intro">${stage.goalEn}</p>
             <div class="day-table">${HL.dayRowsHtml(days)}</div>
           </section>
         `;

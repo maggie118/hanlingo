@@ -1,0 +1,702 @@
+[
+  {
+    "day": 1,
+    "stage": "入门档",
+    "title": "我要 + 一个 + 名词",
+    "scene": "点餐、买东西",
+    "sceneTag": "点餐、购物"
+  },
+  {
+    "day": 2,
+    "stage": "入门档",
+    "title": "请给我 + 名词",
+    "scene": "要水、要菜单、要纸巾",
+    "sceneTag": "要东西"
+  },
+  {
+    "day": 3,
+    "stage": "入门档",
+    "title": "这个，不要 + 名词/形容词",
+    "scene": "忌口、挑款式",
+    "sceneTag": "忌口"
+  },
+  {
+    "day": 4,
+    "stage": "入门档",
+    "title": "…… 在哪儿？",
+    "scene": "问路、找东西",
+    "sceneTag": "问路"
+  },
+  {
+    "day": 5,
+    "stage": "入门档",
+    "title": "可以 + 动词 + 吗？",
+    "scene": "请求许可",
+    "sceneTag": "请求许可"
+  },
+  {
+    "day": 6,
+    "stage": "入门档",
+    "title": "有没有 + 形容词 + 的？",
+    "scene": "找款式、口味、尺寸",
+    "sceneTag": "找款式"
+  },
+  {
+    "day": 7,
+    "stage": "入门档",
+    "title": "多少钱？",
+    "scene": "问价",
+    "sceneTag": "问价"
+  },
+  {
+    "day": 8,
+    "stage": "入门档",
+    "title": "对不起，我听不懂。",
+    "scene": "求助",
+    "sceneTag": "求助"
+  },
+  {
+    "day": 9,
+    "stage": "入门档",
+    "title": "请说慢一点儿。",
+    "scene": "求助",
+    "sceneTag": "求助"
+  },
+  {
+    "day": 10,
+    "stage": "入门档",
+    "title": "请再说一遍。",
+    "scene": "求助",
+    "sceneTag": "求助"
+  },
+  {
+    "day": 11,
+    "stage": "入门档",
+    "title": "你叫什么名字？",
+    "scene": "寒暄",
+    "sceneTag": "寒暄"
+  },
+  {
+    "day": 12,
+    "stage": "入门档",
+    "title": "你从哪来？",
+    "scene": "寒暄",
+    "sceneTag": "寒暄"
+  },
+  {
+    "day": 13,
+    "stage": "入门档",
+    "title": "我学中文。",
+    "scene": "自我介绍",
+    "sceneTag": "自我介绍"
+  },
+  {
+    "day": 14,
+    "stage": "入门档",
+    "title": "很高兴认识你。",
+    "scene": "社交",
+    "sceneTag": "社交"
+  },
+  {
+    "day": 15,
+    "stage": "入门档",
+    "title": "谢谢 / 不客气",
+    "scene": "礼貌",
+    "sceneTag": "礼貌"
+  },
+  {
+    "day": 16,
+    "stage": "入门档",
+    "title": "对不起 / 没关系",
+    "scene": "礼貌",
+    "sceneTag": "礼貌"
+  },
+  {
+    "day": 17,
+    "stage": "入门档",
+    "title": "我要打车去 + 地点",
+    "scene": "交通",
+    "sceneTag": "交通"
+  },
+  {
+    "day": 18,
+    "stage": "入门档",
+    "title": "到 + 地点 + 多少钱？",
+    "scene": "交通",
+    "sceneTag": "交通"
+  },
+  {
+    "day": 19,
+    "stage": "入门档",
+    "title": "我到了，你在哪儿？",
+    "scene": "找司机",
+    "sceneTag": "找司机"
+  },
+  {
+    "day": 20,
+    "stage": "入门档",
+    "title": "可以刷卡吗？",
+    "scene": "付款",
+    "sceneTag": "付款"
+  },
+  {
+    "day": 21,
+    "stage": "入门档",
+    "title": "可以用现金吗？",
+    "scene": "付款",
+    "sceneTag": "付款"
+  },
+  {
+    "day": 22,
+    "stage": "入门档",
+    "title": "有没有便宜一点儿的？",
+    "scene": "购物",
+    "sceneTag": "购物"
+  },
+  {
+    "day": 23,
+    "stage": "入门档",
+    "title": "我想要 + 名词，但是 + 条件",
+    "scene": "提要求",
+    "sceneTag": "提要求"
+  },
+  {
+    "day": 24,
+    "stage": "入门档",
+    "title": "几点开门？",
+    "scene": "时间",
+    "sceneTag": "时间"
+  },
+  {
+    "day": 25,
+    "stage": "入门档",
+    "title": "几点关门？",
+    "scene": "时间",
+    "sceneTag": "时间"
+  },
+  {
+    "day": 26,
+    "stage": "入门档",
+    "title": "这个 + 怎么说？",
+    "scene": "学词",
+    "sceneTag": "学词"
+  },
+  {
+    "day": 27,
+    "stage": "入门档",
+    "title": "什么意思？",
+    "scene": "学词",
+    "sceneTag": "学词"
+  },
+  {
+    "day": 28,
+    "stage": "入门档",
+    "title": "请写下来。",
+    "scene": "求助",
+    "sceneTag": "求助"
+  },
+  {
+    "day": 29,
+    "stage": "入门档",
+    "title": "你会说英语吗？",
+    "scene": "求助",
+    "sceneTag": "求助"
+  },
+  {
+    "day": 30,
+    "stage": "入门档",
+    "title": "我中文不太好。",
+    "scene": "自嘲、求助",
+    "sceneTag": "求助"
+  },
+  {
+    "day": 31,
+    "stage": "日常档",
+    "title": "在吗？",
+    "scene": "线上聊天",
+    "sceneTag": "线上聊天"
+  },
+  {
+    "day": 32,
+    "stage": "日常档",
+    "title": "等一下 / 稍等",
+    "scene": "线上聊天",
+    "sceneTag": "线上聊天"
+  },
+  {
+    "day": 33,
+    "stage": "日常档",
+    "title": "发消息 / 语音 / 视频",
+    "scene": "线上聊天",
+    "sceneTag": "线上聊天"
+  },
+  {
+    "day": 34,
+    "stage": "日常档",
+    "title": "改天聊。",
+    "scene": "线上聊天",
+    "sceneTag": "线上聊天"
+  },
+  {
+    "day": 35,
+    "stage": "日常档",
+    "title": "我到了。",
+    "scene": "约见面",
+    "sceneTag": "约见面"
+  },
+  {
+    "day": 36,
+    "stage": "日常档",
+    "title": "你在哪儿？",
+    "scene": "约见面",
+    "sceneTag": "约见面"
+  },
+  {
+    "day": 37,
+    "stage": "日常档",
+    "title": "马上到。",
+    "scene": "约见面",
+    "sceneTag": "约见面"
+  },
+  {
+    "day": 38,
+    "stage": "日常档",
+    "title": "今天几点？",
+    "scene": "约时间",
+    "sceneTag": "约时间"
+  },
+  {
+    "day": 39,
+    "stage": "日常档",
+    "title": "星期几？",
+    "scene": "时间",
+    "sceneTag": "时间"
+  },
+  {
+    "day": 40,
+    "stage": "日常档",
+    "title": "有空吗？",
+    "scene": "约人",
+    "sceneTag": "约人"
+  },
+  {
+    "day": 41,
+    "stage": "日常档",
+    "title": "一起吃饭吧。",
+    "scene": "约人",
+    "sceneTag": "约人"
+  },
+  {
+    "day": 42,
+    "stage": "日常档",
+    "title": "我请客。",
+    "scene": "社交",
+    "sceneTag": "社交"
+  },
+  {
+    "day": 43,
+    "stage": "日常档",
+    "title": "AA 吧。",
+    "scene": "社交",
+    "sceneTag": "社交"
+  },
+  {
+    "day": 44,
+    "stage": "日常档",
+    "title": "好吃！",
+    "scene": "吃饭",
+    "sceneTag": "吃饭"
+  },
+  {
+    "day": 45,
+    "stage": "日常档",
+    "title": "太辣了。",
+    "scene": "吃饭",
+    "sceneTag": "吃饭"
+  },
+  {
+    "day": 46,
+    "stage": "日常档",
+    "title": "少糖 / 少冰",
+    "scene": "点饮料",
+    "sceneTag": "点饮料"
+  },
+  {
+    "day": 47,
+    "stage": "日常档",
+    "title": "打包。",
+    "scene": "点餐",
+    "sceneTag": "点餐"
+  },
+  {
+    "day": 48,
+    "stage": "日常档",
+    "title": "买单。",
+    "scene": "点餐",
+    "sceneTag": "点餐"
+  },
+  {
+    "day": 49,
+    "stage": "日常档",
+    "title": "我不舒服。",
+    "scene": "看病",
+    "sceneTag": "看病"
+  },
+  {
+    "day": 50,
+    "stage": "日常档",
+    "title": "头痛 / 发烧 / 咳嗽",
+    "scene": "看病",
+    "sceneTag": "看病"
+  },
+  {
+    "day": 51,
+    "stage": "日常档",
+    "title": "附近有药房吗？",
+    "scene": "看病",
+    "sceneTag": "看病"
+  },
+  {
+    "day": 52,
+    "stage": "日常档",
+    "title": "怎么预约？",
+    "scene": "看病",
+    "sceneTag": "看病"
+  },
+  {
+    "day": 53,
+    "stage": "日常档",
+    "title": "这个怎么走？",
+    "scene": "问路",
+    "sceneTag": "问路"
+  },
+  {
+    "day": 54,
+    "stage": "日常档",
+    "title": "远吗？",
+    "scene": "问路",
+    "sceneTag": "问路"
+  },
+  {
+    "day": 55,
+    "stage": "日常档",
+    "title": "坐 MRT 怎么走？",
+    "scene": "交通（新加坡）",
+    "sceneTag": "交通"
+  },
+  {
+    "day": 56,
+    "stage": "日常档",
+    "title": "巴士几号？",
+    "scene": "交通（新加坡）",
+    "sceneTag": "交通"
+  },
+  {
+    "day": 57,
+    "stage": "日常档",
+    "title": "可以退货吗？",
+    "scene": "购物",
+    "sceneTag": "购物"
+  },
+  {
+    "day": 58,
+    "stage": "日常档",
+    "title": "可以换吗？",
+    "scene": "购物",
+    "sceneTag": "购物"
+  },
+  {
+    "day": 59,
+    "stage": "日常档",
+    "title": "有没有大一号的？",
+    "scene": "购物",
+    "sceneTag": "购物"
+  },
+  {
+    "day": 60,
+    "stage": "日常档",
+    "title": "这个多少钱一斤？",
+    "scene": "购物",
+    "sceneTag": "购物"
+  },
+  {
+    "day": 61,
+    "stage": "日常档",
+    "title": "可以便宜点儿吗？",
+    "scene": "砍价（巴刹/市场）",
+    "sceneTag": "砍价"
+  },
+  {
+    "day": 62,
+    "stage": "日常档",
+    "title": "找零。",
+    "scene": "付款",
+    "sceneTag": "付款"
+  },
+  {
+    "day": 63,
+    "stage": "日常档",
+    "title": "收据。",
+    "scene": "付款",
+    "sceneTag": "付款"
+  },
+  {
+    "day": 64,
+    "stage": "日常档",
+    "title": "快递到了吗？",
+    "scene": "生活服务",
+    "sceneTag": "生活服务"
+  },
+  {
+    "day": 65,
+    "stage": "日常档",
+    "title": "怎么寄快递？",
+    "scene": "生活服务",
+    "sceneTag": "生活服务"
+  },
+  {
+    "day": 66,
+    "stage": "日常档",
+    "title": "水电费怎么交？",
+    "scene": "生活服务",
+    "sceneTag": "生活服务"
+  },
+  {
+    "day": 67,
+    "stage": "日常档",
+    "title": "可以修吗？",
+    "scene": "生活服务",
+    "sceneTag": "生活服务"
+  },
+  {
+    "day": 68,
+    "stage": "日常档",
+    "title": "什么时候来？",
+    "scene": "生活服务",
+    "sceneTag": "生活服务"
+  },
+  {
+    "day": 69,
+    "stage": "日常档",
+    "title": "我租房。",
+    "scene": "租房",
+    "sceneTag": "租房"
+  },
+  {
+    "day": 70,
+    "stage": "日常档",
+    "title": "租金多少？",
+    "scene": "租房",
+    "sceneTag": "租房"
+  },
+  {
+    "day": 71,
+    "stage": "进阶档",
+    "title": "我来自我介绍一下。",
+    "scene": "职场",
+    "sceneTag": "职场"
+  },
+  {
+    "day": 72,
+    "stage": "进阶档",
+    "title": "这是我的同事。",
+    "scene": "职场",
+    "sceneTag": "职场"
+  },
+  {
+    "day": 73,
+    "stage": "进阶档",
+    "title": "你负责什么？",
+    "scene": "职场",
+    "sceneTag": "职场"
+  },
+  {
+    "day": 74,
+    "stage": "进阶档",
+    "title": "加个微信吧。",
+    "scene": "职场",
+    "sceneTag": "职场"
+  },
+  {
+    "day": 75,
+    "stage": "进阶档",
+    "title": "我们开始吧。",
+    "scene": "会议",
+    "sceneTag": "会议"
+  },
+  {
+    "day": 76,
+    "stage": "进阶档",
+    "title": "请再说一遍。",
+    "scene": "会议",
+    "sceneTag": "会议"
+  },
+  {
+    "day": 77,
+    "stage": "进阶档",
+    "title": "我确认一下。",
+    "scene": "会议",
+    "sceneTag": "会议"
+  },
+  {
+    "day": 78,
+    "stage": "进阶档",
+    "title": "我有个问题。",
+    "scene": "会议",
+    "sceneTag": "会议"
+  },
+  {
+    "day": 79,
+    "stage": "进阶档",
+    "title": "我同意 / 我不同意。",
+    "scene": "会议",
+    "sceneTag": "会议"
+  },
+  {
+    "day": 80,
+    "stage": "进阶档",
+    "title": "可以改期吗？",
+    "scene": "会议",
+    "sceneTag": "会议"
+  },
+  {
+    "day": 81,
+    "stage": "进阶档",
+    "title": "邮件收到了吗？",
+    "scene": "邮件",
+    "sceneTag": "邮件"
+  },
+  {
+    "day": 82,
+    "stage": "进阶档",
+    "title": "附件在这里。",
+    "scene": "邮件",
+    "sceneTag": "邮件"
+  },
+  {
+    "day": 83,
+    "stage": "进阶档",
+    "title": "请回复。",
+    "scene": "邮件",
+    "sceneTag": "邮件"
+  },
+  {
+    "day": 84,
+    "stage": "进阶档",
+    "title": "谢谢你的邮件。",
+    "scene": "邮件",
+    "sceneTag": "邮件"
+  },
+  {
+    "day": 85,
+    "stage": "进阶档",
+    "title": "有问题随时联系我。",
+    "scene": "邮件",
+    "sceneTag": "邮件"
+  },
+  {
+    "day": 86,
+    "stage": "进阶档",
+    "title": "辛苦了。",
+    "scene": "职场礼貌",
+    "sceneTag": "职场礼貌"
+  },
+  {
+    "day": 87,
+    "stage": "进阶档",
+    "title": "麻烦你了。",
+    "scene": "职场礼貌",
+    "sceneTag": "职场礼貌"
+  },
+  {
+    "day": 88,
+    "stage": "进阶档",
+    "title": "不好意思，打断一下。",
+    "scene": "会议",
+    "sceneTag": "会议"
+  },
+  {
+    "day": 89,
+    "stage": "进阶档",
+    "title": "我补充一点。",
+    "scene": "会议",
+    "sceneTag": "会议"
+  },
+  {
+    "day": 90,
+    "stage": "进阶档",
+    "title": "我总结一下。",
+    "scene": "会议",
+    "sceneTag": "会议"
+  },
+  {
+    "day": 91,
+    "stage": "进阶档",
+    "title": "我敬你一杯。",
+    "scene": "应酬",
+    "sceneTag": "应酬"
+  },
+  {
+    "day": 92,
+    "stage": "进阶档",
+    "title": "我不能喝酒。",
+    "scene": "应酬",
+    "sceneTag": "应酬"
+  },
+  {
+    "day": 93,
+    "stage": "进阶档",
+    "title": "以茶代酒。",
+    "scene": "应酬",
+    "sceneTag": "应酬"
+  },
+  {
+    "day": 94,
+    "stage": "进阶档",
+    "title": "感谢你的帮助。",
+    "scene": "礼貌",
+    "sceneTag": "礼貌"
+  },
+  {
+    "day": 95,
+    "stage": "进阶档",
+    "title": "给你添麻烦了。",
+    "scene": "礼貌",
+    "sceneTag": "礼貌"
+  },
+  {
+    "day": 96,
+    "stage": "进阶档",
+    "title": "慢走。",
+    "scene": "送客",
+    "sceneTag": "送客"
+  },
+  {
+    "day": 97,
+    "stage": "进阶档",
+    "title": "下次再约。",
+    "scene": "送客",
+    "sceneTag": "送客"
+  },
+  {
+    "day": 98,
+    "stage": "进阶档",
+    "title": "保持联系。",
+    "scene": "社交",
+    "sceneTag": "社交"
+  },
+  {
+    "day": 99,
+    "stage": "进阶档",
+    "title": "一路顺风。",
+    "scene": "送别",
+    "sceneTag": "送别"
+  },
+  {
+    "day": 100,
+    "stage": "进阶档",
+    "title": "加油！",
+    "scene": "鼓励",
+    "sceneTag": "鼓励"
+  }
+]

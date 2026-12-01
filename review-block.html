@@ -9,14 +9,15 @@
   <title>10-day review | HanLingo</title>
   <meta name="description" content="One review page per 10 days: scene dialogues plus word-bank questions. Finish it to mark the block complete." />
   <meta name="theme-color" content="#E11D48" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://hanlingo.app/review-block.html" />
   <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="site-header-inner">
       <div class="brand-group">
-        <a href="./index.html" class="brand">
+        <a href="/" class="brand" aria-label="HanLingo home">
           <img src="logo.svg" alt="" class="brand-logo" />
           <span>HanLingo</span>
         </a>
@@ -27,6 +28,7 @@
         <a class="nav-link" href="./today.html">Today's Pattern</a>
         <a class="nav-link" href="./library.html">Pattern Library</a>
         <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
         <a class="nav-link" href="./subscribe.html">Subscribe</a>
@@ -96,6 +98,7 @@
       <a href="./today.html">Today's Pattern</a>
       <a href="./library.html">Pattern Library</a>
       <a href="./scenarios.html">Scenarios</a>
+      <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Subscribe</a>
@@ -157,7 +160,7 @@
         return `
         <div class="review-question">
           <strong>Scene dialogue ${index + 1} · Day ${entry.day}</strong>
-          <p>Scene: ${HL.sceneTagEn(entry.sceneTag || entry.scene)}. Say one sentence with the Day ${entry.day} pattern.</p>
+          <p>Scene: ${HL.sceneLabel(entry)}. Say one sentence with the Day ${entry.day} pattern.</p>
           <button class="review-answer-btn" type="button" onclick="showReviewAnswer('block-${currentBlock}-${entry.day}')">Show answer</button>
           <span class="review-answer" id="review-answer-block-${currentBlock}-${entry.day}" hidden><strong class="zh-font">${answerZh}</strong>${answerPy ? `<br><small>${answerPy}</small>` : ""}</span>
         </div>

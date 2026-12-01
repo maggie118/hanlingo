@@ -6,8 +6,8 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <title>One pattern a day, ready to say. | HanLingo</title>
-  <meta name="description" content="One pattern a day, ready to say. 100 swappable Mandarin patterns with pinyin, English and scene examples — plus the mistakes foreigners actually make." />
+  <title>HanLingo · Learn 100 Mandarin Sentence Patterns, One a Day</title>
+  <meta name="description" content="Learn Mandarin with 100 swappable sentence patterns for Singapore and everyday life: pinyin, English, three examples, the mistakes foreigners actually make, and a 10-day review." />
   <meta name="theme-color" content="#E11D48" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hanlingo.app/" />
@@ -49,7 +49,7 @@
   <header class="site-header">
     <div class="site-header-inner">
       <div class="brand-group">
-        <a href="./index.html" class="brand">
+        <a href="/" class="brand" aria-label="HanLingo home">
           <img src="logo.svg" alt="" class="brand-logo" />
           <span>HanLingo</span>
         </a>
@@ -60,6 +60,7 @@
         <a class="nav-link" href="./today.html">Today's Pattern</a>
         <a class="nav-link" href="./library.html">Pattern Library</a>
         <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
         <a class="nav-link" href="./subscribe.html">Subscribe</a>
@@ -123,6 +124,7 @@
       <a href="./today.html">Today's Pattern</a>
       <a href="./library.html">Pattern Library</a>
       <a href="./scenarios.html">Scenarios</a>
+      <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Subscribe</a>
@@ -137,9 +139,9 @@
   <script src="js/app.js"></script>
   <script>
     const STAGE_ENTRY_NOTES = {
-      starter: { desc: "Beginner", days: "Day 1–30" },
-      daily: { desc: "Conversational", days: "Day 31–70" },
-      advanced: { desc: "Workplace", days: "Day 71–100" }
+      starter: { days: "Day 1–30" },
+      daily: { days: "Day 31–70" },
+      advanced: { days: "Day 71–100" }
     };
 
     function renderTodayCard() {
@@ -186,13 +188,13 @@
 
     function renderPath() {
       document.getElementById("pathGrid").innerHTML = HL.STAGES.map((stage) => {
-        const note = STAGE_ENTRY_NOTES[stage.key] || { desc: "", days: "" };
+        const note = STAGE_ENTRY_NOTES[stage.key] || { days: "" };
         const count = HL.coursePlan.filter((entry) => entry.stage === stage.zh).length;
         return `
           <a class="stage-card" href="./library.html#${stage.key}">
             <span class="stage-day">${note.days}</span>
-            <span class="stage-name">${stage.en}<small>${note.desc}</small></span>
-            <span class="stage-goal zh-font">${stage.goalEn}</span>
+            <span class="stage-name">${stage.en}</span>
+            <span class="stage-goal">${stage.goalEn}</span>
             <span class="stage-count">${count} days · ${HL.patternsInStage(stage.key).length} patterns</span>
           </a>
         `;

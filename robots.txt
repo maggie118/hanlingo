@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Pages that are duplicated views of the same lesson content
+Disallow: /review-block.html
+
 Sitemap: https://hanlingo.app/sitemap.xml

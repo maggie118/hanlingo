@@ -9,13 +9,29 @@
   <title>Daily Pattern | HanLingo</title>
   <meta name="description" content="The HanLingo daily pattern page: frame, pinyin, English, three examples, swap-in words, the mistake to avoid and a short practice prompt." />
   <meta name="theme-color" content="#E11D48" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hanlingo.app/day.html" />
+  <meta property="og:site_name" content="HanLingo" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Daily Pattern | HanLingo" />
+  <meta property="og:description" content="One Mandarin sentence pattern with pinyin, English, three examples, swap-in words and the mistake to avoid." />
+  <meta property="og:url" content="https://hanlingo.app/day.html" />
+  <meta property="og:image" content="https://hanlingo.app/hanlingo-og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Daily Pattern | HanLingo" />
+  <meta name="twitter:description" content="One Mandarin sentence pattern with pinyin, English, three examples and the mistake to avoid." />
+  <meta name="twitter:image" content="https://hanlingo.app/hanlingo-og-image.png" />
   <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="site-header-inner">
       <div class="brand-group">
-        <a href="./index.html" class="brand">
+        <a href="/" class="brand" aria-label="HanLingo home">
           <img src="logo.svg" alt="" class="brand-logo" />
           <span>HanLingo</span>
         </a>
@@ -26,6 +42,7 @@
         <a class="nav-link" href="./today.html">Today's Pattern</a>
         <a class="nav-link" href="./library.html">Pattern Library</a>
         <a class="nav-link" href="./scenarios.html">Scenarios</a>
+        <a class="nav-link" href="./pricing.html">Pricing</a>
         <a class="nav-link" href="./review.html">Review &amp; Quiz</a>
         <a class="nav-link" href="./about.html">About</a>
         <a class="nav-link" href="./subscribe.html">Subscribe</a>
@@ -62,6 +79,7 @@
       <a href="./today.html">Today's Pattern</a>
       <a href="./library.html">Pattern Library</a>
       <a href="./scenarios.html">Scenarios</a>
+      <a href="./pricing.html">Pricing</a>
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Subscribe</a>
@@ -167,7 +185,7 @@
             <span>${pattern.practiceAnswerEn || ""}</span>
           </div>
         </section>
-        <section class="daily-section"><h3>Local examples${localInfo.matched ? ` · ${HL.regionLabel(localInfo.region)}` : ""}</h3><div class="local-examples">${local || "<p>None for this pattern yet.</p>"}</div></section>
+        <section class="daily-section"><h3>Local examples</h3><div class="local-examples">${local || "<p>None for this pattern yet.</p>"}</div></section>
       `;
     }
 
@@ -176,6 +194,16 @@
       const learned = HL.isDayLearned(currentDay);
       button.classList.toggle("done", learned);
       button.textContent = learned ? `✓ Learned · Day ${currentDay}` : "Mark as learned";
+    }
+
+    function setMeta(attr, key, value) {
+      let tag = document.head.querySelector(`meta[${attr}="${key}"]`);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attr, key);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute("content", value);
     }
 
     function renderDay() {
@@ -203,8 +231,44 @@
 
       const headline = pattern ? pattern.patternEn : "Coming soon";
       document.title = `Day ${entry.day} · ${headline} | HanLingo`;
+      const dayUrl = `https://hanlingo.app/day.html?day=${entry.day}`;
+      const dayDescription = pattern
+        ? `Day ${entry.day} of the HanLingo 100-day course: "${pattern.patternZh}" (${pattern.patternPy}). ${pattern.patternEn} with three examples, swap-in words and the mistake to avoid.`
+        : `Day ${entry.day} of the HanLingo 100-day Mandarin pattern course.`;
+      setMeta('name', 'description', dayDescription);
+      setMeta('property', 'og:title', document.title);
+      setMeta('property', 'og:description', dayDescription);
+      setMeta('property', 'og:url', dayUrl);
+      setMeta('name', 'twitter:title', document.title);
+      setMeta('name', 'twitter:description', dayDescription);
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.href = dayUrl;
+      if (pattern) {
+        const oldLd = document.getElementById('dayLd');
+        if (oldLd) oldLd.remove();
+        const ld = document.createElement('script');
+        ld.type = 'application/ld+json';
+        ld.id = 'dayLd';
+        ld.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'LearningResource',
+          name: `Day ${entry.day}: ${pattern.patternZh}`,
+          description: pattern.patternEn,
+          inLanguage: 'zh-Hans',
+          teaches: pattern.patternEn,
+          educationalLevel: (HL.STAGES.find((stage) => stage.zh === entry.stage) || {}).en || 'Starter',
+          url: dayUrl,
+          isPartOf: {
+            '@type': 'Course',
+            name: 'HanLingo: 100 Mandarin Sentence Patterns',
+            url: 'https://hanlingo.app/library.html',
+            provider: { '@type': 'Organization', name: 'HanLingo', url: 'https://hanlingo.app/' }
+          }
+        });
+        document.head.appendChild(ld);
+      }
       const stageInfo = HL.STAGES.find((stage) => stage.zh === entry.stage);
-      document.getElementById("dayEyebrow").textContent = `${stageInfo ? stageInfo.en : entry.stage} · Day ${entry.day} · ${entry.sceneTag || entry.scene}`;
+      document.getElementById("dayEyebrow").textContent = `${stageInfo ? stageInfo.en : entry.stage} · Day ${entry.day} · ${HL.sceneLabel(entry)}`;
       document.getElementById("dayTitle").textContent = `Day ${entry.day} · ${headline}`;
       document.getElementById("dayNote").textContent = pattern
         ? (readable ? "Read it three times, then make one sentence of your own. That counts as today's lesson." : "The full lesson for this day is part of the paid library.")
