@@ -56,7 +56,7 @@
         <span class="streak-badge" data-streak>0-day streak</span>
       </div>
       <nav class="nav-links" aria-label="Main navigation">
-        <a class="nav-link" href="./index.html">Home</a>
+        
         <a class="nav-link" href="./today.html">Today</a>
         <a class="nav-link" href="./library.html">100 Days</a>
         <a class="nav-link" href="./scenarios.html">Scenarios</a>
@@ -133,6 +133,16 @@
         <a href="./today.html">See today's free lesson →</a>
       </div>
     </section>
+  <section class="section" id="backup">
+      <h2 class="section-title">Back up your progress</h2>
+      <p class="section-note">Your learned days, saved days and settings live only in this browser, so they do not follow you to a new device on their own. Save a backup file and restore it anywhere — no account, no email.</p>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn-ghost" type="button" id="backupBtn">Save a backup file</button>
+        <button class="btn-ghost" type="button" id="restoreBtn">Restore from a backup</button>
+        <input type="file" id="restoreInput" accept="application/json,.json" hidden />
+      </div>
+      <p class="section-note" id="backupNote"></p>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -145,6 +155,7 @@
       <a href="./review.html">Review &amp; Quiz</a>
       <a href="./about.html">About</a>
       <a href="./subscribe.html">Daily Reminder</a>
+      <a href="./refund.html">Refund policy</a>
     </div>
     <div>hanlingo.app · One Usable Mandarin Sentence a Day</div>
     <button class="install-app-btn" type="button" data-install aria-label="Install HanLingo on your device">
@@ -259,6 +270,33 @@
     document.addEventListener("hanlingo:ready", renderLibrary);
     document.addEventListener("hanlingo:regionchange", renderLibrary);
     document.addEventListener("hanlingo:progresschange", renderLibrary);
+
+    /* 进度备份与恢复：没有账号系统，换设备就靠这个文件 */
+    document.getElementById("backupBtn").addEventListener("click", () => {
+      HL.downloadProgressBackup();
+      document.getElementById("backupNote").textContent = "Backup saved. Keep the .json file — you can restore it on any device.";
+    });
+
+    const restoreInput = document.getElementById("restoreInput");
+    document.getElementById("restoreBtn").addEventListener("click", () => restoreInput.click());
+    restoreInput.addEventListener("change", () => {
+      const file = restoreInput.files && restoreInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = HL.importProgress(String(reader.result || ""));
+        if (!result.ok) {
+          window.alert(result.reason === "format"
+            ? "That does not look like a HanLingo backup file."
+            : "That file could not be read. Export a fresh backup and try again.");
+          restoreInput.value = "";
+          return;
+        }
+        window.alert(`Restored ${result.learned} learned day${result.learned === 1 ? "" : "s"} and ${result.favorites} saved day${result.favorites === 1 ? "" : "s"}.\n\nAnything already on this device was kept and merged.`);
+        window.location.reload();
+      };
+      reader.readAsText(file);
+    });
   </script>
 <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f3007e8254ad47b0822d361487ec5e4d"}'></script>
