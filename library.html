@@ -76,6 +76,9 @@
       <h1 class="page-title">100 patterns, one a day</h1>
       <p class="page-sub">Sorted by day, each with one pattern and one scene tag. Open a day for the frame, pinyin, three examples, the mistake to avoid and local word swaps.</p>
       <p class="section-note" id="libraryCountNote"></p>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn-ghost" type="button" id="exportBtn">Export all 100 lessons · paid</button>
+      </div>
     </section>
 
     <nav class="chip-row" aria-label="Stage navigation">
@@ -169,7 +172,7 @@
               <h2 class="section-title">${stage.en} <span class="section-note">Day ${stage.from}–${stage.to}</span></h2>
               <span class="section-note">${days.length} days · ${ready} with full lessons</span>
             </div>
-            <p class="stage-intro">${stage.goalEn}</p>
+            <p class="stage-intro"><strong>Goal:</strong> ${stage.goalEn}</p>
             <div class="day-table">${HL.dayRowsHtml(days)}</div>
           </section>
         `;
@@ -181,7 +184,65 @@
       const readyDays = HL.coursePlan.filter((entry) => HL.patternForDay(entry.day)).length;
       document.getElementById("libraryCountNote").textContent =
         `100 days · ${readyDays} with full lessons · ${HL.patterns.filter((p) => p.isFree).length} free${unlocked ? " · fully unlocked" : ""}`;
+
+      const exportBtn = document.getElementById("exportBtn");
+      exportBtn.textContent = unlocked ? "Export all 100 lessons" : "Export all 100 lessons · paid";
     }
+
+    function buildExportText() {
+      const lines = ["# HanLingo · 100 Mandarin Sentence Patterns", ""];
+      HL.patterns
+        .filter((pattern) => pattern.courseDay)
+        .sort((a, b) => a.courseDay - b.courseDay)
+        .forEach((pattern) => {
+          lines.push(`## Day ${pattern.courseDay} · ${pattern.patternZh}`, "");
+          lines.push(`- Pinyin: ${pattern.patternPy}`);
+          lines.push(`- English: ${pattern.patternEn}`);
+          if (pattern.usageEn) lines.push(`- Usage: ${pattern.usageEn}`);
+          lines.push("", "### Examples");
+          (pattern.examples || []).forEach((example, index) => {
+            lines.push(`${index + 1}. ${example.zh}`, `   ${example.py}`, `   ${example.en}`);
+          });
+          if ((pattern.replaceWords || []).length) {
+            lines.push("", "### Swap-in words");
+            pattern.replaceWords.forEach((word) => lines.push(`- ${word.zh} ${word.py} — ${word.en}`));
+          }
+          if (pattern.mistakeAlert) lines.push("", `### Avoid this mistake`, pattern.mistakeAlert);
+          if (pattern.mistakeWrongPy || pattern.mistakeRightPy) {
+            lines.push(`✗ ${pattern.mistakeWrongPy || ""} · ✓ ${pattern.mistakeRightPy || ""}`);
+          }
+          if (pattern.practiceScenarioEn || pattern.practiceScenario) {
+            lines.push("", "### Daily practice", pattern.practiceScenarioEn || pattern.practiceScenario);
+            if (pattern.practiceAnswer) lines.push(`Answer: ${pattern.practiceAnswer}`);
+            if (pattern.practiceAnswerPy) lines.push(`        ${pattern.practiceAnswerPy}`);
+            if (pattern.practiceAnswerEn) lines.push(`        ${pattern.practiceAnswerEn}`);
+          }
+          if ((pattern.localReplacements || []).length) {
+            lines.push("", "### Local examples");
+            pattern.localReplacements.forEach((entry) =>
+              lines.push(`- ${HL.regionLabel(entry.region)}: ${entry.phrase} — ${entry.pinyin} — ${entry.english}`)
+            );
+          }
+          lines.push("", "---", "");
+        });
+      return lines.join("\n");
+    }
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      if (!HL.isFullUnlocked()) {
+        window.location.href = "./pricing.html";
+        return;
+      }
+      const blob = new Blob([buildExportText()], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "hanlingo-100-patterns.md";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
 
     document.addEventListener("hanlingo:ready", renderLibrary);
     document.addEventListener("hanlingo:scriptchange", renderLibrary);
