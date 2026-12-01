@@ -3,5 +3,7 @@ Allow: /
 
 # Pages that are duplicated views of the same lesson content
 Disallow: /review-block.html
+# Interactive lesson view; the static days/ pages are the indexable copies
+Disallow: /day.html
 
 Sitemap: https://hanlingo.app/sitemap.xml
