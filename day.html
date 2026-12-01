@@ -150,7 +150,7 @@
             </div>
             <div class="audio-actions">
               <button class="speak-btn" type="button" onclick="speakText('${esc(zh)}')">▶ Listen</button>
-              <button class="speak-btn slow" type="button" onclick="speakText('${esc(zh)}', 0.68)" title="Play slowly" aria-label="Play slowly">🐢</button>
+              <button class="speak-btn slow" type="button" onclick="speakText('${esc(zh)}', 0.45)" title="Play slowly" aria-label="Play slowly">🐢</button>
             </div>
           </div>
         `;
@@ -162,6 +162,13 @@
       ).join("");
 
       body.innerHTML = `
+        <div class="card-meta">
+          <div class="card-labels">
+            <span class="card-tag">Day ${entry.day}</span>
+            <span class="card-topic">${HL.sceneLabel(entry)}</span>
+          </div>
+          <button class="pinyin-btn" type="button" id="dayPinyinBtn">Pinyin: OFF</button>
+        </div>
         <div class="pattern-difficulty"><strong>Difficulty</strong> <span>${stars}</span> · ${HL.stageFor(pattern).en} · Day ${entry.day}</div>
         <div class="pattern-main zh-font">${zhPattern}</div>
         <div class="pattern-pinyin"><strong>Pinyin:</strong> ${pattern.patternPy}</div>
@@ -305,6 +312,15 @@
     document.getElementById("learnBtn").addEventListener("click", () => {
       HL.toggleLearnedDay(currentDay);
       renderLearnButton();
+    });
+
+    /* 详情卡片右上角的 Pinyin 开关：默认隐藏例句拼音，点开后再显示 */
+    document.getElementById("dayBody").addEventListener("click", (event) => {
+      const button = event.target.closest("#dayPinyinBtn");
+      if (!button) return;
+      const on = document.getElementById("dayBody").classList.toggle("show-pinyin");
+      button.classList.toggle("on", on);
+      button.textContent = on ? "Pinyin: ON" : "Pinyin: OFF";
     });
 
     document.getElementById("favBtn").addEventListener("click", () => {
