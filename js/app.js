@@ -16,6 +16,7 @@
   const BLOCKS_KEY = "hanlingo_review_blocks_v1";
   const FAVORITES_KEY = "hanlingo_favorite_days_v1";
   const PINYIN_KEY = "hanlingo_pinyin_v1";
+  const LEARNED_AT_KEY = "hanlingo_learned_at_v1";
   const REGIONS = { sg: "新加坡", us: "欧美" };
   const REGION_LABELS = { "新加坡": "Singapore", "欧美": "US / Europe" };
   /* 数据地址带版本号：旧版 Service Worker 用 cache-first 缓存 JSON，换地址可强制拿到新数据 */
@@ -193,19 +194,37 @@
     return getLearnedDays().has(Number(day));
   }
 
+  /* 每个已学天记住「哪天学会的」，用来区分「刚学、还不熟」和「已经掌握」 */
+  function getLearnedAt() {
+    try {
+      const map = JSON.parse(safeGet(LEARNED_AT_KEY) || "{}");
+      return map && typeof map === "object" ? map : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveLearnedAt(map) {
+    safeSet(LEARNED_AT_KEY, JSON.stringify(map));
+  }
+
   function toggleLearnedDay(day) {
     const days = getLearnedDays();
     const target = Number(day);
     const dates = getLearnedDates();
+    const learnedAt = getLearnedAt();
     if (days.has(target)) {
       days.delete(target);
+      delete learnedAt[target];
       if (HL.todayPlanEntry() && Number(HL.todayPlanEntry().day) === target) dates.delete(localDateKey());
     } else {
       days.add(target);
       dates.add(localDateKey());
+      learnedAt[target] = localDateKey();
     }
     saveLearnedDays(days);
     saveLearnedDates(dates);
+    saveLearnedAt(learnedAt);
     if (days.has(target)) track("day_learned");
     document.dispatchEvent(new CustomEvent("hanlingo:progresschange"));
     return days.has(target);
@@ -242,6 +261,36 @@
     return [...days].sort((a, b) => a - b);
   }
 
+  /* 轻量复习三分法：今天的新句型 / 最近学过还不熟的 / 已经掌握的。
+     不做算法，只按「学会日期」分桶：7 天内学会的算待巩固，更早的算已掌握。 */
+  function reviewQueue() {
+    const entry = HL.todayPlanEntry();
+    const todayDay = entry ? Number(entry.day) : null;
+    const learned = [...getLearnedDays()].sort((a, b) => a - b);
+    const learnedAt = getLearnedAt();
+    const cutoff = new Date();
+    cutoff.setHours(0, 0, 0, 0);
+    cutoff.setDate(cutoff.getDate() - 7);
+    const cutoffKey = localDateKey(cutoff);
+
+    const fresh = learned
+      .filter((day) => day !== todayDay)
+      .filter((day) => {
+        const at = learnedAt[day];
+        return !at || at >= cutoffKey;
+      })
+      .sort((a, b) => String(learnedAt[b] || "").localeCompare(String(learnedAt[a] || "")) || b - a)
+      .slice(0, 5);
+    const mastered = learned.filter((day) => day !== todayDay && !fresh.includes(day));
+
+    return {
+      todayDay,
+      review: fresh,
+      masteredCount: mastered.length,
+      learnedCount: learned.length
+    };
+  }
+
   /* ---------- 拼音开关记忆（默认显示） ---------- */
   function isPinyinOn() {
     return safeGet(PINYIN_KEY) !== "off";
@@ -259,6 +308,7 @@
       exportedAt: new Date().toISOString(),
       learnedDays: [...getLearnedDays()].sort((a, b) => a - b),
       learnedDates: [...getLearnedDates()].sort(),
+      learnedAt: getLearnedAt(),
       favoriteDays: [...getFavoriteDays()].sort((a, b) => a - b),
       region: getRegion(),
       pinyin: isPinyinOn() ? "on" : "off"
@@ -299,6 +349,16 @@
 
     saveLearnedDays(learned);
     saveLearnedDates(dates);
+    if (data.learnedAt && typeof data.learnedAt === "object") {
+      const merged = getLearnedAt();
+      Object.entries(data.learnedAt).forEach(([day, at]) => {
+        const number = Number(day);
+        if (Number.isInteger(number) && number >= 1 && number <= 100 && typeof at === "string") {
+          if (!merged[number]) merged[number] = at;
+        }
+      });
+      saveLearnedAt(merged);
+    }
     safeSet(FAVORITES_KEY, JSON.stringify([...favorites].sort((a, b) => a - b)));
     if (data.region === "sg" || data.region === "us") safeSet(REGION_KEY, data.region);
     if (data.pinyin === "on" || data.pinyin === "off") safeSet(PINYIN_KEY, data.pinyin);
@@ -471,13 +531,45 @@
     window.alert(`Automatic unlock failed. You can still enter your code manually: ${code}`);
   }
 
+  /* ---------- 已购买凭据展示：让用户随时能确认「我的购买还在」 ---------- */
+  function getLicenseCode() {
+    return (safeGet(LICENSE_KEY) || "").replace(/[^A-Za-z0-9-]/g, "");
+  }
+
+  function licensePanelHtml() {
+    const code = getLicenseCode();
+    return `
+      <div class="license-panel">
+        <p class="license-badge">Lifetime access active on this browser</p>
+        <p class="license-line"><span>Your unlock code</span> <code id="licenseCode">${code || "—"}</code></p>
+        <div class="btn-row">
+          <button class="btn-ghost" type="button" onclick="HL.copyLicenseCode()">Copy code</button>
+          <a class="btn-ghost" href="./library.html">Open the 100 days</a>
+        </div>
+        <p class="license-note">Keep this code. It is all you need to unlock a new phone, another browser, or this one after clearing site data. Lost it? Email <a href="mailto:support@hanlingo.app?subject=Lost%20unlock%20code">support@hanlingo.app</a> with your Stripe receipt and we resend it within one business day.</p>
+      </div>`;
+  }
+
+  function copyLicenseCode() {
+    const code = getLicenseCode();
+    if (!code) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(
+        () => window.alert("Unlock code copied. Keep it somewhere safe."),
+        () => window.prompt("Copy your unlock code:", code)
+      );
+      return;
+    }
+    window.prompt("Copy your unlock code:", code);
+  }
+
   window.promptUnlockCode = async function () {
     const input = window.prompt("Enter your HanLingo unlock code (looks like HL-0001-XXXXXXXXXX):");
     if (!input) return;
     const result = await unlockWithCode(input);
     if (result === "ok") {
       document.dispatchEvent(new CustomEvent("hanlingo:paidunlock"));
-      window.alert("Unlocked. All 100 days are now readable on this device.");
+      window.alert("Unlocked. All 100 days are readable on this device now.\n\nYour code is saved here and also shown on the Pricing page and the 100 Days page, so you can check it any time.");
       window.location.reload();
       return;
     }
@@ -504,8 +596,39 @@
     return HL.patterns.filter((pattern) => stageFor(pattern).key === stageKey);
   }
 
-  /* ---------- speech ---------- */
-  function speakText(text, rate) {
+  /* ---------- speech ----------
+     优先播放预生成的 Xiaoxiao 音频（audio/index.json 里的映射），
+     找不到对应文件或播放失败时才回退到浏览器语音合成。 */
+  let audioIndex = null;
+  let currentAudio = null;
+
+  async function loadAudioIndex() {
+    if (audioIndex) return audioIndex;
+    try {
+      const res = await fetch(`./audio/index.json?v=${DATA_VERSION}`);
+      if (res.ok) audioIndex = await res.json();
+    } catch (error) { /* 离线或没生成音频时走语音合成 */ }
+    return audioIndex || {};
+  }
+
+  async function playRecorded(text, slow) {
+    const index = await loadAudioIndex();
+    const entry = index[String(text || "").trim()];
+    if (!entry) return false;
+    const src = slow && entry.s ? entry.s : entry.n;
+    if (!src) return false;
+    try {
+      if (currentAudio) currentAudio.pause();
+      const audio = new Audio(src);
+      currentAudio = audio;
+      await audio.play();
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function speakWithBrowser(text, rate) {
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
@@ -519,6 +642,13 @@
     utter.lang = "zh-CN";
     utter.rate = rate || 0.92;
     window.speechSynthesis.speak(utter);
+  }
+
+  function speakText(text, rate) {
+    const slow = Boolean(rate);
+    playRecorded(text, slow).then((played) => {
+      if (!played) speakWithBrowser(text, rate);
+    });
   }
 
   function escapeAttr(text) {
@@ -1005,6 +1135,11 @@
   HL.exportDays = exportDays;
   HL.downloadProgressBackup = downloadProgressBackup;
   HL.importProgress = importProgress;
+  HL.reviewQueue = reviewQueue;
+  HL.getLearnedAt = getLearnedAt;
+  HL.getLicenseCode = getLicenseCode;
+  HL.licensePanelHtml = licensePanelHtml;
+  HL.copyLicenseCode = copyLicenseCode;
   HL.isPinyinOn = isPinyinOn;
   HL.savePinyinPref = savePinyinPref;
   HL.getCurrentStreak = getCurrentStreak;
