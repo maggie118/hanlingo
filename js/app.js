@@ -123,7 +123,6 @@
   const HL = {
     patterns: [],
     coursePlan: [],
-    useTraditional: false,
     STAGES,
     topicLabelFor,
     sceneTagEn,
@@ -319,11 +318,11 @@
   /* ---------- card ---------- */
   function zhOf(item) {
     if (!item) return "";
-    return HL.useTraditional ? (item.patternZhTw || item.patternZh || "") : (item.patternZh || "");
+    return item.patternZh || "";
   }
 
   function exampleZh(example) {
-    return HL.useTraditional ? (example.zhTw || example.zh || "") : (example.zh || "");
+    return example.zh || "";
   }
 
   function buildCardHtml(item, options) {
@@ -360,16 +359,16 @@
     const usageHtml = `<div class="pattern-usage"><p><strong>Usage:</strong> ${item.usageEn || "Use the examples below to practise today's sentence."}</p></div>`;
 
     const replacementsHtml = (item.replaceWords || []).length
-      ? `<section class="daily-section"><h3>Swap-in words</h3><div class="word-chips">${item.replaceWords.map((word) => `<span class="word-chip"><strong class="zh-font">${word.zh}</strong><small>${word.py} · ${word.en}</small></span>`).join("")}</div></section>`
+      ? `<section class="daily-section"><h3>Swap-in words</h3><div class="word-chips">${item.replaceWords.map((word) => `<span class="word-chip"><strong class="zh-font">${word.zh}</strong><small><span class="py-text">${word.py}</span> · ${word.en}</small></span>`).join("")}</div></section>`
       : "";
 
     const localList = localReplacementsFor(item).items;
     const localHtml = localList.length
-      ? `<section class="daily-section"><h3>Local examples</h3><div class="local-examples">${localList.map((entry) => `<p><strong>${regionLabel(entry.region)}:</strong> <span class="zh-font">${entry.phrase}</span><br><small>${entry.pinyin} · ${entry.english}</small></p>`).join("")}</div></section>`
+      ? `<section class="daily-section"><h3>Local examples</h3><div class="local-examples">${localList.map((entry) => `<p><strong>${regionLabel(entry.region)}:</strong> <span class="zh-font">${entry.phrase}</span><br><small><span class="py-text">${entry.pinyin}</span> · ${entry.english}</small></p>`).join("")}</div></section>`
       : "";
 
     const practiceHtml = item.practiceScenario
-      ? `<section class="daily-section practice-box"><h3>Daily practice</h3><p>${item.practiceScenarioEn || item.practiceScenario}</p><textarea id="practice-${item.id}" rows="2" placeholder="Write your sentence here"></textarea><button class="practice-answer-btn" type="button" onclick="showPracticeAnswer('${item.id}')">Show answer</button><div class="practice-answer" id="answer-${item.id}" hidden><strong class="zh-font">${item.practiceAnswer || ""}</strong><br><span>${item.practiceAnswerPy || ""}</span><br><span>${item.practiceAnswerEn || ""}</span></div></section>`
+      ? `<section class="daily-section practice-box"><h3>Daily practice</h3><p>${item.practiceScenarioEn || item.practiceScenario}</p><textarea id="practice-${item.id}" rows="2" placeholder="Write your sentence here"></textarea><button class="practice-answer-btn" type="button" onclick="showPracticeAnswer('${item.id}')">Show answer</button><div class="practice-answer" id="answer-${item.id}" hidden><strong class="zh-font">${item.practiceAnswer || ""}</strong><br><span class="py-text">${item.practiceAnswerPy || ""}</span><br><span>${item.practiceAnswerEn || ""}</span></div></section>`
       : "";
 
     const footerHtml = isHero
@@ -394,7 +393,7 @@
             <span class="card-tag">${dayTag}</span>
             <span class="card-topic">${topicLabel}</span>
           </div>
-          <button class="pinyin-btn" type="button" onclick="toggleCardPinyin('${item.id}', this)">Pinyin: OFF</button>
+          <button class="pinyin-btn on" type="button" onclick="toggleCardPinyin('${item.id}', this)">Pinyin: ON</button>
         </div>
         <div class="pattern-main zh-font">${formatPatternSlots(patternText)}</div>
         <div class="pattern-difficulty"><strong>Difficulty:</strong> <span>${difficultyStars}</span></div>
@@ -496,7 +495,7 @@
     const unlocked = isFullUnlocked();
     return days.map((entry) => {
       const pattern = patternForDay(entry.day);
-      const title = pattern && HL.useTraditional && pattern.patternZhTw ? pattern.patternZhTw : entry.title;
+      const title = pattern ? pattern.patternZh : entry.title;
       const titlePy = pattern ? pattern.patternPy : "";
       const scene = sceneLabel(entry);
       let status = `<span class="day-status">Coming soon</span>`;
@@ -665,16 +664,6 @@
     });
   }
 
-  function bindScriptToggle() {
-    const toggle = document.getElementById("scriptToggle");
-    if (!toggle) return;
-    toggle.addEventListener("click", () => {
-      HL.useTraditional = !HL.useTraditional;
-      toggle.textContent = HL.useTraditional ? "Traditional" : "Simplified";
-      document.dispatchEvent(new CustomEvent("hanlingo:scriptchange"));
-    });
-  }
-
   function bindInstall() {
     let deferredPrompt = null;
     const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -761,13 +750,7 @@
       HL.scenarios = [];
     }
 
-    if (HL.useTraditional) {
-      const toggle = document.getElementById("scriptToggle");
-      if (toggle) toggle.textContent = "Traditional";
-    }
-
     markActiveNav();
-    bindScriptToggle();
     bindInstall();
     bindQuiz(document);
     registerServiceWorker();
@@ -842,9 +825,9 @@
   window.toggleCardPinyin = function (id, button) {
     const card = document.getElementById(`card-${id}`);
     if (!card) return;
-    const isNowOn = card.classList.toggle("show-pinyin");
-    button.classList.toggle("on", isNowOn);
-    button.textContent = isNowOn ? "Pinyin: ON" : "Pinyin: OFF";
+    const isNowOff = card.classList.toggle("pinyin-off");
+    button.classList.toggle("on", !isNowOff);
+    button.textContent = isNowOff ? "Pinyin: OFF" : "Pinyin: ON";
   };
 
   window.showPracticeAnswer = function (id) {
