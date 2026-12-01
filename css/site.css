@@ -460,6 +460,13 @@ a { color: inherit; }
 }
 
 .mistake-label { font-weight: 700; color: var(--tip-color); margin-right: 6px; }
+.mistake-line { margin: 8px 0 0; font-size: 0.95rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.mistake-mark { font-size: 0.9rem; }
+.mistake-line.wrong .zh-font { color: #C0392B; text-decoration: line-through; text-decoration-thickness: 1px; }
+.mistake-line.right .zh-font { color: #16803C; font-weight: 600; }
+.mistake-line small { color: var(--text-muted); font-size: 0.8rem; }
+.mistake-note { margin: 10px 0 0; font-size: 0.86rem; color: #1F2927; }
+.mistake-note .note-en { color: var(--text-muted); }
 
 .card-footer-action {
   margin-top: 18px;
@@ -488,6 +495,7 @@ a { color: inherit; }
 }
 
 .check-btn.done { background: var(--tip-color); border-color: var(--tip-color); color: #FFFFFF; }
+#favBtn.done { border-color: #B45309; color: #B45309; background: #FEF3C7; }
 
 .share-today-btn, .review-answer-btn {
   border: 1px solid var(--border);
@@ -543,8 +551,15 @@ a { color: inherit; }
 .stage-name { font-size: 1.06rem; font-weight: 700; }
 .stage-name small { font-weight: 500; color: var(--text-muted); font-size: 0.78rem; margin-left: 6px; }
 .stage-goal { font-size: 0.86rem; color: var(--text-muted); flex: 1; line-height: 1.45; }
-.stage-count { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
-
+.stage-goal-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
 .progress-track { height: 6px; border-radius: 999px; background: var(--bg-row); overflow: hidden; }
 .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; }
 
@@ -572,6 +587,7 @@ a { color: inherit; }
 .day-status { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
 .day-status.free { color: #16803c; }
 .day-status.locked { color: var(--accent); }
+.day-status.saved { color: #B45309; }
 
 @media (max-width: 620px) {
   .day-row { grid-template-columns: 56px minmax(0, 1fr) 84px; gap: 4px 10px; }
@@ -853,17 +869,6 @@ a { color: inherit; }
 .prose ul { margin: 8px 0 8px 20px; color: var(--text-muted); font-size: 0.92rem; }
 .prose li { margin: 5px 0; }
 .prose strong { color: var(--text-main); }
-
-.facts-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
-  margin: 16px 0;
-}
-
-.fact { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; }
-.fact strong { display: block; margin-bottom: 3px; font-size: 0.92rem; }
-.fact span { color: var(--text-muted); font-size: 0.84rem; }
 
 /* ---------- Quiz / mistakes ---------- */
 .quiz-card {
