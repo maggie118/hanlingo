@@ -9,14 +9,16 @@
   const UNLOCK_KEY = "hanlingo_full_unlocked";
   const LICENSE_KEY = "hanlingo_license_v2";
   const FREE_DAYS = 10;
-  const PBKDF2_ITERATIONS = 200000;
+  const KDF_INFO = "hanlingo-license-v1";
+  /* 域名迁到 Cloudflare 后可换成 https://api.hanlingo.app */
+  const API_BASE = "https://hanlingo-api.minqi118.workers.dev";
   const REGION_KEY = "hanlingo_region_v1";
   const BLOCKS_KEY = "hanlingo_review_blocks_v1";
   const FAVORITES_KEY = "hanlingo_favorite_days_v1";
   const REGIONS = { sg: "新加坡", us: "欧美" };
   const REGION_LABELS = { "新加坡": "Singapore", "欧美": "US / Europe" };
   /* 数据地址带版本号：旧版 Service Worker 用 cache-first 缓存 JSON，换地址可强制拿到新数据 */
-  const DATA_VERSION = "66";
+  const DATA_VERSION = "69";
 
   const SCENE_TAG_EN = {
     "点餐、购物": "Ordering & shopping",
@@ -285,32 +287,71 @@
     paidDetails = details;
   }
 
+  /* 先问 Worker 要该订单的包裹密钥，拿不到再退回静态 keys 文件。
+     返回：对象=找到；null=确实没有这个订单；"error"=网络/服务不可用。 */
+  async function fetchKeyEntry(id) {
+    let apiFailed = false;
+    try {
+      const res = await fetch(`${API_BASE}/api/key/${id}`, { cache: "no-store" });
+      if (res.ok) return await res.json();
+      if (res.status === 400 || res.status === 404) return null;
+      apiFailed = true;
+    } catch (error) {
+      apiFailed = true;
+    }
+    try {
+      const res = await fetch(`./paid-keys.json?v=${DATA_VERSION}`, { cache: "no-store" });
+      if (!res.ok) return apiFailed ? "error" : null;
+      const data = await res.json();
+      const hit = (data.keys || []).find((item) => item.id === id);
+      return hit || (apiFailed ? "error" : null);
+    } catch (error) {
+      return "error";
+    }
+  }
+
+  /* 点“购买”时创建 Stripe Checkout。
+     注意：不再退回旧 Payment Link —— 那条路径不会生成兑换码，用户付钱却拿不到码。
+     接口不可用时直接提示重试，宁可不成交也不收钱不发货。 */
+  let checkoutPending = false;
+
+  async function startCheckout() {
+    if (checkoutPending) return;
+    checkoutPending = true;
+    try {
+      const res = await fetch(`${API_BASE}/api/checkout`, { method: "POST" });
+      const data = res.ok ? await res.json().catch(() => null) : null;
+      if (data && data.url) {
+        window.location.href = data.url;
+        return;
+      }
+      if (res.status === 429) {
+        window.alert("Too many checkout attempts from this device. Please wait a few minutes and try again.");
+      } else {
+        window.alert("Checkout is temporarily unavailable. Please try again in a few minutes — you have not been charged.");
+      }
+    } catch (error) {
+      window.alert("Could not reach the checkout server. Check your connection and try again — you have not been charged.");
+    }
+    checkoutPending = false;
+  }
+
   async function unlockWithCode(rawCode) {
     const code = String(rawCode || "").trim().toUpperCase();
     const match = code.match(/^HL-(\d{4})-[A-Z0-9]{6,}$/);
     if (!match) return "format";
 
-    let keys = null;
-    let payload = null;
-    try {
-      const [keysRes, payloadRes] = await Promise.all([
-        fetch(`./paid-keys.json?v=${DATA_VERSION}`, { cache: "no-store" }),
-        fetch(`./paid-details.enc.json?v=${DATA_VERSION}`, { cache: "no-store" })
-      ]);
-      if (keysRes.ok) keys = await keysRes.json();
-      if (payloadRes.ok) payload = await payloadRes.json();
-    } catch (error) {
-      return "network";
-    }
-    if (!keys || !payload) return "network";
-
-    const entry = (keys.keys || []).find((item) => item.id === match[1]);
+    const entry = await fetchKeyEntry(match[1]);
+    if (entry === "error") return "network";
     if (!entry) return "invalid";
+    const payloadRes = await fetch(`./paid-details.enc.json?v=${DATA_VERSION}`, { cache: "no-store" }).catch(() => null);
+    if (!payloadRes || !payloadRes.ok) return "network";
+    const payload = await payloadRes.json();
 
     try {
-      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "HKDF", false, ["deriveKey"]);
       const wrapKey = await crypto.subtle.deriveKey(
-        { name: "PBKDF2", salt: b64ToBytes(entry.salt), iterations: PBKDF2_ITERATIONS, hash: "SHA-256" },
+        { name: "HKDF", hash: "SHA-256", salt: b64ToBytes(entry.salt), info: new TextEncoder().encode(KDF_INFO) },
         base,
         { name: "AES-GCM", length: 256 },
         false,
@@ -345,6 +386,23 @@
     if (!code) return;
     const result = await unlockWithCode(code);
     if (result !== "ok") safeSet(LICENSE_KEY, "");
+  }
+
+  /* 付款成功页的一键链接：pricing.html?code=HL-xxxx-xxxxxxxxxx
+     解锁后立刻把 URL 里的码抹掉，避免留在地址栏/浏览记录里 */
+  async function unlockFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    if (!code) return;
+    params.delete("code");
+    const query = params.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
+    const result = await unlockWithCode(code);
+    if (result === "ok") {
+      document.dispatchEvent(new CustomEvent("hanlingo:paidunlock"));
+      return;
+    }
+    window.alert(`Automatic unlock failed. You can still enter your code manually: ${code}`);
   }
 
   window.promptUnlockCode = async function () {
@@ -848,6 +906,9 @@
       HL.scenarios = [];
     }
 
+    /* 从付款成功页一键回来时，URL 里带码就直接解开 */
+    await unlockFromUrl();
+
     /* 本机存过兑换码就自动解密付费正文 */
     await restoreLicense();
 
@@ -878,6 +939,7 @@
   HL.updateStreakUI = updateStreakUI;
   HL.isFullUnlocked = isFullUnlocked;
   HL.track = track;
+  HL.startCheckout = startCheckout;
   HL.isPatternReadable = isPatternReadable;
   HL.unlockWithCode = unlockWithCode;
   HL.FREE_DAYS = FREE_DAYS;
