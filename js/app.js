@@ -1022,29 +1022,33 @@
     });
   }
 
+  /* Chrome 只在页面加载早期抛一次 beforeinstallprompt。数据、付费正文解密都在 await，
+     等 init 结束再注册就永远收不到这个事件，按钮会退化成提示文案——所以在解析时立刻挂监听。 */
+  let installPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    document.querySelectorAll("[data-install]").forEach((button) => { button.hidden = true; });
+  });
+
   function bindInstall() {
-    let deferredPrompt = null;
     const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    const buttons = () => Array.from(document.querySelectorAll("[data-install]"));
-    if (isStandalone()) buttons().forEach((button) => { button.hidden = true; });
-
-    window.addEventListener("beforeinstallprompt", (event) => {
-      event.preventDefault();
-      deferredPrompt = event;
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredPrompt = null;
-      buttons().forEach((button) => { button.hidden = true; });
-    });
+    if (isStandalone()) {
+      document.querySelectorAll("[data-install]").forEach((button) => { button.hidden = true; });
+    }
 
     document.addEventListener("click", async (event) => {
       const button = event.target.closest("[data-install]");
       if (!button) return;
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
+      if (installPrompt) {
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
         return;
       }
       const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
@@ -1068,6 +1072,9 @@
     });
     navigator.serviceWorker.register("./sw.js").catch((error) => console.error("Service worker registration failed:", error));
   }
+
+  /* 越早注册，Chrome 越早认定可安装；不要等数据加载完 */
+  registerServiceWorker();
 
   /* ---------- bootstrap ---------- */
   async function init() {
@@ -1117,7 +1124,6 @@
     markActiveNav();
     bindInstall();
     bindQuiz(document);
-    registerServiceWorker();
     updateStreakUI();
 
     document.dispatchEvent(new CustomEvent("hanlingo:ready"));
