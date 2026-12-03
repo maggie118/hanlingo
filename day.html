@@ -235,7 +235,7 @@
             <span>${pattern.practiceAnswerEn || ""}</span>
           </div>
         </section>
-        <section class="daily-section"><h3>Local examples</h3><div class="local-examples">${local || "<p>None for this day yet.</p>"}</div></section>
+        ${localInfo.items.length ? `<section class="daily-section"><h3>Local examples</h3><div class="local-examples">${local}</div></section>` : ""}
       `;
     }
 
