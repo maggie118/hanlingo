@@ -26,6 +26,8 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -1244,4 +1246,163 @@ a { color: inherit; }
   font-size: 0.9rem;
   color: #6b7280;
   max-width: 62ch;
+}
+
+/* ---------- 手机端排版：放大字号、拉开间距，让内容自然分布在 2–3 屏 ---------- */
+@media (max-width: 640px) {
+  html { font-size: 17px; }
+
+  body { font-size: 1rem; line-height: 1.6; }
+
+  .container { padding: 0 18px; }
+  .site-header-inner { padding: 10px 18px; gap: 10px; }
+  .brand { font-size: 1.2rem; }
+  .nav-link { font-size: 0.92rem; padding: 7px 10px; }
+  .nav-menu-panel a { font-size: 0.98rem; padding: 11px 12px; }
+
+  /* 首屏标题区：一字不变，只加大、加松 */
+  .page-head { padding: 28px 0 22px; }
+  .page-title { font-size: clamp(1.85rem, 8.4vw, 2.15rem); line-height: 1.2; }
+  .page-sub { font-size: 1.02rem; margin-top: 10px; }
+  .eyebrow { font-size: 0.8rem; }
+  .hero-meta { font-size: 0.95rem; margin-top: 10px; }
+
+  .section { padding: 18px 0 36px; }
+  .section-head { margin-bottom: 16px; }
+  .section-title { font-size: 1.3rem; }
+  .section-note { font-size: 0.9rem; }
+
+  /* 课程卡片 */
+  .pattern-card { padding: 20px 16px; }
+  .pattern-card.hero-card { padding: 22px 18px; }
+  .hero-card .pattern-main,
+  .pattern-main { font-size: clamp(1.6rem, 7.6vw, 1.95rem); }
+  .pattern-pinyin { font-size: 1rem; }
+  .pattern-en { font-size: 1.02rem; line-height: 1.55; padding-bottom: 18px; margin-bottom: 18px; }
+  .pattern-difficulty { font-size: 0.92rem; }
+  .card-topic { font-size: 0.85rem; }
+  .date-pill { font-size: 0.8rem; padding: 5px 11px; }
+  .pinyin-btn { font-size: 0.85rem; padding: 6px 12px; }
+
+  .daily-section { margin: 20px 0; padding: 16px 14px; }
+  .daily-section h3 { font-size: 1.08rem; margin-bottom: 12px; }
+  .daily-section p { font-size: 1rem; }
+
+  .examples { gap: 14px; margin-bottom: 18px; }
+  .examples-heading { font-size: 1rem; }
+  .examples-note { font-size: 0.95rem; }
+  .example-item { flex-direction: column; gap: 12px; padding: 14px; }
+  .example-number { font-size: 0.78rem; }
+  .example-zh { font-size: 1.26rem; line-height: 1.5; }
+  .example-py { font-size: 0.94rem; margin-top: 4px; }
+  .example-en { font-size: 0.98rem; margin-top: 4px; }
+  .audio-actions { align-self: flex-start; gap: 8px; }
+  .speak-btn { font-size: 0.92rem; padding: 9px 15px; min-height: 42px; }
+  .speak-btn.slow { font-size: 1.05rem; padding: 8px 13px; min-height: 42px; }
+
+  .word-chip { padding: 10px 12px; }
+  .word-chip strong, .word-chip .zh-font { font-size: 1.08rem; }
+  .word-chip small { font-size: 0.88rem; }
+
+  .mistake-box { padding: 14px 16px; font-size: 0.98rem; }
+  .mistake-line { font-size: 1.06rem; }
+  .mistake-line small { font-size: 0.9rem; }
+  .mistake-note { font-size: 0.94rem; }
+
+  .practice-box textarea { font-size: 1rem; padding: 12px; }
+  .practice-answer-btn { font-size: 0.96rem; padding: 11px 16px; }
+  .practice-answer { font-size: 1rem; padding: 12px; }
+
+  /* 首页主行动 */
+  .cta-block { margin-top: 20px; padding: 20px 18px; }
+  .cta-block strong { font-size: 1.22rem; }
+  .cta-block span { font-size: 0.92rem; }
+  .hero-closing { font-size: 0.96rem; margin-top: 18px; }
+
+  /* 三阶段入口 */
+  .path-grid { gap: 12px; }
+  .stage-card { padding: 18px; }
+  .stage-day { font-size: 0.8rem; }
+  .stage-name { font-size: 1.16rem; }
+  .stage-goal { font-size: 0.96rem; line-height: 1.5; }
+
+  /* 首页分屏：课程 / 路径 / 进度之间加一条细分隔线 */
+  #path, #progress { margin-top: 10px; padding-top: 28px; border-top: 1px solid var(--border); }
+
+  /* 文库、场景、课程表 */
+  .day-row { padding: 14px 2px; gap: 6px 10px; }
+  .day-num { font-size: 0.88rem; }
+  .day-title { font-size: 1.05rem; }
+  .day-title .day-py { font-size: 0.86rem; }
+  .day-scene, .day-status { font-size: 0.86rem; }
+  .scene-item { padding: 13px 2px; }
+  .scene-day, .scene-tag { font-size: 0.86rem; }
+  .scene-title { font-size: 1.02rem; }
+  .course-day { padding: 12px 0; }
+  .course-day-number, .course-day-scene { font-size: 0.9rem; }
+  .course-goal, .stage-intro { font-size: 0.96rem; }
+
+  /* 复习 / 测验 */
+  .next-card { padding: 18px; }
+  .next-card h3 { font-size: 1.06rem; }
+  .next-lead { font-size: 0.94rem; }
+  .quiz-card { padding: 16px; }
+  .quiz-q { font-size: 1rem; }
+  .quiz-sentence { font-size: 1.22rem; }
+  .quiz-py { font-size: 0.92rem; }
+  .quiz-options { gap: 10px; }
+  .opt { font-size: 0.96rem; padding: 10px 15px; }
+  .quiz-feedback { font-size: 0.96rem; }
+  .mistake-item { padding: 14px 16px; }
+  .mistake-head strong { font-size: 1.06rem; }
+  .mistake-item p { font-size: 0.94rem; }
+
+  /* 付费 / 定价 */
+  .offer-lead { font-size: 1rem; }
+  .offer-features li { font-size: 0.98rem; margin: 6px 0; }
+  .offer-price { font-size: 1.62rem; }
+  .offer-regular { font-size: 0.9rem; }
+  .offer-eyebrow { font-size: 0.84rem; }
+  .offer-secure { font-size: 0.82rem; }
+  .offer-founder strong { font-size: 0.98rem; }
+  .offer-founder p { font-size: 0.94rem; }
+  .unlock-code-link { font-size: 0.9rem; padding: 10px 0; }
+  .unlock-banner { padding: 20px 18px; }
+  .grad-card { padding: 22px 18px; }
+  .grad-card h2 { font-size: 1.32rem; }
+  .grad-item { padding: 12px; }
+  .grad-day { flex-basis: 58px; font-size: 0.76rem; }
+  .grad-en { font-size: 1rem; }
+  .grad-py { font-size: 0.88rem; }
+  .grad-progress { font-size: 0.9rem; }
+  .grad-next h3 { font-size: 1.06rem; }
+
+  /* 表单：16px 以上可避免 iOS 聚焦时自动放大 */
+  .input, .select, textarea { font-size: 1rem; }
+  .field label { font-size: 0.9rem; }
+
+  /* 说明页 */
+  .prose h2 { font-size: 1.32rem; }
+  .prose h3 { font-size: 1.1rem; }
+  .prose p, .prose ul, .prose ol { font-size: 1rem; }
+  .panel { padding: 20px 18px; }
+  .panel h2 { font-size: 1.2rem; }
+  .panel p { font-size: 1rem; }
+  .fact strong { font-size: 1.08rem; }
+  .fact span { font-size: 0.92rem; }
+  .ba-text { font-size: 1.02rem; }
+  .stat-card strong { font-size: 1.55rem; }
+  .stat-card span { font-size: 0.9rem; }
+  .notice { font-size: 0.95rem; padding: 13px 16px; }
+
+  /* 静态课程页 */
+  .example-row { padding: 14px; }
+  .example-audio { height: 40px; max-width: 100%; }
+  .locked-block { padding: 20px 16px; }
+  .day-index li { margin: 9px 0; }
+
+  /* 页脚 */
+  .site-footer { font-size: 0.9rem; padding: 30px 0 44px; }
+  .footer-links { gap: 10px 20px; margin-bottom: 16px; }
+  .install-app-btn { font-size: 0.95rem; padding: 11px 18px; }
 }
