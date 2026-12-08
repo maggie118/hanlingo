@@ -1323,7 +1323,7 @@ a { color: inherit; }
   .hero-closing { font-size: 0.96rem; margin-top: 18px; }
 
   /* 三阶段入口 */
-  .path-grid { gap: 12px; }
+  .path-grid { gap: 12px; grid-template-columns: 1fr; }
   .stat-grid, .facts-grid { grid-template-columns: 1fr; }
   .stage-card { padding: 18px; }
   .stage-day { font-size: 0.8rem; }
