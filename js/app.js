@@ -1228,7 +1228,7 @@
     const item = HL.patterns.find((pattern) => pattern.id === id);
     if (!item) return;
     const examples = (item.examples || []).map((example, index) => `${index + 1}. ${exampleZh(example)}\n${example.py}\n${example.en}`).join("\n\n");
-    const text = `HanLingo · Today's pattern\n${zhOf(item)}\n${item.patternPy}\n${item.patternEn}\n\n${item.usageZh}\n${item.usageEn}\n\n${examples}\n\nLearn with HanLingo: https://hanlingo.app`;
+    const text = `HanLingo · Today's pattern\n${zhOf(item)}\n${item.patternPy}\n${item.patternEn}\n\n${item.usageZh}\n${item.usageEn}\n\n${examples}\n\nLearn with HanLingo: https://www.hanlingo.app`;
     try {
       await navigator.clipboard.writeText(text);
       const original = button.textContent;
