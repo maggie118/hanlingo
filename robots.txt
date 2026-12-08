@@ -9,4 +9,4 @@ Disallow: /day.html
 Disallow: /paid-details.enc.json
 Disallow: /paid-keys.json
 
-Sitemap: https://hanlingo.app/sitemap.xml
+Sitemap: https://www.hanlingo.app/sitemap.xml
