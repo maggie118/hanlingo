@@ -36,7 +36,10 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
+
+img, audio, video, canvas { max-width: 100%; }
 
 .zh-font {
   font-family: "PingFang SC", "PingFang TC", "Noto Sans SC", "Noto Sans TC", "Microsoft YaHei", sans-serif;
@@ -916,9 +919,9 @@ a { color: inherit; }
 .offer-founder p { margin: 0; color: var(--text-main); font-size: 0.86rem; }
 .offer-deadline { color: var(--text-muted); font-size: 0.8rem !important; margin: 7px 0 0 !important; }
 .unlock-action { align-items: center; flex-direction: column; flex-wrap: wrap; gap: 9px; width: 100%; display: flex; }
-.offer-cta-row { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
+.offer-cta-row { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; flex-wrap: wrap; }
 .offer-cta-row .btn-primary { flex: 1 1 auto; text-align: center; }
-.unlock-code-link { border: 0; padding: 8px 0; color: var(--text-muted); background: transparent; font: inherit; font-size: 0.82rem; text-decoration: underline; cursor: pointer; white-space: nowrap; }
+.unlock-code-link { border: 0; padding: 8px 0; color: var(--text-muted); background: transparent; font: inherit; font-size: 0.82rem; text-decoration: underline; cursor: pointer; white-space: normal; width: 100%; max-width: 100%; overflow-wrap: break-word; text-align: left; }
 .unlock-action button:disabled { opacity: 0.68; cursor: not-allowed; width: 100%; }
 .offer-secure { color: var(--text-muted); font-size: 0.74rem; text-align: center; }
 
@@ -1321,6 +1324,7 @@ a { color: inherit; }
 
   /* 三阶段入口 */
   .path-grid { gap: 12px; }
+  .stat-grid, .facts-grid { grid-template-columns: 1fr; }
   .stage-card { padding: 18px; }
   .stage-day { font-size: 0.8rem; }
   .stage-name { font-size: 1.16rem; }
